@@ -1,0 +1,1518 @@
+//overwritten SECS standard
+CR: S1F13 W * Establish Communication Request
+<L
+>
+.
+
+//overwritten SECS standard
+CRA: S1F14  * Establish Communication Request Acknowledge
+<L
+  <B[1] COMMACK 0>
+  <L
+  >
+>
+.
+
+DR_CLEAR: S2F33 W * Clear all Reports
+<L
+  <V DATAID >
+  <L
+  >
+>
+.
+
+DR_INIT: S2F33 W * Define Reports
+<L
+  <V DATAID 1>
+  <L
+  	<L
+		<V RPTID 215> * Cassette-A process start data
+		<L
+			<V SVID {VfeiName="LOTID_1"} 900>
+			<V SVID {VfeiName="PPID_1"} 901>
+		>
+	>
+	<L
+		<V RPTID 216> * Cassette-A process end data
+		<L
+			<V SVID {VfeiName="LOTID_1"} 900>
+			<V SVID {VfeiName="PPID_1"} 901>
+		>
+	>
+  	<L
+		<V RPTID 225> * Cassette-B process start data
+		<L
+			<V SVID {VfeiName="LOTID_2"} 930>
+			<V SVID {VfeiName="PPID_2"} 931>
+		>
+	>
+	<L
+		<V RPTID 226> * Cassette-B process end data
+		<L
+			<V SVID {VfeiName="LOTID_2"} 930>
+			<V SVID {VfeiName="PPID_2"} 931>
+		>
+	>
+	<L
+		<V RPTID 230>   * Wafer ID at Z1 start grinding
+		<L
+			<V DVID 21212>
+		>
+	>
+	<L
+		<V RPTID 231>   * Wafer ID at Z1 end grinding
+		<L
+			<V DVID 21213>
+		>
+	>
+	<L
+		<V RPTID 232>   * Wafer ID at Z2 start grinding
+		<L
+			<V DVID 21216>
+		>
+	>
+	<L
+		<V RPTID 233>   * Wafer ID at Z2 end grinding
+		<L
+			<V DVID 21217>
+		>
+	>
+	<L
+		<V RPTID 318>  * Wafer ID Reader Wafer ID Read
+		<L
+		    <V DVID {VfeiName="WAFER_ID"} 21200>
+			<V DVID {VfeiName="WAFER_ID_READ"} 21401>		//WaferIdRead variable
+		>
+    >
+	<L
+		<V RPTID 269>   * ncg measurement_1
+		<L
+			<V DVID 21140>
+			<V DVID 21141>
+			<V DVID 21142>
+			<V DVID 21143>
+			<V DVID 21144>
+			<V DVID 21145>
+			<V DVID 21146>
+			<V DVID 21147>
+		>
+	>
+	<L
+		<V RPTID 271>   * ncg measurement_2
+		<L
+			<V DVID 21173>
+			<V DVID 21174>
+			<V DVID 21175>
+			<V DVID 21176>
+			<V DVID 21177>
+			<V DVID 21178>
+			<V DVID 21179>
+			<V DVID 21180>
+			<V DVID 21181>
+			<V DVID 21182>
+			<V DVID 21183>
+			<V DVID 21184>
+			<V DVID 21185>
+			<V DVID 21186>
+			<V DVID 21187>
+		>
+	>
+	<L
+		<V RPTID 400>   * fine adjustment_1
+		<L
+			<V DVID 21080>
+			<V DVID 21081>
+			<V DVID 21082>
+			<V DVID 21083>
+			<V DVID 21084>
+			<V DVID 21085>
+			<V DVID 21086>
+			<V DVID 21087>
+			<V DVID 21088>
+			<V DVID 21089>
+			<V DVID 21090>
+			<V DVID 21091>
+			<V DVID 21092>
+		>
+	>
+	<L
+		<V RPTID 401>   * fine adjustment_2
+		<L
+			<V DVID 21093>
+			<V DVID 21094>
+			<V DVID 21095>
+			<V DVID 21096>
+			<V DVID 21097>
+			<V DVID 21098>
+			<V DVID 21099>
+			<V DVID 21100>
+			<V DVID 21101>
+			<V DVID 21102>
+			<V DVID 21103>
+			<V DVID 21104>
+			<V DVID 21105>
+		>
+	>
+  >
+>
+.
+
+LER_CLEAR: S2F35 W * Delete all Event Report Links
+<L
+  <V DATAID 2>
+  <L
+  >
+>
+.
+
+LER_INIT: S2F35 W * Link event reports
+<L
+ <V DATAID 1>  *  DATAID
+ <L
+ 	<L
+		<U4 CEID {VfeiName="CST_A_PROCESS_START"} 215>	*
+		<L
+			<V RPTID 215> * Cassette-A process start data
+		>
+	>
+	<L
+		<U4 CEID {VfeiName="CST_A_PROCESS_END"} 216>	*
+		<L
+			<V RPTID 216> * Cassette-A process end data
+		>
+	>
+ 	<L
+		<U4 CEID {VfeiName="CST_B_PROCESS_START"} 225>	*
+		<L
+			<V RPTID 225> * Cassette-B process start data
+		>
+	>
+	<L
+		<U4 CEID {VfeiName="CST_B_PROCESS_END"} 226>
+		<L
+			<V RPTID 226> * Cassette-B process end data
+		>
+	>
+	<L
+		<U4 CEID {VfeiName="Z1_GRIND_START"} 230>
+		<L
+			<V RPTID 230>   * Wafer ID at Z1 start grinding
+		>
+	>
+	<L
+		<U4 CEID {VfeiName="Z1_GRIND_END"} 231>
+		<L
+			<V RPTID 231>   * Wafer ID at Z1 end grinding
+		>
+	>
+	<L
+		<U4 CEID {VfeiName="Z2_GRIND_START"} 232>
+		<L
+			<V RPTID 232>   * Wafer ID at Z2 start grinding
+		>
+	>
+	<L
+		<U4 CEID {VfeiName="Z2_GRIND_END"} 233>
+		<L
+			<V RPTID 233>   * Wafer ID at Z2 end grinding
+		>
+	>
+	<L
+		<U4 CEID {VfeiName="OPTION_WAFERID_READER_WAFER_ID_READ"} 318>
+		<L
+			<V RPTID 318>  * Wafer ID Reader Wafer ID Read
+		>
+	>
+	<L
+		<U4 CEID {VfeiName="OPTION_NCG_Z2_NCG_ROTATION_END"} 269>
+		<L
+			<V RPTID 269>  * ncg measurement_1
+		>
+	>
+	<L
+		<U4 CEID {VfeiName="OPTION_Z2_AUTO_TTV_ADJ"} 271>
+		<L
+			<V RPTID 271>  * ncg measurement_2
+		>
+	>
+	<L
+		<U4 CEID {VfeiName="Z1_COMPLETED_ZEROING"} 400>
+		<L
+			<V RPTID 400>  * fine adjustment_1
+		>
+	>
+	<L
+		<U4 CEID {VfeiName="Z2_COMPLETED_ZEROING"} 401>
+		<L
+			<V RPTID 401>  * fine adjustment_2
+		>
+	>
+ >
+>
+.
+
+ER_DISABLE: S2F37 W  *  Enable-disable event report
+<L
+  <Boolean false >   *  Collection event enable-disable code
+  <L                 *  CollectionEventIdList
+  >
+>
+.
+ER_ENABLE: S2F37 W  *  Enable-disable event report
+<L
+  <Boolean true >   *  Collection event enable-disable code
+  <L                *  CollectionEventIdList
+  >
+>
+.
+
+EAS_ENABLE: S5F3 W * Enable all Alarms
+<L
+  <B ALED 0x80>
+  <U4 ALID >
+>
+.
+
+EAS_DISABLE: S5F3 W  *  Disables alarm send
+<L
+  <V ALED 00 >       *  Alarm enable-disable code, 128=enable, 00=disable
+  <V ALID    >       *  Alarm identification
+>
+.
+
+DATAVARIABLES:
+<L
+	<V DVID {VfeiName="PPORGNAME" VfeiType="A"} 20000>
+	<V DVID {VfeiName="PPNEWNAME" VfeiType="A"} 20001>
+	<V DVID {VfeiName="EVENT_LIMIT" VfeiType="U4"} 20002>
+	<V DVID {VfeiName="LIMIT_VARIABLE" VfeiType="U4"} 20003>
+	<V DVID {VfeiName="TRANSITION_TYPE" VfeiType="B"} 20004>
+
+	<L
+		<V DVID {VfeiName="ALARMS_SET" VfeiType="L"} 20005>
+		<L
+			<V  {VfeiName="ALARMS_SET_V" VfeiType="U4"}>
+		>
+	>
+	<V DVID {VfeiName="ALARM_ID" VfeiType="U4"} 20006>
+	<V DVID {VfeiName="ALID" VfeiType="U4"} 20007>
+	<V DVID {VfeiName="ALCD" VfeiType="B"} 20008>
+	<V DVID {VfeiName="ALTX" VfeiType="A"} 20009>
+
+	<V DVID {VfeiName="ST_Z1_SPDL_CUR" VfeiType="U2"} 21003>
+	<V DVID {VfeiName="ST_Z2_SPDL_CUR" VfeiType="U2"} 21004>
+	<V DVID {VfeiName="ST_Z1_ORG_MAX" VfeiType="U4"} 21006>
+	<V DVID {VfeiName="ST_Z2_ORG_MAX" VfeiType="U4"} 21007>
+	<V DVID {VfeiName="ST_Z1_FIN_THICK" VfeiType="U4"} 21009>
+
+	<V DVID {VfeiName="ST_Z2_FIN_THICK" VfeiType="U4"} 21010>
+	<V DVID {VfeiName="ST_Z1_LOAD" VfeiType="U4"} 21011>
+	<V DVID {VfeiName="ST_Z2_LOAD" VfeiType="U4"} 21012>
+	<V DVID {VfeiName="ST_TT_CTNAME_1" VfeiType="A"} 21019>
+	<V DVID {VfeiName="ST_TT_CTNAME_2" VfeiType="A"} 21020>
+
+    <V DVID {VfeiName="STS_Z2_HOST_ORG_SI" VfeiType="U4"} 21044>
+    <V DVID {VfeiName="STS_Z2_HOST_ADJ" VfeiType="U4"} 21045>
+    <V DVID {VfeiName="STS_Z2_HOST_NO_SILICON" VfeiType="U4"} 21046>
+    <V DVID {VfeiName="STS_Z2_HOST_TAPE_THK_ERR" VfeiType="U4"} 21047>
+    <V DVID {VfeiName="STS_Z2_HOST_READ_TAPE_THK" VfeiType="U4"} 21048>
+
+    <V DVID {VfeiName="STS_Z2_HOST_QUALITY" VfeiType="U4"} 21049>
+    <V DVID {VfeiName="STS_Z2_HOST_REF" VfeiType="U4"} 21050>
+    <V DVID {VfeiName="STS_Z2_HOST_UPPER_LIM" VfeiType="U4"} 21051>
+    <V DVID {VfeiName="STS_Z2_HOST_LOWER_LIM" VfeiType="U4"} 21052>
+    <V DVID {VfeiName="STS_Z2_HOST_SAMPLE_TIME" VfeiType="U4"} 21053>
+
+    <V DVID {VfeiName="ST_Z2_H_AFTMEAS_THK" VfeiType="U4"} 21054>
+    <V DVID {VfeiName="ST_Z2_H_AFTMEAS_THK_1" VfeiType="I4"} 21055>
+    <V DVID {VfeiName="ST_Z2_H_AFTMEAS_THK_2" VfeiType="I4"} 21056>
+    <V DVID {VfeiName="ST_Z2_HOST_END_THK" VfeiType="U4"} 21061>
+    <V DVID {VfeiName="ST_Z2_HOST_MODE" VfeiType="A"} 21063>
+
+    <V DVID {VfeiName="ST_Z2_NCG_INTERN" VfeiType="I4"} 21064>
+    <V DVID {VfeiName="ST_Z2_HOST_TYPE" VfeiType="A"} 21065>
+    <V DVID {VfeiName="ST_Z2_HOST_CHG" VfeiType="A"} 21067>
+    <V DVID {VfeiName="ST_Z2_HOST_CHK_RES" VfeiType="A"} 21075>
+    <V DVID {VfeiName="ST_Z2_H_ORG_SI_MAX" VfeiType="U4"} 21077>
+
+    <V DVID {VfeiName="ST_Z2_H_ORG_SI_MIN" VfeiType="U4"} 21079>
+    <V DVID {VfeiName="STS_CTX1_CT_NAME" VfeiType="A"} 21080>
+    <V DVID {VfeiName="STS_CTX1W_AVE" VfeiType="I4"} 21081>
+    <V DVID {VfeiName="STS_CTX1T_AVE" VfeiType="I4"} 21082>
+    <V DVID {VfeiName="STS_CTX1W_MIN" VfeiType="I4"} 21083>
+
+    <V DVID {VfeiName="STS_CTX1T_MIN" VfeiType="I4"} 21084>
+    <V DVID {VfeiName="STS_CTX1W_MAX" VfeiType="I4"} 21085>
+    <V DVID {VfeiName="STS_CTX1T_MAX" VfeiType="I4"} 21086>
+    <V DVID {VfeiName="STS_CTX1W_DATA" VfeiType="I4"} 21087>
+    <V DVID {VfeiName="STS_CTX1T_DATA" VfeiType="I4"} 21088>
+
+    <V DVID {VfeiName="STS_CTX1W_DATA_1" VfeiType="I4"} 21089>
+    <V DVID {VfeiName="STS_CTX1T_DATA_1" VfeiType="I4"} 21090>
+    <V DVID {VfeiName="STS_CTX1W_DATA_2" VfeiType="I4"} 21091>
+    <V DVID {VfeiName="STS_CTX1T_DATA_2" VfeiType="I4"} 21092>
+    <V DVID {VfeiName="STS_CTX2_CT_NAME" VfeiType="A"} 21093>
+
+    <V DVID {VfeiName="STS_CTX2W_AVE" VfeiType="I4"} 21094>
+    <V DVID {VfeiName="STS_CTX2T_AVE" VfeiType="I4"} 21095>
+    <V DVID {VfeiName="STS_CTX2W_MIN" VfeiType="I4"} 21096>
+    <V DVID {VfeiName="STS_CTX2T_MIN" VfeiType="I4"} 21097>
+    <V DVID {VfeiName="STS_CTX2W_MAX" VfeiType="I4"} 21098>
+
+    <V DVID {VfeiName="STS_CTX2T_MAX" VfeiType="I4"} 21099>
+    <V DVID {VfeiName="STS_CTX2W_DATA" VfeiType="I4"} 21100>
+    <V DVID {VfeiName="STS_CTX2T_DATA" VfeiType="I4"} 21101>
+    <V DVID {VfeiName="STS_CTX2W_DATA_1" VfeiType="I4"} 21102>
+    <V DVID {VfeiName="STS_CTX2T_DATA_1" VfeiType="I4"} 21103>
+
+    <V DVID {VfeiName="STS_CTX2W_DATA_2" VfeiType="I4"} 21104>
+    <V DVID {VfeiName="STS_CTX2T_DATA_2" VfeiType="I4"} 21105>
+    <V DVID {VfeiName="DV_Z1_SPDL_ROT" VfeiType="I2"} 21123>
+    <V DVID {VfeiName="DV_Z1_SPDL_ROT_1" VfeiType="I2"} 21124>
+    <V DVID {VfeiName="DV_Z1_SPDL_ROT_2" VfeiType="I2"} 21125>
+
+    <V DVID {VfeiName="DV_Z1_SPDL_ROT_3" VfeiType="I2"} 21126>
+    <V DVID {VfeiName="DV_Z1_SPDL_ROT_4" VfeiType="I2"} 21127>
+    <V DVID {VfeiName="DV_Z1_SPDL_ROT_5" VfeiType="I2"} 21128>
+    <V DVID {VfeiName="DV_Z1_SPDL_ROT_6" VfeiType="I2"} 21129>
+    <V DVID {VfeiName="DV_Z1_SPDL_ROT_7" VfeiType="I2"} 21130>
+    <V DVID {VfeiName="DV_Z1_SPDL_ROT_8" VfeiType="I2"} 21131>
+
+    <V DVID {VfeiName="DV_Z2_SPDL_ROT" VfeiType="I2"} 21132>
+    <V DVID {VfeiName="DV_Z2_SPDL_ROT_1" VfeiType="I2"} 21133>
+    <V DVID {VfeiName="DV_Z2_SPDL_ROT_2" VfeiType="I2"} 21134>
+    <V DVID {VfeiName="DV_Z2_SPDL_ROT_3" VfeiType="I2"} 21135>
+    <V DVID {VfeiName="DV_Z2_SPDL_ROT_4" VfeiType="I2"} 21136>
+
+    <V DVID {VfeiName="DV_Z2_SPDL_ROT_5" VfeiType="I2"} 21137>
+    <V DVID {VfeiName="DV_Z2_SPDL_ROT_6" VfeiType="I2"} 21138>
+    <V DVID {VfeiName="DV_Z2_SPDL_ROT_7" VfeiType="I2"} 21139>
+    <V DVID {VfeiName="DV_Z2_SPDL_ROT_8" VfeiType="I2"} 21140>
+    <V DVID {VfeiName="Z2_HOST_THICK_A0" VfeiType="I4"} 21141>
+
+    <V DVID {VfeiName="Z2_HOST_THICK_A1" VfeiType="I4"} 21142>
+    <V DVID {VfeiName="Z2_HOST_THICK_A2" VfeiType="I4"} 21143>
+    <V DVID {VfeiName="Z2_HOST_THICK_A3" VfeiType="I4"} 21144>
+    <V DVID {VfeiName="Z2_HOST_THICK_A4" VfeiType="I4"} 21145>
+    <V DVID {VfeiName="Z2_HOST_NCG_AVE_A" VfeiType="I4"} 21146>
+
+    <V DVID {VfeiName="Z2_HOST_NCG_TTV_A" VfeiType="I4"} 21147>
+    <V DVID {VfeiName="TTV_CENT_MAX" VfeiType="I4"} 21173>
+    <V DVID {VfeiName="TTV_CENT_MIN" VfeiType="I4"} 21174>
+    <V DVID {VfeiName="TTV_MID_MIN" VfeiType="I4"} 21175>
+    <V DVID {VfeiName="TTV_MID_MIN" VfeiType="I4"} 21176>
+
+    <V DVID {VfeiName="TTV_EDGE_MIN" VfeiType="I4"} 21177>
+    <V DVID {VfeiName="TTV_EDGE_MIN" VfeiType="I4"} 21178>
+    <V DVID {VfeiName="TTV_MEAS_MID" VfeiType="I4"} 21179>
+    <V DVID {VfeiName="TTV_MEAS_EDGE" VfeiType="I4"} 21180>
+    <V DVID {VfeiName="TTV_ADJ_MID" VfeiType="I4"} 21181>
+
+    <V DVID {VfeiName="TTV_ADJ_EDGE" VfeiType="I4"} 21182>
+    <V DVID {VfeiName="TTV_ADJ_L" VfeiType="I4"} 21183>
+    <V DVID {VfeiName="TTV_ADJ_R" VfeiType="I4"} 21184>
+    <V DVID {VfeiName="TTV_Z2_HG_IN" VfeiType="I4"} 21185>
+    <V DVID {VfeiName="TTV_Z2_HG_OUT" VfeiType="I4"} 21186>
+
+    <V DVID {VfeiName="TTV_Z2_CT_ADJ" VfeiType="I4"} 21187>
+    <V DVID {VfeiName="WAFER_ID" VfeiType="A"} 21200>           * DV_WAFER_ID
+    <V DVID {VfeiName="DV_WAFER_ID_3" VfeiType="A"} 21203>
+    <V DVID {VfeiName="SUBST_ID" VfeiType="A"} 21212>     * DV_WAFER_ID_12
+    <V DVID {VfeiName="SUBST_ID" VfeiType="A"} 21213>     * DV_WAFER_ID_13
+
+    <V DVID {VfeiName="SUBST_ID" VfeiType="A"} 21216>     * DV_WAFER_ID_16
+    <V DVID {VfeiName="SUBST_ID" VfeiType="A"} 21217>     * DV_WAFER_ID_17
+    <V DVID {VfeiName="DV_WAFER_ID_18" VfeiType="A"} 21218>
+    <V DVID {VfeiName="DV_TT_CTNAME" VfeiType="A"} 21313>
+    <V DVID {VfeiName="DV_TT_CTNAME_17" VfeiType="A"} 21317>
+
+    <V DVID {VfeiName="DV_WIRLED" VfeiType="U4"} 21400>
+    <V DVID {VfeiName="WAFER_ID_READ" VfeiType="A"} 21401>             * DV_WIRSTR
+    <V DVID {VfeiName="DV_WIR_RELIABILITY" VfeiType="U4"} 21402>
+    <V DVID {VfeiName="DV_WIR_CHECKSUM_CODE" VfeiType="A"} 21403>
+    <V DVID {VfeiName="DV_WIR_CHECKSUM_JUDGEMENT" VfeiType="A"} 21404>
+>.
+
+STATUSVARIABLES:
+<L
+	<L
+		<V SVID {VfeiName="ALARMS_ENABLED" VfeiType="L"} 1>
+		<L
+			<V {VfeiName="ALID"} > * Alarm ID
+		>
+	>
+	<V SVID {VfeiName="CLOCK" VfeiType="A"} 2>
+	<V SVID {VfeiName="CONTROL_STATE" VfeiType="B" SecsValueToVfeiText="true"} 3>
+	<L
+		<V SVID {VfeiName="EVENTS_ENABLED" VfeiType="L"} 4>
+		<L
+			<V {VfeiName="CEID"}> * Collection ID
+		>
+	>
+	<V SVID {VfeiName="PPEXECNAME" VfeiType="A"} 5>
+
+	<V SVID {VfeiName="PREVIOUS_PROCESS_STATE" VfeiType="U1"} 6>
+	<V SVID {VfeiName="PROCESS_STATE" VfeiType="U1" SecsValueToVfeiText="true"} 7>
+	<V SVID {VfeiName="SPOOL_COUNT_ACTUAL" VfeiType="U4"} 8>
+	<V SVID {VfeiName="SPOOL_COUNT_TOTAL" VfeiType="U4"} 9>
+	<V SVID {VfeiName="SPOOL_FULL_TIME" VfeiType="A"} 10>
+
+	<V SVID {VfeiName="SPOOL_START_TIME" VfeiType="A"} 11>
+	<V SVID {VfeiName="SPOOL_STATUS" VfeiType="U1"} 12>
+	<V SVID {VfeiName="SPOOL_FULL" VfeiType="U1"} 13>
+	<V SVID {VfeiName="READYSCREEN" VfeiType="U4"} 20>
+	<V SVID {VfeiName="ST_WAFER_ID_1" VfeiType="A"} 701>
+
+	<V SVID {VfeiName="ST_WAFER_ID_2" VfeiType="A"} 702>
+	<V SVID {VfeiName="ST_WAFER_ID_3" VfeiType="A"} 703>
+	<V SVID {VfeiName="ST_WAFER_ID_4" VfeiType="A"} 704>
+	<V SVID {VfeiName="ST_WAFER_ID_5" VfeiType="A"} 705>
+	<V SVID {VfeiName="ST_WAFER_ID_6" VfeiType="A"} 706>
+
+	<V SVID {VfeiName="ST_WAFER_ID_7" VfeiType="A"} 707>
+	<V SVID {VfeiName="ST_WAFER_ID_8" VfeiType="A"} 708>
+	<V SVID {VfeiName="ST_WAFER_ID_9" VfeiType="A"} 709>
+	<V SVID {VfeiName="ST_WAFER_ID_10" VfeiType="A"} 710>
+	<V SVID {VfeiName="ST_WAFER_ID_11" VfeiType="A"} 711>
+
+	<V SVID {VfeiName="ST_WAFER_ID_12" VfeiType="A"} 712>
+	<V SVID {VfeiName="TIME" VfeiType="A"} 801>
+	<V SVID {VfeiName="CURALMID" VfeiType="U4"} 810>
+	<V SVID {VfeiName="PPCHGNAME" VfeiType="A"} 813>
+	<V SVID {VfeiName="PPCHGSTAT" VfeiType="U1"} 814>
+
+	<V SVID {VfeiName="LOTID_1" VfeiType="A"} 900>
+	<V SVID {VfeiName="PPID_1" VfeiType="A"} 901>
+	<V SVID {VfeiName="LOADED_WAFER_1" VfeiType="U1"} 902>
+	<V SVID {VfeiName="UNLOADED_WAFER_1" VfeiType="U1"} 903>
+	<V SVID {VfeiName="LOTID_2" VfeiType="A"} 930>
+
+	<V SVID {VfeiName="PPID_2" VfeiType="A"} 931>
+	<V SVID {VfeiName="LOADED_WAFER_2" VfeiType="U1"} 932>
+	<V SVID {VfeiName="UNLOADED_WAFER_2" VfeiType="U1"} 933>
+	<V SVID {VfeiName="FLAG_INITIAL" VfeiType="U1"} 1000>
+	<V SVID {VfeiName="PSS_CST_1" VfeiType="U1"} 1001>
+
+	<V SVID {VfeiName="PSS_CST_2" VfeiType="U1"} 1002>
+	<V SVID {VfeiName="ST_Z1_ELECUR" VfeiType="U2"} 2000>
+	<V SVID {VfeiName="ST_Z2_ELECUR" VfeiType="U2"} 2001>
+	<V SVID {VfeiName="ST_Z1_ELECUR_1" VfeiType="U2"} 2003>
+    <V SVID {VfeiName="ST_Z2_ELECUR_1" VfeiType="U2"} 2004>
+
+	<V SVID {VfeiName="ST_Z1_TOTAL_WEAR" VfeiType="U4"} 2006>
+	<V SVID {VfeiName="ST_Z2_TOTAL_WEAR" VfeiType="U4"} 2007>
+	<V SVID {VfeiName="ST_Z1_WHL_WEAR" VfeiType="U4"} 2009>
+	<V SVID {VfeiName="ST_Z2_WHL_WEAR" VfeiType="U4"} 2010>
+	<V SVID {VfeiName="ST_Z1_USABLE_TOOTH" VfeiType="U4"} 2012>
+
+	<V SVID {VfeiName="ST_Z2_USABLE_TOOTH" VfeiType="U4"} 2013>
+	<V SVID {VfeiName="ST_Z1_WHL_WEAR_RATIO" VfeiType="U4"} 2015>
+	<V SVID {VfeiName="ST_Z2_WHL_WEAR_RATIO" VfeiType="U4"} 2016>
+	<V SVID {VfeiName="ST_Z1_ESTIMATED_WF" VfeiType="U4"} 2018>
+	<V SVID {VfeiName="ST_Z2_ESTIMATED_WF" VfeiType="U4"} 2019>
+
+	<V SVID {VfeiName="ST_Z1_GROUND_WAFERS" VfeiType="U4"} 2021>
+	<V SVID {VfeiName="ST_Z2_GROUND_WAFERS" VfeiType="U4"} 2022>
+	<V SVID {VfeiName="ST_TOTAL_WAFERS" VfeiType="U4"} 2024>
+	<V SVID {VfeiName="ST_TOTAL_TIME" VfeiType="U4"} 2025>
+	<V SVID {VfeiName="ST_WARMUP_TIME" VfeiType="U4"} 2026>
+
+	<V SVID {VfeiName="ST_Z1_SPDL_RPM" VfeiType="I2"} 2027>
+    <V SVID {VfeiName="ST_Z2_SPDL_RPM" VfeiType="I2"} 2028>
+	<V SVID {VfeiName="ST_Z1_NOZZLE_QTY" VfeiType="U4"} 2030>
+	<V SVID {VfeiName="ST_Z2_NOZZLE_QTY" VfeiType="U4"} 2031>
+	<V SVID {VfeiName="ST_FLOW_RATE_4" VfeiType="U4"} 2050>
+
+	<V SVID {VfeiName="ST_FLOW_RATE_5" VfeiType="U4"} 2051>
+	<V SVID {VfeiName="ST_FLOW_RATE_6" VfeiType="U4"} 2052>
+	<V SVID {VfeiName="ST_FLOW_RATE_7" VfeiType="U4"} 2053>
+	<V SVID {VfeiName="ST_FLOW_RATE_8" VfeiType="U4"} 2054>
+	<V SVID {VfeiName="ST_FLOW_RATE_9" VfeiType="U4"} 2055>
+
+	<V SVID {VfeiName="ST_FLOW_RATE_10" VfeiType="U4"} 2056>
+	<V SVID {VfeiName="ST_FLOW_RATE_11" VfeiType="U4"} 2057>
+	<V SVID {VfeiName="ST_FLOW_RATE_12" VfeiType="U4"} 2058>
+	<V SVID {VfeiName="ST_FLOW_RATE_13" VfeiType="U4"} 2059>
+	<V SVID {VfeiName="ST_FLOW_RATE_15" VfeiType="U4"} 2061>
+
+	<V SVID {VfeiName="ST_Z1_GAUGE_20" VfeiType="U4"} 2080>
+	<V SVID {VfeiName="ST_Z1_GAUGE_21" VfeiType="U4"} 2081>
+	<V SVID {VfeiName="ST_Z2_GAUGE_20" VfeiType="U4"} 2082>
+	<V SVID {VfeiName="ST_Z2_GAUGE_21" VfeiType="U4"} 2083>
+	<V SVID {VfeiName="ST_PRESS_VAL" VfeiType="I2"} 2100>
+
+	<V SVID {VfeiName="ST_PRESS_VAL_1" VfeiType="I2"} 2101>
+	<V SVID {VfeiName="ST_PRESS_VAL_2" VfeiType="I2"} 2102>
+	<V SVID {VfeiName="ST_PRESS_VAL_3" VfeiType="I2"} 2103>
+	<V SVID {VfeiName="ST_PRESS_VAL_4" VfeiType="I2"} 2104>
+
+	<V SVID {VfeiName="ST_PRESS_VAL_5" VfeiType="I2"} 2105>
+	<V SVID {VfeiName="ST_PRESS_VAL_6" VfeiType="I2"} 2106>
+	<V SVID {VfeiName="ST_PRESS_VAL_7" VfeiType="I2"} 2107>
+	<V SVID {VfeiName="ST_PRESS_VAL_8" VfeiType="I2"} 2108>
+	<V SVID {VfeiName="ST_PRESS_VAL_16" VfeiType="I2"} 2109>
+
+	<V SVID {VfeiName="ST_PRESS_VAL_17" VfeiType="I2"} 2117>
+	<V SVID {VfeiName="ST_PRESS_VAL_18" VfeiType="I2"} 2118>
+	<V SVID {VfeiName="ST_PRESS_VAL_19" VfeiType="I2"} 2119>
+	<V SVID {VfeiName="ST_PRESS_VAL_20" VfeiType="I2"} 2120>
+	<V SVID {VfeiName="ST_PRESS_VAL_32" VfeiType="I2"} 2132>
+
+	<V SVID {VfeiName="ST_PRESS_VAL_33" VfeiType="I2"} 2133>
+	<V SVID {VfeiName="ST_PRESS_VAL_34" VfeiType="I2"} 2134>
+	<V SVID {VfeiName="ST_PRESS_VAL_35" VfeiType="I2"} 2135>
+	<V SVID {VfeiName="ST_PRESS_VAL_37" VfeiType="I2"} 2137>
+	<V SVID {VfeiName="ST_PRESS_VAL_38" VfeiType="I2"} 2138>
+
+	<V SVID {VfeiName="ST_PRESS_VAL_39" VfeiType="I2"} 2139>
+	<V SVID {VfeiName="ST_PRESS_VAL_40" VfeiType="I2"} 2140>
+	<V SVID {VfeiName="ST_PRESS_VAL_42" VfeiType="I2"} 2142>
+	<V SVID {VfeiName="ST_PRESS_VAL_44" VfeiType="I2"} 2144>
+	<V SVID {VfeiName="ST_PRESS_VAL_45" VfeiType="I2"} 2145>
+
+	<V SVID {VfeiName="ST_PRESS_VAL_48" VfeiType="I2"} 2148>
+	<V SVID {VfeiName="ST_PRESS_VAL_49" VfeiType="I2"} 2149>
+	<V SVID {VfeiName="ST_PRESS_VAL_50" VfeiType="I2"} 2150>
+	<V SVID {VfeiName="ST_PRESS_VAL_51" VfeiType="I2"} 2151>
+	<V SVID {VfeiName="ST_PRESS_VAL_52" VfeiType="I2"} 2152>
+
+	<V SVID {VfeiName="ST_PRESS_VAL_53" VfeiType="I2"} 2153>
+	<V SVID {VfeiName="ST_PRESS_VAL_54" VfeiType="I2"} 2154>
+	<V SVID {VfeiName="ST_PRESS_VAL_55" VfeiType="I2"} 2155>
+	<V SVID {VfeiName="ST_PRESS_VAL_56" VfeiType="I2"} 2156>
+	<V SVID {VfeiName="ST_PRESS_VAL_57" VfeiType="I2"} 2157>
+
+	<V SVID {VfeiName="ST_PRESS_VAL_58" VfeiType="I2"} 2158>
+	<V SVID {VfeiName="ST_PRESS_VAL_59" VfeiType="I2"} 2159>
+	<V SVID {VfeiName="ST_PRESS_VAL_60" VfeiType="I2"} 2160>
+	<V SVID {VfeiName="ST_PRESS_VAL_61" VfeiType="I2"} 2161>
+	<V SVID {VfeiName="ST_PRESS_VAL_62" VfeiType="I2"} 2162>
+
+	<V SVID {VfeiName="ST_CT_PRESS" VfeiType="U4"} 2220>
+	<V SVID {VfeiName="ST_CT_PRESS_1" VfeiType="U4"} 2221>
+	<V SVID {VfeiName="ST_CT_PRESS_2" VfeiType="U4"} 2222>
+	<V SVID {VfeiName="ST_CT_PRESS_3" VfeiType="U4"} 2223>
+	<V SVID {VfeiName="ST_CT_PRESS_5" VfeiType="U4"} 2225>
+
+	<V SVID {VfeiName="ST_CT_PRESS_6" VfeiType="U4"} 2226>
+	<V SVID {VfeiName="ST_CT_PRESS_7" VfeiType="U4"} 2227>
+	<V SVID {VfeiName="ST_CT_PRESS_8" VfeiType="U4"} 2228>
+	<V SVID {VfeiName="ST_CT_PRESS_10" VfeiType="U4"} 2230>
+	<V SVID {VfeiName="ST_CT_PRESS_11" VfeiType="U4"} 2231>
+
+	<V SVID {VfeiName="ST_CT_PRESS_12" VfeiType="U4"} 2232>
+	<V SVID {VfeiName="ST_CT_PRESS_13" VfeiType="U4"} 2233>
+	<V SVID {VfeiName="ST_NCG_ONLY_THICK_1" VfeiType="I4"} 2300>
+	<V SVID {VfeiName="ST_NCG_THICK_1" VfeiType="I4"} 2301>
+	<V SVID {VfeiName="ST_Z1_GAUGE_5" VfeiType="I4"} 13150>
+
+	<V SVID {VfeiName="ST_Z1_GAUGE_1" VfeiType="I4"} 13151>
+	<V SVID {VfeiName="ST_Z2_GAUGE_5" VfeiType="I4"} 13152>
+	<V SVID {VfeiName="ST_Z2_GAUGE_1" VfeiType="I4"} 13153>
+	<V SVID {VfeiName="ST_MA_WCOUNT_1" VfeiType="I4"} 13200>
+	<V SVID {VfeiName="ST_MA_WCOUNT_2" VfeiType="I4"} 13201>
+
+	<V SVID {VfeiName="ST_MB_WCOUNT_1" VfeiType="I4"} 13202>
+	<V SVID {VfeiName="ST_MB_WCOUNT_2" VfeiType="I4"} 13203>
+
+
+
+>.
+
+EQUIPMENTCONSTANTS:
+<L
+	<V ECID {VfeiName="INIT_COMM_STATE" VfeiType="A"} 10000>
+	<V ECID {VfeiName="EST_COMM_TIME_OUT" VfeiType="U2"} 10001>
+	<V ECID {VfeiName="CONVERSATION_TIMEOUT" VfeiType="U2"} 10002>
+	<V ECID {VfeiName="INIT" VfeiType="U2"} 10003>
+	<V ECID {VfeiName="GEM_BRATE" VfeiType="U2"} 10004>
+
+	<V ECID {VfeiName="DEVID" VfeiType="U2"} 10005>
+	<V ECID {VfeiName="T1" VfeiType="U2"} 10006>
+	<V ECID {VfeiName="T2" VfeiType="U2"} 10007>
+	<V ECID {VfeiName="T3" VfeiType="U4"} 10008>
+	<V ECID {VfeiName="T4" VfeiType="U4"} 10009>
+
+	<V ECID {VfeiName="T5" VfeiType="U4"} 10010>
+	<V ECID {VfeiName="T6" VfeiType="U4"} 10011>
+	<V ECID {VfeiName="T7" VfeiType="U4"} 10012>
+	<V ECID {VfeiName="T8" VfeiType="U4"} 10013>
+	<V ECID {VfeiName="MODE" VfeiType="A"} 10014>
+
+	<V ECID {VfeiName="HOSTNAME" VfeiType="A"} 10015>
+	<V ECID {VfeiName="HSMS_PORTNO" VfeiType="U2"} 10016>
+	<V ECID {VfeiName="GEM_LINKLIST" VfeiType="U2"} 10017>
+	<V ECID {VfeiName="MAX_SPOOL_TRANSMIT" VfeiType="U4"} 10018>
+	<V ECID {VfeiName="OW_SPOOL" VfeiType="B"} 10019>
+
+	<V ECID {VfeiName="SPOOL_MAX" VfeiType="U4"} 10020>
+	<V ECID {VfeiName="SPOOL" VfeiType="B"} 10021>
+	<V ECID {VfeiName="TIME_FORMAT" VfeiType="B"} 10022>
+	<V ECID {VfeiName="MAC_NO" VfeiType="A"} 10023>
+	<V ECID {VfeiName="HEARTBEAT" VfeiType="U2"} 10024>
+
+	<V ECID {VfeiName="RTY" VfeiType="U1"} 10026>
+	<V ECID {VfeiName="INIT_CONTROL_STATE" VfeiType="B"} 10031>
+	<V ECID {VfeiName="ONLINE_SUB_STATE" VfeiType="B"} 10032>
+	<V ECID {VfeiName="OFFLINE_SUB_STATE" VfeiType="B"} 10033>
+	<V ECID {VfeiName="OFFLINE_FALIED" VfeiType="B"} 10034>
+
+	<V ECID {VfeiName="PROTOCOL" VfeiType="A"} 10035>
+	<V ECID {VfeiName="TIME_SET" VfeiType="A"} 10037>
+	<V ECID {VfeiName="OPEN_TRAN_SND_MAX" VfeiType="U2"} 10038>
+	<V ECID {VfeiName="OPEN_TRAN_SND_MIN" VfeiType="U2"} 10039>
+	<V ECID {VfeiName="COM_PORT" VfeiType="A"} 10040>
+
+	<V ECID {VfeiName="CONTENTION" VfeiType="A"} 10041>
+	<V ECID {VfeiName="DUP" VfeiType="A"} 10042>
+	<V ECID {VfeiName="CS1_CST_TYPE" VfeiType="A"} 14000>
+	<V ECID {VfeiName="CS1_CST_TYPE_1" VfeiType="A"} 14001>
+	<V ECID {VfeiName="CS1_CST_TYPE_2" VfeiType="A"} 14002>
+
+	<V ECID {VfeiName="CS1_CST_TYPE_3" VfeiType="A"} 14003>
+	<V ECID {VfeiName="CS1_CST_TYPE_4" VfeiType="A"} 14004>
+	<V ECID {VfeiName="CS1_CST_TYPE_5" VfeiType="A"} 14005>
+	<V ECID {VfeiName="CS1_CST_TYPE_6" VfeiType="A"} 14006>
+	<V ECID {VfeiName="CS1_CST_TYPE_7" VfeiType="A"} 14007>
+
+	<V ECID {VfeiName="INCH_WAFERS_1" VfeiType="U2"} 14010>
+	<V ECID {VfeiName="INCH_WAFERS_1_1" VfeiType="U2"} 14011>
+	<V ECID {VfeiName="INCH_WAFERS_1_2" VfeiType="U2"} 14012>
+	<V ECID {VfeiName="INCH_WAFERS_1_3" VfeiType="U2"} 14013>
+	<V ECID {VfeiName="INCH_WAFERS_1_4" VfeiType="U2"} 14014>
+
+	<V ECID {VfeiName="INCH_WAFERS_1_5" VfeiType="U2"} 14015>
+	<V ECID {VfeiName="INCH_WAFERS_1_6" VfeiType="U2"} 14016>
+	<V ECID {VfeiName="INCH_WAFERS_1_7" VfeiType="U2"} 14017>
+	<V ECID {VfeiName="CS1_FIRST_PITCH" VfeiType="U4"} 14020>
+	<V ECID {VfeiName="CS1_FIRST_PITCH_1" VfeiType="U4"} 14021>
+
+	<V ECID {VfeiName="CS1_FIRST_PITCH_2" VfeiType="U4"} 14022>
+	<V ECID {VfeiName="CS1_FIRST_PITCH_3" VfeiType="U4"} 14023>
+	<V ECID {VfeiName="CS1_FIRST_PITCH_4" VfeiType="U4"} 14024>
+	<V ECID {VfeiName="CS1_FIRST_PITCH_5" VfeiType="U4"} 14025>
+	<V ECID {VfeiName="CS1_FIRST_PITCH_6" VfeiType="U4"} 14026>
+
+	<V ECID {VfeiName="CS1_FIRST_PITCH_7" VfeiType="U4"} 14027>
+	<V ECID {VfeiName="CS1_INDEX_PITCH" VfeiType="U4"} 14030>
+	<V ECID {VfeiName="CS1_INDEX_PITCH_1" VfeiType="U4"} 14031>
+	<V ECID {VfeiName="CS1_INDEX_PITCH_2" VfeiType="U4"} 14032>
+	<V ECID {VfeiName="CS1_INDEX_PITCH_3" VfeiType="U4"} 14033>
+
+	<V ECID {VfeiName="CS1_INDEX_PITCH_4" VfeiType="U4"} 14034>
+	<V ECID {VfeiName="CS1_INDEX_PITCH_5" VfeiType="U4"} 14035>
+	<V ECID {VfeiName="CS1_INDEX_PITCH_6" VfeiType="U4"} 14036>
+	<V ECID {VfeiName="CS1_INDEX_PITCH_7" VfeiType="U4"} 14037>
+	<V ECID {VfeiName="CS1_UNLOAD_ADJ" VfeiType="I4"} 14040>
+
+	<V ECID {VfeiName="CS1_UNLOAD_ADJ_1" VfeiType="I4"} 14041>
+	<V ECID {VfeiName="CS1_UNLOAD_ADJ_2" VfeiType="I4"} 14042>
+	<V ECID {VfeiName="CS1_UNLOAD_ADJ_3" VfeiType="I4"} 14043>
+	<V ECID {VfeiName="CS1_UNLOAD_ADJ_4" VfeiType="I4"} 14044>
+	<V ECID {VfeiName="CS1_UNLOAD_ADJ_5" VfeiType="I4"} 14045>
+
+	<V ECID {VfeiName="CS1_UNLOAD_ADJ_6" VfeiType="I4"} 14046>
+	<V ECID {VfeiName="CS1_UNLOAD_ADJ_7" VfeiType="I4"} 14047>
+	<V ECID {VfeiName="CS1_X_SHRINK_ADJ" VfeiType="I4"} 14050>
+	<V ECID {VfeiName="CS1_X_SHRINK_ADJ_1" VfeiType="I4"} 14051>
+	<V ECID {VfeiName="CS1_X_SHRINK_ADJ_2" VfeiType="I4"} 14052>
+
+	<V ECID {VfeiName="CS1_X_SHRINK_ADJ_3" VfeiType="I4"} 14053>
+	<V ECID {VfeiName="CS1_X_SHRINK_ADJ_4" VfeiType="I4"} 14054>
+	<V ECID {VfeiName="CS1_X_SHRINK_ADJ_5" VfeiType="I4"} 14055>
+	<V ECID {VfeiName="CS1_X_SHRINK_ADJ_6" VfeiType="I4"} 14056>
+	<V ECID {VfeiName="CS1_X_SHRINK_ADJ_7" VfeiType="I4"} 14057>
+
+	<V ECID {VfeiName="CS1_Z_LD_UP_ADJ" VfeiType="I4"} 14060>
+	<V ECID {VfeiName="CS1_Z_LD_UP_ADJ_1" VfeiType="I4"} 14061>
+	<V ECID {VfeiName="CS1_Z_LD_UP_ADJ_2" VfeiType="I4"} 14062>
+	<V ECID {VfeiName="CS1_Z_LD_UP_ADJ_3" VfeiType="I4"} 14063>
+	<V ECID {VfeiName="CS1_Z_LD_UP_ADJ_4" VfeiType="I4"} 14064>
+
+	<V ECID {VfeiName="CS1_Z_LD_UP_ADJ_5" VfeiType="I4"} 14065>
+	<V ECID {VfeiName="CS1_Z_LD_UP_ADJ_6" VfeiType="I4"} 14066>
+	<V ECID {VfeiName="CS1_Z_LD_UP_ADJ_7" VfeiType="I4"} 14067>
+	<V ECID {VfeiName="CS1_Z_UL_DW_ADJ" VfeiType="I4"} 14070>
+	<V ECID {VfeiName="CS1_Z_UL_DW_ADJ_1" VfeiType="I4"} 14071>
+
+	<V ECID {VfeiName="CS1_Z_UL_DW_ADJ_2" VfeiType="I4"} 14072>
+	<V ECID {VfeiName="CS1_Z_UL_DW_ADJ_3" VfeiType="I4"} 14073>
+	<V ECID {VfeiName="CS1_Z_UL_DW_ADJ_4" VfeiType="I4"} 14074>
+	<V ECID {VfeiName="CS1_Z_UL_DW_ADJ_5" VfeiType="I4"} 14075>
+	<V ECID {VfeiName="CS1_Z_UL_DW_ADJ_6" VfeiType="I4"} 14076>
+
+	<V ECID {VfeiName="CS1_Z_UL_DW_ADJ_7" VfeiType="I4"} 14077>
+	<V ECID {VfeiName="CS1_FIRST_PITCH_ADJ" VfeiType="I4"} 14080>
+	<V ECID {VfeiName="CS1_FIRST_PITCH_ADJ_1" VfeiType="I4"} 14081>
+	<V ECID {VfeiName="CS1_FIRST_PITCH_ADJ_2" VfeiType="I4"} 14082>
+	<V ECID {VfeiName="CS1_FIRST_PITCH_ADJ_3" VfeiType="I4"} 14083>
+
+	<V ECID {VfeiName="CS1_FIRST_PITCH_ADJ_4" VfeiType="I4"} 14084>
+	<V ECID {VfeiName="CS1_FIRST_PITCH_ADJ_5" VfeiType="I4"} 14085>
+	<V ECID {VfeiName="CS1_FIRST_PITCH_ADJ_6" VfeiType="I4"} 14086>
+	<V ECID {VfeiName="CS1_FIRST_PITCH_ADJ_7" VfeiType="I4"} 14087>
+	<V ECID {VfeiName="CS1_Z_UL_PULL_ADJ" VfeiType="I4"} 14090>
+
+	<V ECID {VfeiName="CS1_Z_UL_PULL_ADJ_1" VfeiType="I4"} 14091>
+	<V ECID {VfeiName="CS1_Z_UL_PULL_ADJ_2" VfeiType="I4"} 14092>
+	<V ECID {VfeiName="CS1_Z_UL_PULL_ADJ_3" VfeiType="I4"} 14093>
+	<V ECID {VfeiName="CS1_Z_UL_PULL_ADJ_4" VfeiType="I4"} 14094>
+	<V ECID {VfeiName="CS1_Z_UL_PULL_ADJ_5" VfeiType="I4"} 14095>
+
+	<V ECID {VfeiName="CS1_Z_UL_PULL_ADJ_6" VfeiType="I4"} 14096>
+	<V ECID {VfeiName="CS1_Z_UL_PULL_ADJ_7" VfeiType="I4"} 14097>
+	<V ECID {VfeiName="CS1_SPC_PUSH_DIST_5" VfeiType="I4"} 14105>
+	<V ECID {VfeiName="CS1_SPC_PUSH_DIST_6" VfeiType="I4"} 14106>
+	<V ECID {VfeiName="CS1_SPC_PUSH_DIST_7" VfeiType="I4"} 14107>
+
+	<V ECID {VfeiName="CS1_SPC_ESC_DIST_5" VfeiType="U4"} 14115>
+	<V ECID {VfeiName="CS1_SPC_ESC_DIST_6" VfeiType="U4"} 14116>
+	<V ECID {VfeiName="CS1_SPC_ESC_DIST_7" VfeiType="U4"} 14117>
+    <V ECID {VfeiName="CS2_CST_TYPE" VfeiType="A"} 14300>
+    <V ECID {VfeiName="CS2_CST_TYPE_1" VfeiType="A"} 14301>
+
+    <V ECID {VfeiName="CS2_CST_TYPE_2" VfeiType="A"} 14302>
+    <V ECID {VfeiName="CS2_CST_TYPE_3" VfeiType="A"} 14303>
+    <V ECID {VfeiName="CS2_CST_TYPE_4" VfeiType="A"} 14304>
+    <V ECID {VfeiName="CS2_CST_TYPE_5" VfeiType="A"} 14305>
+    <V ECID {VfeiName="CS2_CST_TYPE_6" VfeiType="A"} 14306>
+
+    <V ECID {VfeiName="CS2_CST_TYPE_7" VfeiType="A"} 14307>
+    <V ECID {VfeiName="INCH_WAFERS_2" VfeiType="U2"} 14310>
+    <V ECID {VfeiName="INCH_WAFERS_2_1" VfeiType="U2"} 14311>
+    <V ECID {VfeiName="INCH_WAFERS_2_2" VfeiType="U2"} 14312>
+    <V ECID {VfeiName="INCH_WAFERS_2_3" VfeiType="U2"} 14313>
+
+    <V ECID {VfeiName="INCH_WAFERS_2_4" VfeiType="U2"} 14314>
+    <V ECID {VfeiName="INCH_WAFERS_2_5" VfeiType="U2"} 14315>
+    <V ECID {VfeiName="INCH_WAFERS_2_6" VfeiType="U2"} 14316>
+    <V ECID {VfeiName="INCH_WAFERS_2_7" VfeiType="U2"} 14317>
+	<V ECID {VfeiName="CS2_FIRST_PITCH" VfeiType="U4"} 14320>
+
+	<V ECID {VfeiName="CS2_FIRST_PITCH_1" VfeiType="U4"} 14321>
+	<V ECID {VfeiName="CS2_FIRST_PITCH_2" VfeiType="U4"} 14322>
+	<V ECID {VfeiName="CS2_FIRST_PITCH_3" VfeiType="U4"} 14323>
+	<V ECID {VfeiName="CS2_FIRST_PITCH_4" VfeiType="U4"} 14324>
+	<V ECID {VfeiName="CS2_FIRST_PITCH_5" VfeiType="U4"} 14325>
+
+	<V ECID {VfeiName="CS2_FIRST_PITCH_6" VfeiType="U4"} 14326>
+	<V ECID {VfeiName="CS2_FIRST_PITCH_7" VfeiType="U4"} 14327>
+	<V ECID {VfeiName="CS2_INDEX_PITCH" VfeiType="U4"} 14330>
+	<V ECID {VfeiName="CS2_INDEX_PITCH_1" VfeiType="U4"} 14331>
+	<V ECID {VfeiName="CS2_INDEX_PITCH_2" VfeiType="U4"} 14332>
+
+	<V ECID {VfeiName="CS2_INDEX_PITCH_3" VfeiType="U4"} 14333>
+	<V ECID {VfeiName="CS2_INDEX_PITCH_4" VfeiType="U4"} 14334>
+	<V ECID {VfeiName="CS2_INDEX_PITCH_5" VfeiType="U4"} 14335>
+	<V ECID {VfeiName="CS2_INDEX_PITCH_6" VfeiType="U4"} 14336>
+	<V ECID {VfeiName="CS2_INDEX_PITCH_7" VfeiType="U4"} 14337>
+
+	<V ECID {VfeiName="CS2_UNLOAD_ADJ" VfeiType="I4"} 14340>
+	<V ECID {VfeiName="CS2_UNLOAD_ADJ_1" VfeiType="I4"} 14341>
+	<V ECID {VfeiName="CS2_UNLOAD_ADJ_2" VfeiType="I4"} 14342>
+	<V ECID {VfeiName="CS2_UNLOAD_ADJ_3" VfeiType="I4"} 14343>
+	<V ECID {VfeiName="CS2_UNLOAD_ADJ_4" VfeiType="I4"} 14344>
+
+	<V ECID {VfeiName="CS2_UNLOAD_ADJ_5" VfeiType="I4"} 14345>
+	<V ECID {VfeiName="CS2_UNLOAD_ADJ_6" VfeiType="I4"} 14346>
+	<V ECID {VfeiName="CS2_UNLOAD_ADJ_7" VfeiType="I4"} 14347>
+	<V ECID {VfeiName="CS2_X_SHRINK_ADJ" VfeiType="I4"} 14350>
+	<V ECID {VfeiName="CS2_X_SHRINK_ADJ_1" VfeiType="I4"} 14351>
+
+	<V ECID {VfeiName="CS2_X_SHRINK_ADJ_2" VfeiType="I4"} 14352>
+	<V ECID {VfeiName="CS2_X_SHRINK_ADJ_3" VfeiType="I4"} 14353>
+	<V ECID {VfeiName="CS2_X_SHRINK_ADJ_4" VfeiType="I4"} 14354>
+	<V ECID {VfeiName="CS2_X_SHRINK_ADJ_5" VfeiType="I4"} 14355>
+	<V ECID {VfeiName="CS2_X_SHRINK_ADJ_6" VfeiType="I4"} 14356>
+
+	<V ECID {VfeiName="CS2_X_SHRINK_ADJ_7" VfeiType="I4"} 14357>
+	<V ECID {VfeiName="CS2_Z_LD_UP_ADJ" VfeiType="I4"} 14360>
+	<V ECID {VfeiName="CS2_Z_LD_UP_ADJ_1" VfeiType="I4"} 14361>
+	<V ECID {VfeiName="CS2_Z_LD_UP_ADJ_2" VfeiType="I4"} 14362>
+	<V ECID {VfeiName="CS2_Z_LD_UP_ADJ_3" VfeiType="I4"} 14363>
+
+	<V ECID {VfeiName="CS2_Z_LD_UP_ADJ_4" VfeiType="I4"} 14364>
+	<V ECID {VfeiName="CS2_Z_LD_UP_ADJ_5" VfeiType="I4"} 14365>
+	<V ECID {VfeiName="CS2_Z_LD_UP_ADJ_6" VfeiType="I4"} 14366>
+	<V ECID {VfeiName="CS2_Z_LD_UP_ADJ_7" VfeiType="I4"} 14367>
+	<V ECID {VfeiName="CS2_Z_UL_DW_ADJ" VfeiType="I4"} 14370>
+
+	<V ECID {VfeiName="CS2_Z_UL_DW_ADJ_1" VfeiType="I4"} 14371>
+	<V ECID {VfeiName="CS2_Z_UL_DW_ADJ_2" VfeiType="I4"} 14372>
+	<V ECID {VfeiName="CS2_Z_UL_DW_ADJ_3" VfeiType="I4"} 14373>
+	<V ECID {VfeiName="CS2_Z_UL_DW_ADJ_4" VfeiType="I4"} 14374>
+	<V ECID {VfeiName="CS2_Z_UL_DW_ADJ_5" VfeiType="I4"} 14375>
+
+	<V ECID {VfeiName="CS2_Z_UL_DW_ADJ_6" VfeiType="I4"} 14376>
+	<V ECID {VfeiName="CS2_Z_UL_DW_ADJ_7" VfeiType="I4"} 14377>
+	<V ECID {VfeiName="CS2_FIRST_PITCH_ADJ" VfeiType="I4"} 14380>
+	<V ECID {VfeiName="CS2_FIRST_PITCH_ADJ_1" VfeiType="I4"} 14381>
+	<V ECID {VfeiName="CS2_FIRST_PITCH_ADJ_2" VfeiType="I4"} 14382>
+
+	<V ECID {VfeiName="CS2_FIRST_PITCH_ADJ_3" VfeiType="I4"} 14383>
+	<V ECID {VfeiName="CS2_FIRST_PITCH_ADJ_4" VfeiType="I4"} 14384>
+	<V ECID {VfeiName="CS2_FIRST_PITCH_ADJ_5" VfeiType="I4"} 14385>
+	<V ECID {VfeiName="CS2_FIRST_PITCH_ADJ_6" VfeiType="I4"} 14386>
+	<V ECID {VfeiName="CS2_FIRST_PITCH_ADJ_7" VfeiType="I4"} 14387>
+
+	<V ECID {VfeiName="CS2_Z_UL_PULL_ADJ" VfeiType="I4"} 14390>
+	<V ECID {VfeiName="CS2_Z_UL_PULL_ADJ_1" VfeiType="I4"} 14391>
+	<V ECID {VfeiName="CS2_Z_UL_PULL_ADJ_2" VfeiType="I4"} 14392>
+	<V ECID {VfeiName="CS2_Z_UL_PULL_ADJ_3" VfeiType="I4"} 14393>
+	<V ECID {VfeiName="CS2_Z_UL_PULL_ADJ_4" VfeiType="I4"} 14394>
+
+	<V ECID {VfeiName="CS2_Z_UL_PULL_ADJ_5" VfeiType="I4"} 14395>
+	<V ECID {VfeiName="CS2_Z_UL_PULL_ADJ_6" VfeiType="I4"} 14396>
+	<V ECID {VfeiName="CS2_Z_UL_PULL_ADJ_7" VfeiType="I4"} 14397>
+	<V ECID {VfeiName="CS2_SPC_PUSH_DIST_5" VfeiType="I4"} 14405>
+	<V ECID {VfeiName="CS2_SPC_PUSH_DIST_6" VfeiType="I4"} 14406>
+
+	<V ECID {VfeiName="CS2_SPC_PUSH_DIST_7" VfeiType="I4"} 14407>
+	<V ECID {VfeiName="CS2_SPC_ESC_DIST_5" VfeiType="U4"} 14415>
+	<V ECID {VfeiName="CS2_SPC_ESC_DIST_6" VfeiType="U4"} 14416>
+	<V ECID {VfeiName="CS2_SPC_ESC_DIST_7" VfeiType="U4"} 14417>
+	<V ECID {VfeiName="X_INCH_SIZE" VfeiType="A"} 14500>
+
+	<V ECID {VfeiName="X_INCH_CMNT" VfeiType="A"} 14501>
+	<V ECID {VfeiName="Y_INCH_SIZE" VfeiType="A"} 14502>
+	<V ECID {VfeiName="Y_INCH_CMNT" VfeiType="A"} 14503>
+	<V ECID {VfeiName="Z_INCH_SIZE" VfeiType="A"} 14504>
+	<V ECID {VfeiName="Z_INCH_CMNT" VfeiType="A"} 14505>
+
+	<V ECID {VfeiName="CSST_IONIZER_ERR" VfeiType="A"} 14510>
+	<V ECID {VfeiName="CSST_IONIZER_CTRL" VfeiType="A"} 14511>
+	<V ECID {VfeiName="CSST_IONIZER_ERR_1" VfeiType="A"} 14512>
+	<V ECID {VfeiName="CSST_IONIZER_CTRL_1" VfeiType="A"} 14513>
+	<V ECID {VfeiName="Z_USABLE_TOOTH" VfeiType="U4"} 15000>
+
+	<V ECID {VfeiName="Z_USABLE_TOOTH_1" VfeiType="U4"} 15001>
+	<V ECID {VfeiName="Z_MIN_TOOTH" VfeiType="U4"} 15003>
+	<V ECID {VfeiName="Z_MIN_TOOTH_1" VfeiType="U4"} 15004>
+	<V ECID {VfeiName="Z_LIMIT_TOOTH" VfeiType="U4"} 15006>
+	<V ECID {VfeiName="Z_LIMIT_TOOTH_1" VfeiType="U4"} 15007>
+
+	<V ECID {VfeiName="Z_SETUP_ALLOW" VfeiType="U4"} 15009>
+	<V ECID {VfeiName="Z_SETUP_ALLOW_1" VfeiType="U4"} 15010>
+	<V ECID {VfeiName="Z_EXCESSIVE_WEAR" VfeiType="U4"} 150112>
+	<V ECID {VfeiName="Z_EXCESSIVE_WEAR_1" VfeiType="U4"} 15013>
+	<V ECID {VfeiName="Z_BLK_GAUGE_HIGH" VfeiType="U4"} 15015>
+
+	<V ECID {VfeiName="Z_BLK_GAUGE_HIGH_1" VfeiType="U4"} 15016>
+	<V ECID {VfeiName="Z_SETUP_METHOD" VfeiType="A"} 15018>
+	<V ECID {VfeiName="Z_SETUP_METHOD_1" VfeiType="A"} 15019>
+	<V ECID {VfeiName="Z_WAF_ORG_THICK_LMT" VfeiType="U4"} 15021>
+	<V ECID {VfeiName="Z_WAF_ORG_THICK_LMT_1" VfeiType="U4"} 15022>
+
+	<V ECID {VfeiName="Z_HEIGHT_OFFSET" VfeiType="I4"} 15024>
+	<V ECID {VfeiName="Z_HEIGHT_OFFSET_1" VfeiType="I4"} 15025>
+	<V ECID {VfeiName="Z_DESCENT_CHK" VfeiType="A"} 15027>
+	<V ECID {VfeiName="Z_DESCENT_CHK_1" VfeiType="A"} 15028>
+	<V ECID {VfeiName="Z_DESCENT_IN" VfeiType="U4"} 15030>
+
+	<V ECID {VfeiName="Z_DESCENT_IN_1" VfeiType="U4"} 15031>
+	<V ECID {VfeiName="Z_DESCENT_OUT" VfeiType="U4"} 15033>
+	<V ECID {VfeiName="Z_DESCENT_OUT_1" VfeiType="U4"} 15034>
+	<V ECID {VfeiName="Z_OFFSET_WAFERS" VfeiType="U4"} 15036>
+	<V ECID {VfeiName="Z_OFFSET_WAFERS_1" VfeiType="U4"} 15037>
+
+	<V ECID {VfeiName="Z_OFFSET_AMOUNT" VfeiType="I4"} 15039>
+	<V ECID {VfeiName="Z_OFFSET_AMOUNT_1" VfeiType="I4"} 15040>
+	<V ECID {VfeiName="HG_WAT_QTY" VfeiType="U2"} 15042>
+	<V ECID {VfeiName="HG_WAT_QTY_1" VfeiType="U2"} 15043>
+	<V ECID {VfeiName="INIT_WARMUP_ACT" VfeiType="U2"} 15200>
+
+	<V ECID {VfeiName="HG_MIN_INTERIM" VfeiType="U4"} 15201>
+	<V ECID {VfeiName="HG_ORG_NG_DIFF" VfeiType="U4"} 15202>
+	<V ECID {VfeiName="ABOVE_UPPER_CONTROL" VfeiType="A"} 15203>
+	<V ECID {VfeiName="WHEEL_ESC" VfeiType="U4"} 15204>
+	<V ECID {VfeiName="WHEEL_ESC_LIM" VfeiType="U4"} 15205>
+
+	<V ECID {VfeiName="CONT_WF_ADJ_POS" VfeiType="A"} 15206>
+	<V ECID {VfeiName="CS1_X_CENTER_ADJ_1" VfeiType="I4"} 15401>
+	<V ECID {VfeiName="CS1_X_CENTER_ADJ_3" VfeiType="I4"} 15403>
+	<V ECID {VfeiName="CS1_X_CENTER_ADJ_4" VfeiType="I4"} 15404>
+	<V ECID {VfeiName="CS1_X_CENTER_ADJ_5" VfeiType="I4"} 15405>
+
+	<V ECID {VfeiName="CS1_X_CENTER_ADJ_6" VfeiType="I4"} 15406>
+	<V ECID {VfeiName="CS1_X_CENTER_ADJ_7" VfeiType="I4"} 15407>
+	<V ECID {VfeiName="CS1_THETA_STOP_ADJ_1" VfeiType="I4"} 15411>
+	<V ECID {VfeiName="CS1_THETA_STOP_ADJ_3" VfeiType="I4"} 15413>
+	<V ECID {VfeiName="CS1_THETA_STOP_ADJ_4" VfeiType="I4"} 15414>
+
+	<V ECID {VfeiName="CS1_THETA_STOP_ADJ_5" VfeiType="I4"} 15415>
+	<V ECID {VfeiName="CS1_THETA_STOP_ADJ_6" VfeiType="I4"} 15416>
+	<V ECID {VfeiName="CS1_THETA_STOP_ADJ_7" VfeiType="I4"} 15417>
+	<V ECID {VfeiName="CS2_X_CENTER_ADJ_1" VfeiType="I4"} 15421>
+	<V ECID {VfeiName="CS2_X_CENTER_ADJ_3" VfeiType="I4"} 15423>
+
+	<V ECID {VfeiName="CS2_X_CENTER_ADJ_4" VfeiType="I4"} 15424>
+	<V ECID {VfeiName="CS2_X_CENTER_ADJ_5" VfeiType="I4"} 15425>
+	<V ECID {VfeiName="CS2_X_CENTER_ADJ_6" VfeiType="I4"} 15426>
+	<V ECID {VfeiName="CS2_X_CENTER_ADJ_7" VfeiType="I4"} 15427>
+	<V ECID {VfeiName="CS2_THETA_STOP_ADJ_1" VfeiType="I4"} 15431>
+
+	<V ECID {VfeiName="CS2_THETA_STOP_ADJ_3" VfeiType="I4"} 15433>
+	<V ECID {VfeiName="CS2_THETA_STOP_ADJ_4" VfeiType="I4"} 15434>
+	<V ECID {VfeiName="CS2_THETA_STOP_ADJ_5" VfeiType="I4"} 15435>
+	<V ECID {VfeiName="CS2_THETA_STOP_ADJ_6" VfeiType="I4"} 15436>
+	<V ECID {VfeiName="CS2_THETA_STOP_ADJ_7" VfeiType="I4"} 15437>
+
+	<V ECID {VfeiName="PTBL_X_CENTER_ADJ" VfeiType="I4"} 15440>
+	<V ECID {VfeiName="PTBL_THETA_STOP_ADJ" VfeiType="I4"} 15441>
+	<V ECID {VfeiName="STBL_X_CENTER_ADJ" VfeiType="I4"} 15442>
+	<V ECID {VfeiName="STBL_THETA_STOP_ADJ" VfeiType="I4"} 15443>
+	<V ECID {VfeiName="TA_ORG_HPOS_ADJ" VfeiType="I4"} 15444>
+
+	<V ECID {VfeiName="TA_TURN_HPOS_ADJ" VfeiType="I4"} 15445>
+	<V ECID {VfeiName="PTBL_Z_LOAD_ADJ" VfeiType="U4"} 15446>
+	<V ECID {VfeiName="SPCV_LATE_OPEN" VfeiType="A"} 15650>
+	<V ECID {VfeiName="STBL_STOP_POS_CTL" VfeiType="A"} 15652>
+	<V ECID {VfeiName="STBL_ADJ_POS" VfeiType="U4"} 15653>
+
+	<V ECID {VfeiName="PT_SEARCH_SPEED" VfeiType="U4"} 15700>
+	<V ECID {VfeiName="PT_SEARCH_SPEED_1" VfeiType="U4"} 15701>
+	<V ECID {VfeiName="PT_SEARCH_SPEED_2" VfeiType="U4"} 15702>
+	<V ECID {VfeiName="PT_RETRY_TIMES" VfeiType="U2"} 15703>
+	<V ECID {VfeiName="PTBL_IMAGE_OUTPUT" VfeiType="A"} 15704>
+
+	<V ECID {VfeiName="PTBL_IMAGE_SAVE" VfeiType="A"} 15705>
+	<V ECID {VfeiName="PTBL_IMAGE_DELETE" VfeiType="A"} 15706>
+	<V ECID {VfeiName="REF_WF_DIAMETER" VfeiType="I4"} 15707>
+	<V ECID {VfeiName="REF_WF_DIAMETER_1" VfeiType="I4"} 15708>
+	<V ECID {VfeiName="REF_WF_DIAMETER_2" VfeiType="I4"} 15709>
+
+	<V ECID {VfeiName="REF_WF_DIAMETER_3" VfeiType="I4"} 15710>
+	<V ECID {VfeiName="REF_WF_DIAMETER_4" VfeiType="I4"} 15711>
+	<V ECID {VfeiName="REF_WF_DIAMETER_5" VfeiType="I4"} 15712>
+	<V ECID {VfeiName="REF_WF_DIAMETER_6" VfeiType="I4"} 15713>
+	<V ECID {VfeiName="REF_WF_DIAMETER_7" VfeiType="I4"} 15714>
+
+	<V ECID {VfeiName="REF_WF_LIMIT" VfeiType="I4"} 15715>
+	<V ECID {VfeiName="REF_WF_LIMIT_1" VfeiType="I4"} 15716>
+	<V ECID {VfeiName="REF_WF_LIMIT_2" VfeiType="I4"} 15717>
+	<V ECID {VfeiName="REF_WF_LIMIT_3" VfeiType="I4"} 15718>
+	<V ECID {VfeiName="REF_WF_LIMIT_4" VfeiType="I4"} 15719>
+
+	<V ECID {VfeiName="REF_WF_LIMIT_5" VfeiType="I4"} 15720>
+	<V ECID {VfeiName="REF_WF_LIMIT_6" VfeiType="I4"} 15721>
+	<V ECID {VfeiName="REF_WF_LIMIT_7" VfeiType="I4"} 15722>
+	<V ECID {VfeiName="PT_WID_RETRY_TIMES" VfeiType="U2"} 15732>
+	<V ECID {VfeiName="PTBL_IMAGE_PLOT" VfeiType="A"} 15723>
+
+	<V ECID {VfeiName="PT_OCR_TRAINING" VfeiType="A"} 15724>
+	<V ECID {VfeiName="TA1_ZADJ_CHUCK_A" VfeiType="I4"} 15800>
+	<V ECID {VfeiName="TA1_ZADJ_CHUCK_B" VfeiType="I4"} 15801>
+	<V ECID {VfeiName="TA1_ZADJ_CHUCK_C" VfeiType="I4"} 15802>
+	<V ECID {VfeiName="TA1_TADJ_CHUCK_A" VfeiType="I4"} 15804>
+
+	<V ECID {VfeiName="TA1_TADJ_CHUCK_B" VfeiType="I4"} 15805>
+	<V ECID {VfeiName="TA1_TADJ_CHUCK_C" VfeiType="I4"} 15806>
+	<V ECID {VfeiName="TA1_YADJ_CHUCK_A" VfeiType="I4"} 15808>
+	<V ECID {VfeiName="TA1_YADJ_CHUCK_B" VfeiType="I4"} 15809>
+	<V ECID {VfeiName="TA1_YADJ_CHUCK_C" VfeiType="I4"} 15810>
+
+	<V ECID {VfeiName="TA2_ZADJ_CHUCK_A" VfeiType="I4"} 15850>
+	<V ECID {VfeiName="TA2_ZADJ_CHUCK_B" VfeiType="I4"} 15851>
+	<V ECID {VfeiName="TA2_ZADJ_CHUCK_C" VfeiType="I4"} 15852>
+	<V ECID {VfeiName="TA2_TADJ_CHUCK_A" VfeiType="I4"} 15854>
+	<V ECID {VfeiName="TA2_TADJ_CHUCK_B" VfeiType="I4"} 15855>
+
+	<V ECID {VfeiName="TA2_TADJ_CHUCK_C" VfeiType="I4"} 15856>
+	<V ECID {VfeiName="TA2_YADJ_CHUCK_A" VfeiType="I4"} 15858>
+	<V ECID {VfeiName="TA2_YADJ_CHUCK_B" VfeiType="I4"} 15859>
+	<V ECID {VfeiName="TA2_YADJ_CHUCK_C" VfeiType="I4"} 15860>
+	<V ECID {VfeiName="CTBL_CHUCK_A" VfeiType="A"} 15900>
+
+	<V ECID {VfeiName="CTBL_CHUCK_B" VfeiType="A"} 15901>
+	<V ECID {VfeiName="CTBL_CHUCK_C" VfeiType="A"} 15902>
+	<V ECID {VfeiName="CTBLZ1_OFFSET_A" VfeiType="I4"} 15904>
+	<V ECID {VfeiName="CTBLZ1_OFFSET_B" VfeiType="I4"} 15905>
+	<V ECID {VfeiName="CTBLZ1_OFFSET_C" VfeiType="I4"} 15906>
+
+	<V ECID {VfeiName="CTBLZ2_OFFSET_A" VfeiType="I4"} 15908>
+	<V ECID {VfeiName="CTBLZ2_OFFSET_B" VfeiType="I4"} 15909>
+	<V ECID {VfeiName="CTBLZ2_OFFSET_C" VfeiType="I4"} 15910>
+    <V ECID {VfeiName="CTBLZX_OFFSET_A" VfeiType="I4"} 15912>
+    <V ECID {VfeiName="CTBLZX_OFFSET_B" VfeiType="I4"} 15913>
+
+    <V ECID {VfeiName="CTBLZX_OFFSET_C" VfeiType="I4"} 15914>
+    <V ECID {VfeiName="MAC_ID" VfeiType="A"} 16000>
+    <V ECID {VfeiName="WRM_COUNT_AUTO" VfeiType="A"} 16001>
+    <V ECID {VfeiName="AUTO_PURGE_MODE" VfeiType="A"} 16002>
+    <V ECID {VfeiName="AUTO_EXIT_BAR_CLR" VfeiType="A"} 16003>
+
+    <V ECID {VfeiName="ERR_SPDL_STOP" VfeiType="A"} 16004>
+    <V ECID {VfeiName="ATRCV_UNLOAD_IMAGE" VfeiType="A"} 16005>
+    <V ECID {VfeiName="ATRCV_UNLOAD_IMAGE_1" VfeiType="A"} 16006>
+    <V ECID {VfeiName="HANDY_GRIPSW_USE" VfeiType="A"} 16007>
+    <V ECID {VfeiName="HANDY_REVSIDE_OPE" VfeiType="A"} 16008>
+
+    <V ECID {VfeiName="HANDY_ACODE_HOLD" VfeiType="U4"} 16009>
+    <V ECID {VfeiName="DATESTYLE_LOG" VfeiType="A"} 16010>
+    <V ECID {VfeiName="CONF_AT_ALWAYS" VfeiType="A"} 16011>
+    <V ECID {VfeiName="CONF_AT_CHGSIZE" VfeiType="A"} 16012>
+    <V ECID {VfeiName="CONF_AT_CHGFLOW" VfeiType="A"} 16013>
+
+    <V ECID {VfeiName="CONF_AT_SPDOWNSIDE" VfeiType="A"} 16014>
+    <V ECID {VfeiName="CONF_AT_INITIAL" VfeiType="A"} 16015>
+    <V ECID {VfeiName="PRESS_ADJ_32" VfeiType="I4"} 16100>
+    <V ECID {VfeiName="PRESS_BORDER_32" VfeiType="I4"} 16101>
+    <V ECID {VfeiName="PRESS_ADJ_33" VfeiType="I4"} 16102>
+
+    <V ECID {VfeiName="PRESS_BORDER_33" VfeiType="I4"} 16103>
+    <V ECID {VfeiName="PRESS_ADJ_34" VfeiType="I4"} 16104>
+    <V ECID {VfeiName="PRESS_BORDER_34" VfeiType="I4"} 16105>
+    <V ECID {VfeiName="PRESS_ADJ_35" VfeiType="I4"} 16106>
+    <V ECID {VfeiName="PRESS_BORDER_35" VfeiType="I4"} 16107>
+
+    <V ECID {VfeiName="PRESS_ADJ_37" VfeiType="I4"} 16110>
+    <V ECID {VfeiName="PRESS_BORDER_37" VfeiType="I4"} 16111>
+    <V ECID {VfeiName="PRESS_ADJ_16" VfeiType="I4"} 16112>
+    <V ECID {VfeiName="PRESS_BORDER_16" VfeiType="I4"} 16113>
+    <V ECID {VfeiName="PRESS_ADJ_17" VfeiType="I4"} 16114>
+
+    <V ECID {VfeiName="PRESS_BORDER_17" VfeiType="I4"} 16115>
+    <V ECID {VfeiName="PRESS_ADJ_18" VfeiType="I4"} 16116>
+    <V ECID {VfeiName="PRESS_BORDER_18" VfeiType="I4"} 16117>
+    <V ECID {VfeiName="PRESS_ADJ_48" VfeiType="I4"} 16120>
+    <V ECID {VfeiName="PRESS_BORDER_48" VfeiType="I4"} 16121>
+
+    <V ECID {VfeiName="PRESS_ADJ_50" VfeiType="I4"} 16122>
+    <V ECID {VfeiName="PRESS_BORDER_50" VfeiType="I4"} 16123>
+    <V ECID {VfeiName="PRESS_ADJ_51" VfeiType="I4"} 16124>
+    <V ECID {VfeiName="PRESS_BORDER_51" VfeiType="I4"} 16125>
+    <V ECID {VfeiName="PRESS_ADJ_53" VfeiType="I4"} 16126>
+
+    <V ECID {VfeiName="PRESS_BORDER_53" VfeiType="I4"} 16127>
+    <V ECID {VfeiName="PRESS_ADJ_55" VfeiType="I4"} 16128>
+    <V ECID {VfeiName="PRESS_BORDER_55" VfeiType="I4"} 16129>
+    <V ECID {VfeiName="PRESS_ADJ_56" VfeiType="I4"} 16130>
+    <V ECID {VfeiName="PRESS_BORDER_56" VfeiType="I4"} 16131>
+
+    <V ECID {VfeiName="PRESS_ADJ_57" VfeiType="I4"} 16132>
+    <V ECID {VfeiName="PRESS_BORDER_57" VfeiType="I4"} 16133>
+    <V ECID {VfeiName="PRESS_ADJ_62" VfeiType="I4"} 16134>
+    <V ECID {VfeiName="PRESS_BORDER_62" VfeiType="I4"} 16135>
+    <V ECID {VfeiName="PRESS_ADJ_49" VfeiType="I4"} 16136>
+>.
+
+COLLECTIONEVENT_VARIABLES:
+<L
+	<V CEID {VfeiName="PROCESS_IDLE" EventLevel8="REPORT"}  '41'>
+	<V CEID {VfeiName="PROCESS_SETUP" EventLevel8="Report"}  '42'>
+	<V CEID {VfeiName="PROCESS_READY" EventLevel8="Report" ReplaceItems="EVENT_ID/A=\"PP_SELECTED\""}  '43'>
+	<V CEID {VfeiName="PROCESS_START" EventLevel8="Report"} '44'>
+	<V CEID {VfeiName="PROCESS_END" EventLevel8="Report" ReplaceItems="EVENT_ID/A=\"PROCESSING_ENDED\""}  '45'>
+	<V CEID {VfeiName="PROCESS_PAUSE" EventLevel8="Report"}  '46'>
+	<V CEID {VfeiName="PROCESS_RESTART" EventLevel8="Report"}  '47'>
+	<V CEID {VfeiName="PROCESS_RESTART_PURGING" EventLevel8="Report"}  '48'>
+	<V CEID {VfeiName="PROCESS_RESTART_GRIND_PATH_PURGING" EventLevel8="Report"}  '49'>
+	<V CEID {VfeiName="PROCESS_ALARM_PAUSE" EventLevel8="Report"}  '50'>
+	<V CEID {VfeiName="PROCESS_ALARM_RECOVERY" EventLevel8="Report"}  '51'>
+	<V CEID {VfeiName="PROCESS_ALARM_ABORT" EventLevel8="Report"}  '52'>
+	<V CEID {VfeiName="PROCESS_ADJUSTMENT" EventLevel8="Report"}  '53'>
+
+	<V CEID {VfeiName="EQUIPMENT_OFFLINE" EventLevel8="Report" ReplaceItems="EVENT_ID/A=\"CONTROL_STATE_CHANGED\" CONTROL_STATE/A=\"OFFLINE\""}  '81'>
+	<V CEID {VfeiName="HOST_OFFLINE" EventLevel8="Report" ReplaceItems="EVENT_ID/A=\"CONTROL_STATE_CHANGED\" CONTROL_STATE/A=\"OFFLINE\""}  '82'>
+	<V CEID {VfeiName="ONLINE_LOCAL" EventLevel8="Report" ReplaceItems="EVENT_ID/A=\"CONTROL_STATE_CHANGED\" CONTROL_STATE/A=\"LOCAL\""}  '83'>
+	<V CEID {VfeiName="ONLINE_REMOTE" EventLevel8="Report" ReplaceItems="EVENT_ID/A=\"CONTROL_STATE_CHANGED\" CONTROL_STATE/A=\"REMOTE\""}  '84'>
+
+	<V CEID {VfeiName="CST_A_MOVE_IN_REQUEST" EventLevel8="Report"}  '210'>
+	<V CEID {VfeiName="CST_A_MOVE_IN_COMPLETE" EventLevel8="Report" ReplaceItems="EVENT_ID/A=\"POD_ARRIVED\" PORT_ID/A=\"1\""}  '211'>
+	<V CEID {VfeiName="CST_A_MOVE_OUT_REQUEST" EventLevel8="Report"}  '212'>
+	<V CEID {VfeiName="CST_A_MOVE_OUT_COMPLETE" EventLevel8="Report" ReplaceItems="EVENT_ID/A=\"POD_REMOVED\" PORT_ID/A=\"1\""}  '213'>
+	<V CEID {VfeiName="CST_A_PROCESS_START" EventLevel8="Report" ReplaceItems="EVENT_ID/A=\"PROCESSING_STARTED\" PORT_ID/A=\"1\""}  '215'>
+	<V CEID {VfeiName="CST_A_PROCESS_END" EventLevel8="Report" ReplaceItems="EVENT_ID/A=\"PROCESSING_COMPLETED\" PORT_ID/A=\"1\""}  '216'>
+
+	<V CEID {VfeiName="CST_B_MOVE_IN_REQUEST" EventLevel8="Report"}  '220'>
+	<V CEID {VfeiName="CST_B_MOVE_IN_COMPLETE" EventLevel8="Report" ReplaceItems="EVENT_ID/A=\"POD_ARRIVED\" PORT_ID/A=\"2\""}  '221'>
+	<V CEID {VfeiName="CST_B_MOVE_OUT_REQUEST" EventLevel8="Report"}  '222'>
+	<V CEID {VfeiName="CST_B_MOVE_OUT_COMPLETE" EventLevel8="Report" ReplaceItems="EVENT_ID/A=\"POD_REMOVED\" PORT_ID/A=\"2\""}  '223'>
+	<V CEID {VfeiName="CST_B_PROCESS_START" EventLevel8="Report" ReplaceItems="EVENT_ID/A=\"PROCESSING_STARTED\" PORT_ID/A=\"2\""}  '225'>
+	<V CEID {VfeiName="CST_B_PROCESS_END" EventLevel8="Report" ReplaceItems="EVENT_ID/A=\"PROCESSING_COMPLETED\" PORT_ID/A=\"2\""}  '226'>
+
+	<V CEID {VfeiName="CLEANING_STOP" EventLevel8="REPORT"}  '12'>
+	<V CEID {VfeiName="WARM_UP_START" EventLevel8="Report"}  '13'>
+	<V CEID {VfeiName="WARM_UP_COMPLETE" EventLevel8="Report"}  '14'>
+	<V CEID {VfeiName="WARM_UP_ABORT_PAUSE" EventLevel8="Report"}  '15'>
+	<V CEID {VfeiName="SYSTEM_INITIALIZE_START" EventLevel8="Report"}  '16'>
+	<V CEID {VfeiName="SYSTEM_INITIALIZE_END" EventLevel8="Report"}  '17'>
+	<V CEID {VfeiName="SYSTEM_INITIALIZE_ABORT" EventLevel8="Report"}  '18'>
+	<V CEID {VfeiName="WAFER_DETECT_IN_ROBOT" EventLevel8="Report"}  '19'>
+	<V CEID {VfeiName="COMPLETE_TRANSPORT_TO_POSITIONING_TABLE" EventLevel8="Report"}  '22'>
+	<V CEID {VfeiName="ROBOT_COMPLETED_WAFER_RECEIVING_FROM_SPINNER_TABLE" EventLevel8="Report"}  '23'>
+	<V CEID {VfeiName="COMPLETE_TRANSPORT_TO_CASSETTE" EventLevel8="Report" ReplaceItems="EVENT_ID/A=\"WAFER_COMPLETED\""}  '24'>
+	<V CEID {VfeiName="COMPLETE_WAFER_RECEIVING_BY_T_ARM_1" EventLevel8="Report"}  '25'>
+	<V CEID {VfeiName="COMPLETE_TRANSPORT_TO_CHUCK_TABLE_BY_T_ARM_1" EventLevel8="Report"}  '26'>
+	<V CEID {VfeiName="T-ARM_2_COMPLETED_WAFER_RECEIVING_FROM_CHUCK_TABLE" EventLevel8="Report"}  '27'>
+	<V CEID {VfeiName="COMPLETE_TRANSPORT_TO_SPINNER_TABLE_BY_T_ARM_2" EventLevel8="Report"}  '28'>
+
+	<V CEID {VfeiName="WAFER_STATE_CHANGE" EventLevel8="Report"}  '39'>
+	<V CEID {VfeiName="OPTION_PROCESS_START_REQUEST" EventLevel8="Report"}  '60'>
+	<V CEID {VfeiName="OPTION_PROCESS_RESTART_REQUEST" EventLevel8="Report"}  '61'>
+	<V CEID {VfeiName="OPTION_UPLOAD_RECIPE" EventLevel8="Report"}  '62'>
+	<V CEID {VfeiName="OPTION_DOWNLOAD_RECIPE" EventLevel8="Report"}  '63'>
+	<V CEID {VfeiName="WHEN_OPERATOR_CONFIRMED_TERMINAL_MESSAGE" EventLevel8="Report"}  '71'>
+	<V CEID {VfeiName="WHEN_OPERATOR_EDITED_RECIPE" EventLevel8="Report"}  '76'>
+	<V CEID {VfeiName="WHEN_DISPLAYED_RECIPE_SELECTED" EventLevel8="Report"}  '77'>
+
+	<V CEID {VfeiName="ROBOT_WAFER_UNDER_LOADING_IS_LOST" EventLevel8="Report"}  '101'>
+	<V CEID {VfeiName="POSITIONING_TABLE_WAFER_IS_LOST" EventLevel8="Report"}  '102'>
+	<V CEID {VfeiName="TRANSFER_ARM_1_WAFER_IS_LOST" EventLevel8="Report"}  '103'>
+	<V CEID {VfeiName="CHUCK_TABLE_WAFER_BEFORE_GRINDING_IS_LOST" EventLevel8="Report"}  '104'>
+	<V CEID {VfeiName="Z1_WAFER_AT_THE_Z1_GRINDING_LOCATION_LOCATION_IS_LOST" EventLevel8="Report"}  '105'>
+	<V CEID {VfeiName="Z2_WAFER_AT_THE_Z2_GRINDING_LOCATION_LOCATION_IS_LOST" EventLevel8="Report"}  '106'>
+	<V CEID {VfeiName="CHUCK_TABLE_WAFER_AFTER_GRINDING_IS_LOST" EventLevel8="Report"}  '107'>
+	<V CEID {VfeiName="TRANSFER_ARM_2_WAFER_IS_LOST" EventLevel8="Report"}  '108'>
+	<V CEID {VfeiName="SPINNER_TABLE_WAFER_IS_LOST" EventLevel8="Report"}  '109'>
+	<V CEID {VfeiName="ROBOT_WAFER_UNDER_UNLOADING_IS_LOST" EventLevel8="Report"}  '110'>
+	<V CEID {VfeiName="AUTO_RECOVERY_START" EventLevel8="Report"}  '120'>
+	<V CEID {VfeiName="AUTO_RECOVERY_END" EventLevel8="Report"}  '121'>
+	<V CEID {VfeiName="AUTO_RECOVERY_ABORTED" EventLevel8="Report"}  '122'>
+	<V CEID {VfeiName="PROCESS_STATE_CHANGE" EventLevel8="Report"}  '150'>
+	<V CEID {VfeiName="SPOOLING_ACTIVATE" EventLevel8="Report"}  '170'>
+	<V CEID {VfeiName="SPOOLING_DEACTIVATE" EventLevel8="Report"}  '171'>
+	<V CEID {VfeiName="SPOOL_TRANSMIT_FAILURE" EventLevel8="Report"}  '172'>
+
+	<V CEID {VfeiName="CASSETTE1_OUTER_COVER_CLOSED" EventLevel8="Report" ReplaceItems="EVENT_ID/A=\"POD_LOADED\" PORT_ID/A=\"1\""}  '217'>
+	<V CEID {VfeiName="CASSETTE1_OUTER_COVER_OPEN" EventLevel8="Report" ReplaceItems="EVENT_ID/A=\"POD_UNLOADED\" PORT_ID/A=\"1\""}  '218'>
+	<V CEID {VfeiName="CASSETTE2_OUTER_COVER_CLOSED" EventLevel8="Report" ReplaceItems="EVENT_ID/A=\"POD_LOADED\" PORT_ID/A=\"2\""}  '227'>
+	<V CEID {VfeiName="CASSETTE2_OUTER_COVER_OPEN" EventLevel8="Report" ReplaceItems="EVENT_ID/A=\"POD_UNLOADED\" PORT_ID/A=\"2\""}  '228'>
+
+	<V CEID {VfeiName="Z1_GRIND_START" EventLevel8="Report" ReplaceItems="EVENT_ID/A=\"SUBST_STATE_CHANGED\" SUBST_STATE/A=\"IN_PROCESS\" ItemName_5/A=\"PM1-PML1\""}  '230'>
+	<V CEID {VfeiName="Z1_GRIND_END" EventLevel8="Report" ReplaceItems="EVENT_ID/A=\"SUBST_STATE_CHANGED\" SUBST_STATE/A=\"PROCESSED\"  ItemName_5/A=\"PM1-PML1\""}  '231'>
+	<V CEID {VfeiName="Z2_GRIND_START" EventLevel8="Report" ReplaceItems="EVENT_ID/A=\"SUBST_STATE_CHANGED\" SUBST_STATE/A=\"IN_PROCESS\"  ItemName_5/A=\"PM2-PML2\""}  '232'>
+	<V CEID {VfeiName="Z2_GRIND_END" EventLevel8="Report" ReplaceItems="EVENT_ID/A=\"SUBST_STATE_CHANGED\" SUBST_STATE/A=\"PROCESSED\"  ItemName_5/A=\"PM2-PML2\""}  '233'>
+
+	<V CEID {VfeiName="Z1_MAX_LOAD_DURING_GRINDING" EventLevel8="Report"}  '242'>
+	<V CEID {VfeiName="Z2_MAX_LOAD_DURING_GRINDING" EventLevel8="Report"}  '243'>
+
+	<V CEID {VfeiName="OPTION_Z2_NCG_GRIND_DATA" EventLevel8="Report"}  '246'>
+	<V CEID {VfeiName="OPTION_Z2_NCG_SETTING_DATA" EventLevel8="Report"}  '247'>
+
+	<V CEID {VfeiName="OPTION_NCG_Z2_NCG_ROTATION_END" EventLevel8="Report"}  '269'>
+	<V CEID {VfeiName="OPTION_Z2_AUTO_TTV_ADJ" EventLevel8="Report"}  '271'>
+
+	<V CEID {VfeiName="OPTION_CHANGE_TO_UNSCHEDULED_DOWNTIME_MODE" EventLevel8="Report"}  '309'>
+
+	<V CEID {VfeiName="UPS_DETECT_ERROR" EventLevel8="Report"}  '313'>
+	<V CEID {VfeiName="EMO_DETECT_ERROR" EventLevel8="Report"}  '314'>
+	<V CEID {VfeiName="EQUIPMENT_POWER_ON" EventLevel8="Report"}  '315'>
+	<V CEID {VfeiName="EQUIPMENT_POWER_OFF" EventLevel8="Report"}  '316'>
+	<V CEID {VfeiName="OPTION_WAFERID_READER_WAFER_ID_READ" EventLevel8="Report" ReplaceItems="EVENT_ID/A=\"WAFER_ID_READ\""}  '318'>
+	<V CEID {VfeiName="OPTION_CHANGE_TO_PRODUCTIVE_MODE" EventLevel8="Report"}  '320'>
+	<V CEID {VfeiName="OPTION_CHANGE_TO_ENGINEERING_MODE" EventLevel8="Report"}  '321'>
+	<V CEID {VfeiName="OPTION_CHANGE_TO_STANDBY_MODE" EventLevel8="Report"}  '322'>
+
+	<V CEID {VfeiName="PARAMETER_CHANGE_NOTICE" EventLevel8="Report"}  '340'>
+
+	<V CEID {VfeiName="Z1_COMPLETED_ZEROING" EventLevel8="Report"}  '400'>
+    <V CEID {VfeiName="Z2_COMPLETED_ZEROING" EventLevel8="Report"}  '401'>
+
+	<V CEID {VfeiName="OPTION_CST_A_ID_READ" EventLevel8="Report"}  '500'>
+	<V CEID {VfeiName="OPTION_CST_B_ID_READ" EventLevel8="Report"}  '510'>
+
+	//OCR Alarm SET Events 0x10000000 + ALID
+	<V CEID {VfeiName="ALARM_DETECTED" EventLevel8="Report"}  '268439692'>  * P-TBL: WID No. scanning error (IDENTIFICATION NUMBER)
+	<V CEID {VfeiName="ALARM_DETECTED" EventLevel8="Report"}  '268439693'>  * P-TBL: WID No. scanning error (WAFER SUPPLIER IDENTIFICATION)
+	<V CEID {VfeiName="ALARM_DETECTED" EventLevel8="Report"}  '268439694'>  * P-TBL: WID No. scanning error (RESISTIVITY IDENTIFICATION)
+	<V CEID {VfeiName="ALARM_DETECTED" EventLevel8="Report"}  '268439695'>  * P-TBL: WID No. scanning error (RESISTIVITY IDENTIFICATION)
+	<V CEID {VfeiName="ALARM_DETECTED" EventLevel8="Report"}  '268439696'>  * P-TBL: WID No. scanning error (CRYSTAL GROWTH ORIENTATION)
+	<V CEID {VfeiName="ALARM_DETECTED" EventLevel8="Report"}  '268439697'>  * P-TBL: WID No. scanning error (CHECK CHARACTER UPPER BYTE)
+	<V CEID {VfeiName="ALARM_DETECTED" EventLevel8="Report"}  '268439698'>  * P-TBL: WID No. scanning error (CHECK CHARACTER LOWER BYTE)
+	<V CEID {VfeiName="ALARM_DETECTED" EventLevel8="Report"}  '268439699'>  * P-TBL: WID No. scanning error (ABNORMAL NUMBER OF CHARACTERS)
+	<V CEID {VfeiName="ALARM_DETECTED" EventLevel8="Report"}  '268439700'>  * P-TBL: OCR setting data read error
+	<V CEID {VfeiName="ALARM_DETECTED" EventLevel8="Report"}  '268439701'>  * P-TBL: OCR processing error
+	<V CEID {VfeiName="ALARM_DETECTED" EventLevel8="Report"}  '268439702'>  * P-TBL: OCR Q-value error
+	<V CEID {VfeiName="ALARM_DETECTED" EventLevel8="Report"}  '268439704'>  * P-TBL: Host reply WID does not match eqpt. send WID
+	<V CEID {VfeiName="ALARM_DETECTED" EventLevel8="Report"}  '268439705'>  * P-TBL: WID No. scanning error (Checksum Code)
+	<V CEID {VfeiName="ALARM_DETECTED" EventLevel8="Report"}  '268439718'>  * Positioning TBL: "WID GRANT/DENY" command time out error occurs
+	<V CEID {VfeiName="ALARM_DETECTED" EventLevel8="Report"}  '268439719'>  * Positioning table cannot move as "WID DENY" signal has been received
+	<V CEID {VfeiName="ALARM_DETECTED" EventLevel8="Report"}  '268439720'>  * Positioning table cannot move due to WID reading error
+	<V CEID {VfeiName="ALARM_DETECTED" EventLevel8="Report"}  '268439721'>  * Positioning table cannot move due to WID reading time up error
+
+	//OCR Alarm RELEASE Events 0x20000000 + ALID
+    <V CEID {VfeiName="ALARM_DETECTED" EventLevel8="Report"}  '536875148'>  * P-TBL: WID No. scanning error (IDENTIFICATION NUMBER)
+    <V CEID {VfeiName="ALARM_DETECTED" EventLevel8="Report"}  '536875149'>  * P-TBL: WID No. scanning error (WAFER SUPPLIER IDENTIFICATION)
+    <V CEID {VfeiName="ALARM_DETECTED" EventLevel8="Report"}  '536875150'>  * P-TBL: WID No. scanning error (RESISTIVITY IDENTIFICATION)
+    <V CEID {VfeiName="ALARM_DETECTED" EventLevel8="Report"}  '536875151'>  * P-TBL: WID No. scanning error (RESISTIVITY IDENTIFICATION)
+    <V CEID {VfeiName="ALARM_DETECTED" EventLevel8="Report"}  '536875152'>  * P-TBL: WID No. scanning error (CRYSTAL GROWTH ORIENTATION)
+    <V CEID {VfeiName="ALARM_DETECTED" EventLevel8="Report"}  '536875153'>  * P-TBL: WID No. scanning error (CHECK CHARACTER UPPER BYTE)
+    <V CEID {VfeiName="ALARM_DETECTED" EventLevel8="Report"}  '536875154'>  * P-TBL: WID No. scanning error (CHECK CHARACTER LOWER BYTE)
+    <V CEID {VfeiName="ALARM_DETECTED" EventLevel8="Report"}  '536875155'>  * P-TBL: WID No. scanning error (ABNORMAL NUMBER OF CHARACTERS)
+    <V CEID {VfeiName="ALARM_DETECTED" EventLevel8="Report"}  '536875156'>  * P-TBL: OCR setting data read error
+    <V CEID {VfeiName="ALARM_DETECTED" EventLevel8="Report"}  '536875157'>  * P-TBL: OCR processing error
+    <V CEID {VfeiName="ALARM_DETECTED" EventLevel8="Report"}  '536875158'>  * P-TBL: OCR Q-value error
+    <V CEID {VfeiName="ALARM_DETECTED" EventLevel8="Report"}  '536875160'>  * P-TBL: Host reply WID does not match eqpt. send WID
+    <V CEID {VfeiName="ALARM_DETECTED" EventLevel8="Report"}  '536875161'>  * P-TBL: WID No. scanning error (Checksum Code)
+    <V CEID {VfeiName="ALARM_DETECTED" EventLevel8="Report"}  '536875174'>  * Positioning TBL: "WID GRANT/DENY" command time out error occurs
+    <V CEID {VfeiName="ALARM_DETECTED" EventLevel8="Report"}  '536875175'>  * Positioning table cannot move as "WID DENY" signal has been received
+    <V CEID {VfeiName="ALARM_DETECTED" EventLevel8="Report"}  '536875176'>  * Positioning table cannot move due to WID reading error
+    <V CEID {VfeiName="ALARM_DETECTED" EventLevel8="Report"}  '536875177'>  * Positioning table cannot move due to WID reading time up error
+
+    // Limit Events  0x30000000 + ALID
+    <V CEID {VfeiName="ALARM_DETECTED" EventLevel8="Report"}  '805310604'>  * P-TBL: WID No. scanning error (IDENTIFICATION NUMBER)
+    <V CEID {VfeiName="ALARM_DETECTED" EventLevel8="Report"}  '805310605'>  * P-TBL: WID No. scanning error (WAFER SUPPLIER IDENTIFICATION)
+    <V CEID {VfeiName="ALARM_DETECTED" EventLevel8="Report"}  '805310606'>  * P-TBL: WID No. scanning error (RESISTIVITY IDENTIFICATION)
+    <V CEID {VfeiName="ALARM_DETECTED" EventLevel8="Report"}  '805310607'>  * P-TBL: WID No. scanning error (RESISTIVITY IDENTIFICATION)
+    <V CEID {VfeiName="ALARM_DETECTED" EventLevel8="Report"}  '805310608'>  * P-TBL: WID No. scanning error (CRYSTAL GROWTH ORIENTATION)
+    <V CEID {VfeiName="ALARM_DETECTED" EventLevel8="Report"}  '805310609'>  * P-TBL: WID No. scanning error (CHECK CHARACTER UPPER BYTE)
+    <V CEID {VfeiName="ALARM_DETECTED" EventLevel8="Report"}  '805310610'>  * P-TBL: WID No. scanning error (CHECK CHARACTER LOWER BYTE)
+    <V CEID {VfeiName="ALARM_DETECTED" EventLevel8="Report"}  '805310611'>  * P-TBL: WID No. scanning error (ABNORMAL NUMBER OF CHARACTERS)
+    <V CEID {VfeiName="ALARM_DETECTED" EventLevel8="Report"}  '805310612'>  * P-TBL: OCR setting data read error
+    <V CEID {VfeiName="ALARM_DETECTED" EventLevel8="Report"}  '805310613'>  * P-TBL: OCR processing error
+    <V CEID {VfeiName="ALARM_DETECTED" EventLevel8="Report"}  '805310614'>  * P-TBL: OCR Q-value error
+    <V CEID {VfeiName="ALARM_DETECTED" EventLevel8="Report"}  '805310616'>  * P-TBL: Host reply WID does not match eqpt. send WID
+    <V CEID {VfeiName="ALARM_DETECTED" EventLevel8="Report"}  '805310617'>  * P-TBL: WID No. scanning error (Checksum Code)
+    <V CEID {VfeiName="ALARM_DETECTED" EventLevel8="Report"}  '805310630'>  * Positioning TBL: "WID GRANT/DENY" command time out error occurs
+    <V CEID {VfeiName="ALARM_DETECTED" EventLevel8="Report"}  '805310631'>  * Positioning table cannot move as "WID DENY" signal has been received
+    <V CEID {VfeiName="ALARM_DETECTED" EventLevel8="Report"}  '805310632'>  * Positioning table cannot move due to WID reading error
+    <V CEID {VfeiName="ALARM_DETECTED" EventLevel8="Report"}  '805310633'>  * Positioning table cannot move due to WID reading time up error
+
+>.
+
+SECSITEM_TYPES:
+<L
+  <U4 ALID>
+  <B ALED>
+  <A CPNAME>
+  <A CPVAL>
+  <A TEXT>
+  <U2 ECID>
+  <U2 VID>
+  <U2 SVID>
+  <U2 DVID>
+  <U4 CEID>
+  <U2 DATAID>
+  <U2 RPTID>
+  <U2 TRID>
+  <A RCMD>
+  <A MID>
+  <A OBJTYPE>
+  <A OBJID>
+  <A ATTRID>
+  <A ATTRDATA>
+  <A PPID>
+  <U4 TOTSMP>
+  <U2 REPGSZ>
+  <A MDLN>
+  <A SOFTREV>
+  <B PPBODY   > * Process program body
+  <U4 LENGTH>
+>.
+
+VFEI_SECS_SEQUENCES:
+<L
+  <L INITIALIZE
+    <A 'RONL : S1F17'  >  * Online request
+    <A {CheckAck="true" SecsItemsToCheck="ERACK"} 'ER_DISABLE : S2F37' >  * Disable all Event Reports - DDER_ALL: S2F37
+    <A {CheckAck="true" SecsItemsToCheck="ERACK"} 'EAS_DISABLE: S5F3'  >  * Disable all Alarms
+    <A {CheckAck="true" SecsItemsToCheck="LRACK"} 'LER_CLEAR  : S2F35' >  * Link event report
+    <A {CheckAck="true" SecsItemsToCheck="DRACK"} 'DR_CLEAR   : S2F33' >  * Clear report
+    <A {CheckAck="true" SecsItemsToCheck="DRACK"} 'DR_INIT    : S2F33' >  * Define report
+    <A {CheckAck="true" SecsItemsToCheck="LRACK"} 'LER_INIT   : S2F35' >  * Link event report
+    <A {CheckAck="true" SecsItemsToCheck="ERACK"} 'ER_ENABLE  : S2F37' >  * Enable all Event Reports
+    //<A {CheckAck="true" SecsItemsToCheck="ERACK"} 'ER_ENABLE_SEP  : S2F37' >  * Enable separate Event Reports
+    <A {CheckAck="true" SecsItemsToCheck="ACKC5"} 'EAS_ENABLE : S5F3'  >  * Enables alarm send
+  >
+>.
+
+VFEI_TO_NONGEM_MESSAGES:
+<L
+>.
+
+SCRIPTS:
+<L
+>.
+
+REMOTE_COMMANDS:
+<L
+	<L
+        <V RCMD {VfeiName="PP-SELECT-1" SxFy="S2F41"} 'PP_SELECT'> * Remote command code
+        <L L2
+            <L L2
+                <V CPNAME {VfeiName="PPID"} 'PPID_1'> * Command parameter name
+                <V CPVAL {SecsType="A"} > * Command parameter value
+            >
+            <L L2
+                <V CPNAME {VfeiName="LOT_ID"} 'LOTID_1'> * Command parameter name
+                <V CPVAL {SecsType="A"} > * Command parameter value
+            >
+        >
+    >
+	<L
+        <V RCMD {VfeiName="PP-SELECT-2" SxFy="S2F41"} 'PP_SELECT'> * Remote command code
+        <L L2
+            <L L2
+                <V CPNAME {VfeiName="PPID"} 'PPID_2'> * Command parameter name
+                <V CPVAL {SecsType="A"} > * Command parameter value
+            >
+            <L L2
+                <V CPNAME {VfeiName="LOT_ID"} 'LOTID_2'> * Command parameter name
+                <V CPVAL {SecsType="A"} > * Command parameter value
+            >
+        >
+    >
+    <L
+        <V RCMD {VfeiName="PP-SELECT-BOTH" SxFy="S2F41"} 'PP_SELECT'> * Remote command code
+        <L L4
+            <L L2
+                <V CPNAME {VfeiName="PPID"} 'PPID_1'> * Command parameter name
+                <V CPVAL {SecsType="A"} > * Command parameter value
+            >
+            <L L2
+                <V CPNAME {VfeiName="LOT_ID"} 'LOTID_1'> * Command parameter name
+                <V CPVAL {SecsType="A"} > * Command parameter value
+            >
+            <L L2
+                <V CPNAME {VfeiName="PPID"} 'PPID_2'> * Command parameter name
+                <V CPVAL {SecsType="A"} > * Command parameter value
+            >
+            <L L2
+                <V CPNAME {VfeiName="LOT_ID"} 'LOTID_2'> * Command parameter name
+                <V CPVAL {SecsType="A"} > * Command parameter value
+            >
+        >
+    >
+	<L
+        <V RCMD {VfeiName="PP-SELECT-BOTH_2" SxFy="S2F41"} 'PP_SELECT'> * Remote command code
+        <L L4
+            <L L2
+                <V CPNAME {VfeiName="PPID_1"} 'PPID_1'> * Command parameter name
+                <V CPVAL {SecsType="A"} > * Command parameter value
+            >
+            <L L2
+                <V CPNAME {VfeiName="LOT_ID_1"} 'LOTID_1'> * Command parameter name
+                <V CPVAL {SecsType="A"} > * Command parameter value
+            >
+            <L L2
+                <V CPNAME {VfeiName="PPID_2"} 'PPID_2'> * Command parameter name
+                <V CPVAL {SecsType="A"} > * Command parameter value
+            >
+            <L L2
+                <V CPNAME {VfeiName="LOT_ID_2"} 'LOTID_2'> * Command parameter name
+                <V CPVAL {SecsType="A"} > * Command parameter value
+            >
+        >
+    >
+    <L
+        <V RCMD {VfeiName="START" SxFy="S2F41"} 'START'> * Remote command code
+        <L
+        >
+    >
+    <L
+        <V RCMD {VfeiName="PAUSE" SxFy="S2F41"} 'PAUSE'> * Remote command code
+        <L
+        >
+    >
+    <L
+        <V RCMD {VfeiName="RESUME" SxFy="S2F41"} 'RESUME'> * Remote command code
+        <L
+        >
+    >
+    <L
+        <V RCMD {VfeiName="ABORT" SxFy="S2F41"} 'ABORT'> * Remote command code
+        <L
+        >
+    >
+    <L
+        <V RCMD {VfeiName="UNLOAD" SxFy="S2F41"} 'UNLOAD'> * Remote command code
+        <L
+        >
+    >
+    <L
+        <V RCMD {VfeiName="GO_LOCAL" SxFy="S2F41"} 'GO_LOCAL'> * Remote command code
+        <L
+        >
+    >
+    <L
+        <V RCMD {VfeiName="GO_REMOTE" SxFy="S2F41"} 'GO_REMOTE'> * Remote command code
+        <L
+        >
+    >
+    <L
+        <V RCMD {VfeiName="END_ACK" SxFy="S2F41"} 'END_ACK'> * Remote command code
+        <L
+        >
+    >
+    <L
+        <V RCMD {VfeiName="UNLOAD_GP" SxFy="S2F41"} 'UNLOAD_GP'> * Remote command code
+        <L
+        >
+    >
+    <L
+        <V RCMD {VfeiName="RECOVER" SxFy="S2F41"} 'RECOVER'> * Remote command code
+        <L
+        >
+    >
+    <L
+        <V RCMD {VfeiName="WID_RETRY" SxFy="S2F41"} 'WID_RETRY'> * Remote command code
+        <L
+        >
+    >
+    <L
+        <V RCMD {VfeiName="WID_SKIP" SxFy="S2F41"} 'WID_SKIP'> * Remote command code
+        <L
+        >
+    >
+    <L
+        <V RCMD {VfeiName="WID_SKIP_PP" SxFy="S2F41"} 'WID_SKIP_PP'> * Remote command code
+        <L
+        >
+    >
+>.
+
+SECSVALUE_TO_VFEITEXTVALUE_VARIABLES:
+<L
+	<L {VfeiName="CONTROL_STATE"}
+		<V {VfeiValue="OFFLINE"} '1'> * Offline/Eq.Offline
+		<V {VfeiValue="OFFLINE"} '2'> * Offline/Attempt Online
+		<V {VfeiValue="OFFLINE"} '3'> * Offline/Host Offline
+		<V {VfeiValue="LOCAL"}   '4'> * Online/Local
+		<V {VfeiValue="REMOTE"}  '5'> * Online/Remote
+	>
+
+    <L {VfeiName="PROCESS_STATE"}
+        <V {VfeiValue="INIT"} '0'>
+        <V {VfeiValue="IDLE"} '1'>
+        <V {VfeiValue="SETUP"} '2'>
+        <V {VfeiValue="READY"} '3'>
+        <V {VfeiValue="EXECUTING"} '4'>
+        <V {VfeiValue="PAUSE"} '5'>
+        <V {VfeiValue="ALARM"} '6'>
+        <V {VfeiValue="ALARM_PAUSE"} '7'>
+        <V {VfeiValue="ALARM_RECOVERY"} '8'>
+        <V {VfeiValue="END"} '9'>
+        <V {VfeiValue="ADJUSTMENT"} '10'>
+    >
+>.
+
+FORMATTED_RECIPES:
+<L
+>.
+
+OVERWRITTEN_SECS_STANDARD_MESSAGES:
+<L
+    <A 'CR: S1F13 W  * Establish communications request' > * overwritten SECS standard message
+    <A 'CRA: S1F14  * Establish communications request acknowledge' > * overwritten SECS standard message
+>.
+
+PREDEFINED_FORMATTED_STATUS_LISTS:
+<L
+>.
+
+PREDEFINED_UNIQUE_REPORT_ID_REPORTS:
+<L
+>.
+
+PREDEFINED_UNIQUE_CEID_REPORTS:
+<L
+>.
+
+POLLING_EVENT_DEFINITIONS:
+<L
+>.
+
+TRACE_DEFINITIONS:
+<L
+>.

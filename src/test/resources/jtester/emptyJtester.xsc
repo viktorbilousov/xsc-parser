@@ -1,0 +1,22 @@
+
+SET_GLOBALS: S20F1 * Variables used for simulation
+<L
+>
+.
+SET_GLOBALS_ACK: S20F2 * Variables used for simulation
+<B[1] Ack 0> 
+.
+GLOBALS: S100F100 * Variables used for simulation
+<L
+>
+.
+SCENARIOS: S30F1
+<L
+
+>
+.
+EVENTS: S30F2
+<L
+
+>
+.

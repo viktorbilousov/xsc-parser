@@ -1,0 +1,1906 @@
+DR_CLEAR: S2F33 W * Clear all Reports
+<L
+  <V DATAID >
+  <L
+  >
+>.
+
+DR_INIT: S2F33 W * Define Reports
+<L
+  <V DATAID 1>
+  <L
+    <L
+        <V RPTID 1> * ControlReport
+        <L
+            <V SVID 4>  *  ControlState
+            <V SVID 3>  *  Clock
+        >
+    >
+    <L
+        <V RPTID 2> * ProcessingReport
+        <L
+            <V SVID 3>  *  Clock
+            <V SVID 7>  *  PreviousProcessState
+        >
+    >
+    <L
+        <V RPTID 4> * ProcessingStateChangedReport
+        <L
+            <V SVID 3>  *  Clock
+            <V SVID 8>  *  ProcessState
+            <V SVID 7>  *  PreviousProcessState
+        >
+    >
+    <L
+        <V RPTID 5> * ECChangedReport
+        <L
+            <V DVID 3007>  *  ECChangedID
+        >
+    >
+    <L
+        <V RPTID 6> * PPChangedReport
+        <L
+            <V DVID 3003>  *  PPChangeName
+            <V DVID 3004>  *  PPChangeStatus
+        >
+    >
+    <L
+        <V RPTID 7> * PPSelectedReport
+        <L
+            <V SVID 6>  *  PPExecName
+        >
+    >
+    <L
+        <V RPTID 220001> * JobStatusReport
+        <L
+            <V DVID 3008>  *  CurrentJobId
+        >
+    >
+    <L
+        <V RPTID 220000> * UserReport
+        <L
+            <V SVID 220000>  *  CurrentUser
+        >
+    >
+    <L
+        <V RPTID 4000> * EventDataReport
+        <L
+            <V DVID 3009>  *  EventData
+        >
+    >
+    <L
+        <V RPTID 220002> * ALMapCassetteCompletedReport
+        <L
+            <V SVID 21260000>  *  ALCassetteMap
+        >
+    >
+    <L
+        <V RPTID 220003> * ALMapLeftCassetteCompletedReport
+        <L
+            <V SVID 21260001>  *  ALLeftCassetteMap. Valid only on material handlers with Left and Right cassettes in the AL load port.
+        >
+    >
+    <L
+        <V RPTID 220004> * ALMapRightCassetteCompletedReport
+        <L
+            <V SVID 21260002>  *  ALRightCassetteMap. Valid only on material handlers with Left and Right cassettes in the AL load port.
+        >
+    >
+    <L
+        <V RPTID 244001> * Material Report
+        <L
+            <V DVID 245001>  *  MaterialID
+        >
+    >
+    <L
+        <V RPTID 21244000> * ALBarcodeScanReport
+        <L
+            <V SVID 21260007>  *  ALScannedCarrierId
+        >
+    >
+    <L
+        <V RPTID 220007> * BLMapCassetteCompletedReport
+        <L
+            <V SVID 22260000>  *  BLCassetteMap
+        >
+    >
+    <L
+        <V RPTID 22244000> * BLBarcodeScanReport
+        <L
+            <V SVID 22260007>  *  BLScannedCarrierId
+        >
+    >
+    <L
+        <V RPTID 31244000> * TMBarcodeScanReport
+        <L
+            <V SVID 31200060>  *  TMBarcodeScan
+        >
+    >
+    <L
+        <V RPTID 11124000> * PM1GasCalibrationReport
+        <L
+            <V SVID 11120060>  *  Gas1CalibrationFactor
+            <V SVID 11120061>  *  Gas2CalibrationFactor
+            <V SVID 11120062>  *  Gas3CalibrationFactor
+            <V SVID 11120063>  *  Gas4CalibrationFactor
+            <V SVID 11120064>  *  Gas5CalibrationFactor
+            <V SVID 11120065>  *  Gas6CalibrationFactor
+            <V SVID 11120066>  *  Gas7CalibrationFactor
+            <V SVID 11120067>  *  Gas8CalibrationFactor
+            <V SVID 11120068>  *  Gas9CalibrationFactor
+            <V SVID 11120069>  *  Gas10CalibrationFactor
+            <V SVID 11120070>  *  Gas11CalibrationFactor
+            <V SVID 11120071>  *  Gas12CalibrationFactor
+            <V SVID 11120072>  *  Gas13CalibrationFactor
+            <V SVID 11120073>  *  Gas14CalibrationFactor
+            <V SVID 11120074>  *  Gas15CalibrationFactor
+            <V SVID 11120075>  *  Gas16CalibrationFactor
+        >
+    >
+    <L
+        <V RPTID 220006> * PM1ProcessReport
+        <L
+            <V SVID 11150001>  *  PM1ProcessRecipeName
+        >
+    >
+    <L
+        <V RPTID 11154001> * PM1ProcessStateChangedReport
+        <L
+            <V DVID 11155001>  *  PM1ProcessStateCurrent
+            <V DVID 11155002>  *  PM1ProcessStatePrevious
+            <V SVID 3>  *  Clock
+        >
+    >
+    <L
+        <V RPTID 220005> * PM1MaterialReport
+        <L
+            <V SVID 11200010>  *  PM1MaterialId
+        >
+    >
+    <L
+        <V RPTID 220125> * PM1ModuleModeReport
+        <L
+            <V SVID 11190002>  *  PM1Mode
+        >
+    >
+    <L
+        <V RPTID 12124000> * PM2GasCalibrationReport
+        <L
+            <V SVID 12120060>  *  Gas1CalibrationFactor
+            <V SVID 12120061>  *  Gas2CalibrationFactor
+            <V SVID 12120062>  *  Gas3CalibrationFactor
+            <V SVID 12120063>  *  Gas4CalibrationFactor
+            <V SVID 12120064>  *  Gas5CalibrationFactor
+            <V SVID 12120065>  *  Gas6CalibrationFactor
+            <V SVID 12120066>  *  Gas7CalibrationFactor
+            <V SVID 12120067>  *  Gas8CalibrationFactor
+            <V SVID 12120068>  *  Gas9CalibrationFactor
+            <V SVID 12120069>  *  Gas10CalibrationFactor
+            <V SVID 12120070>  *  Gas11CalibrationFactor
+            <V SVID 12120071>  *  Gas12CalibrationFactor
+            <V SVID 12120072>  *  Gas13CalibrationFactor
+            <V SVID 12120073>  *  Gas14CalibrationFactor
+            <V SVID 12120074>  *  Gas15CalibrationFactor
+            <V SVID 12120075>  *  Gas16CalibrationFactor
+        >
+    >
+    <L
+        <V RPTID 220009> * PM2ProcessReport
+        <L
+            <V SVID 12150001>  *  PM2ProcessRecipeName
+        >
+    >
+    <L
+        <V RPTID 12154001> * PM2ProcessStateChangedReport
+        <L
+            <V DVID 12155001>  *  PM2ProcessStateCurrent
+            <V DVID 12155002>  *  PM2ProcessStatePrevious
+            <V SVID 3>  *  Clock
+        >
+    >
+    <L
+        <V RPTID 220008> * PM2MaterialReport
+        <L
+            <V SVID 12200010>  *  PM2MaterialId
+        >
+    >
+    <L
+        <V RPTID 220225> * PM2ModuleModeReport
+        <L
+            <V SVID 12190002>  *  PM2Mode
+        >
+    >
+    <L
+        <V RPTID 13124000> * PM3GasCalibrationReport
+        <L
+            <V SVID 13120060>  *  Gas1CalibrationFactor
+            <V SVID 13120061>  *  Gas2CalibrationFactor
+            <V SVID 13120062>  *  Gas3CalibrationFactor
+            <V SVID 13120063>  *  Gas4CalibrationFactor
+            <V SVID 13120064>  *  Gas5CalibrationFactor
+            <V SVID 13120065>  *  Gas6CalibrationFactor
+            <V SVID 13120066>  *  Gas7CalibrationFactor
+            <V SVID 13120067>  *  Gas8CalibrationFactor
+            <V SVID 13120068>  *  Gas9CalibrationFactor
+            <V SVID 13120069>  *  Gas10CalibrationFactor
+            <V SVID 13120070>  *  Gas11CalibrationFactor
+            <V SVID 13120071>  *  Gas12CalibrationFactor
+            <V SVID 13120072>  *  Gas13CalibrationFactor
+            <V SVID 13120073>  *  Gas14CalibrationFactor
+            <V SVID 13120074>  *  Gas15CalibrationFactor
+            <V SVID 13120075>  *  Gas16CalibrationFactor
+        >
+    >
+    <L
+        <V RPTID 220011> * PM3ProcessReport
+        <L
+            <V SVID 13150001>  *  PM3ProcessRecipeName
+        >
+    >
+    <L
+        <V RPTID 13154001> * PM3ProcessStateChangedReport
+        <L
+            <V DVID 13155001>  *  PM3ProcessStateCurrent
+            <V DVID 13155002>  *  PM3ProcessStatePrevious
+            <V SVID 3>  *  Clock
+        >
+    >
+    <L
+        <V RPTID 220010> * PM3MaterialReport
+        <L
+            <V SVID 13200010>  *  PM3MaterialId
+        >
+    >
+    <L
+        <V RPTID 14124000> * PM4GasCalibrationReport
+        <L
+            <V SVID 14120060>  *  Gas1CalibrationFactor
+            <V SVID 14120061>  *  Gas2CalibrationFactor
+            <V SVID 14120062>  *  Gas3CalibrationFactor
+            <V SVID 14120063>  *  Gas4CalibrationFactor
+            <V SVID 14120064>  *  Gas5CalibrationFactor
+            <V SVID 14120065>  *  Gas6CalibrationFactor
+            <V SVID 14120066>  *  Gas7CalibrationFactor
+            <V SVID 14120067>  *  Gas8CalibrationFactor
+            <V SVID 14120068>  *  Gas9CalibrationFactor
+            <V SVID 14120069>  *  Gas10CalibrationFactor
+            <V SVID 14120070>  *  Gas11CalibrationFactor
+            <V SVID 14120071>  *  Gas12CalibrationFactor
+            <V SVID 14120072>  *  Gas13CalibrationFactor
+            <V SVID 14120073>  *  Gas14CalibrationFactor
+            <V SVID 14120074>  *  Gas15CalibrationFactor
+            <V SVID 14120075>  *  Gas16CalibrationFactor
+        >
+    >
+    <L
+        <V RPTID 220013> * PM4ProcessReport
+        <L
+            <V SVID 14150001>  *  PM4ProcessRecipeName
+        >
+    >
+    <L
+        <V RPTID 14154001> * PM4ProcessStateChangedReport
+        <L
+            <V DVID 14155001>  *  PM4ProcessStateCurrent
+            <V DVID 14155002>  *  PM4ProcessStatePrevious
+            <V SVID 3>  *  Clock
+        >
+    >
+    <L
+        <V RPTID 220012> * PM4MaterialReport
+        <L
+            <V SVID 14200010>  *  PM4MaterialId
+        >
+    >
+    <L
+        <V RPTID 220325> * PM3ModuleModeReport
+        <L
+            <V SVID 13190002>  *  PM3Mode
+        >
+    >
+    <L
+        <V RPTID 15124000> * PM5GasCalibrationReport
+        <L
+            <V SVID 15120060>  *  Gas1CalibrationFactor
+            <V SVID 15120061>  *  Gas2CalibrationFactor
+            <V SVID 15120062>  *  Gas3CalibrationFactor
+            <V SVID 15120063>  *  Gas4CalibrationFactor
+            <V SVID 15120064>  *  Gas5CalibrationFactor
+            <V SVID 15120065>  *  Gas6CalibrationFactor
+            <V SVID 15120066>  *  Gas7CalibrationFactor
+            <V SVID 15120067>  *  Gas8CalibrationFactor
+            <V SVID 15120068>  *  Gas9CalibrationFactor
+            <V SVID 15120069>  *  Gas10CalibrationFactor
+            <V SVID 15120070>  *  Gas11CalibrationFactor
+            <V SVID 15120071>  *  Gas12CalibrationFactor
+            <V SVID 15120072>  *  Gas13CalibrationFactor
+            <V SVID 15120073>  *  Gas14CalibrationFactor
+            <V SVID 15120074>  *  Gas15CalibrationFactor
+            <V SVID 15120075>  *  Gas16CalibrationFactor
+        >
+    >
+    <L
+        <V RPTID 220019> * PM5ProcessReport
+        <L
+            <V SVID 15150001>  *  PM5ProcessRecipeName
+        >
+    >
+    <L
+        <V RPTID 15154001> * PM5ProcessStateChangedReport
+        <L
+            <V DVID 15155001>  *  PM5ProcessStateCurrent
+            <V DVID 15155002>  *  PM5ProcessStatePrevious
+            <V SVID 3>  *  Clock
+        >
+    >
+    <L
+        <V RPTID 220018> * PM5MaterialReport
+        <L
+            <V SVID 15200010>  *  PM5MaterialId
+        >
+    >
+    <L
+        <V RPTID 220525> * PM5ModuleModeReport
+        <L
+            <V SVID 15190002>  *  PM5Mode
+        >
+    >
+    <L
+        <V RPTID 16124000> * PM6GasCalibrationReport
+        <L
+            <V SVID 16120060>  *  Gas1CalibrationFactor
+            <V SVID 16120061>  *  Gas2CalibrationFactor
+            <V SVID 16120062>  *  Gas3CalibrationFactor
+            <V SVID 16120063>  *  Gas4CalibrationFactor
+            <V SVID 16120064>  *  Gas5CalibrationFactor
+            <V SVID 16120065>  *  Gas6CalibrationFactor
+            <V SVID 16120066>  *  Gas7CalibrationFactor
+            <V SVID 16120067>  *  Gas8CalibrationFactor
+            <V SVID 16120068>  *  Gas9CalibrationFactor
+            <V SVID 16120069>  *  Gas10CalibrationFactor
+            <V SVID 16120070>  *  Gas11CalibrationFactor
+            <V SVID 16120071>  *  Gas12CalibrationFactor
+            <V SVID 16120072>  *  Gas13CalibrationFactor
+            <V SVID 16120073>  *  Gas14CalibrationFactor
+            <V SVID 16120074>  *  Gas15CalibrationFactor
+            <V SVID 16120075>  *  Gas16CalibrationFactor
+        >
+    >
+    <L
+        <V RPTID 16154001> * PM6ProcessStateChangedReport
+        <L
+            <V DVID 16155001>  *  PM6ProcessStateCurrent
+            <V DVID 16155002>  *  PM6ProcessStatePrevious
+            <V SVID 3>  *  Clock
+        >
+    >
+    <L
+        <V RPTID 220020> * PM6MaterialReport
+        <L
+            <V SVID 16200010>  *  PM6MaterialId
+        >
+    >
+    <L
+        <V RPTID 220625> * PM6ModuleModeReport
+        <L
+            <V SVID 16190002>  *  PM6Mode
+        >
+    >
+    <L
+        <V RPTID 220014> * ALPortStateReport
+        <L
+            <V SVID 21200040>  *  ALPortState
+            <V SVID 21200041>  *  ALPortStateOld
+        >
+    >
+    <L
+        <V RPTID 220015> * BLPortStateReport
+        <L
+            <V SVID 22200040>  *  BLPortState
+            <V SVID 22200041>  *  BLPortStateOld
+        >
+    >
+  >
+>.
+
+LER_CLEAR: S2F35 W * Delete all Event Report Links
+<L
+  <V DATAID 2>
+  <L
+  >
+>.
+
+LER_INIT: S2F35 W * Link event reports
+<L
+ <V DATAID 1>  *  DATAID
+ <L
+   	<L
+        <U4 CEID {VfeiName="EquipmentOFFLINE"} 1001>    * The factory interface in Cortex has been set to OFFLINE.
+        <L
+            <V RPTID 1>
+        >
+    >
+    <L
+        <U4 CEID {VfeiName="ControlStateLOCAL"} 1002>    * The factory interface control state has been set to LOCAL.
+        <L
+            <V RPTID 1>
+        >
+    >
+    <L
+        <U4 CEID {VfeiName="ControlStateREMOTE"} 1003>    * The factory interface control state has been set to REMOTE.
+        <L
+            <V RPTID 1>
+        >
+    >
+    <L
+        <U4 CEID {VfeiName="ProcessingStarted"} 1004>    * Processing has started in a process module on the equipment.
+        <L
+            <V RPTID 2>
+        >
+    >
+    <L
+        <U4 CEID {VfeiName="ProcessingCompleted"} 1005>    * Processing has been completed in a process module on the equipment.
+        <L
+            <V RPTID 2>
+        >
+    >
+    <L
+        <U4 CEID {VfeiName="ProcessingStopped"} 1006>    * Processing has been interrupted in a process module on the equipment.
+        <L
+            <V RPTID 2>
+        >
+    >
+    <L
+        <U4 CEID {VfeiName="ProcessingStateChanged"} 1007>    * A process module has changed its state. Refer to the Process State Model for possible values.
+        <L
+            <V RPTID 4>
+        >
+    >
+    <L
+        <U4 CEID {VfeiName="EquipmentConstantChanged"} 1008>    * The value of an equipment constant has been changed by an operator or the factory automation interface.
+        <L
+            <V RPTID 5>
+        >
+    >
+    <L
+        <U4 CEID {VfeiName="ProcessProgramChanged"} 1009>    * A Process program has been changed.
+        <L
+            <V RPTID 6>
+        >
+    >
+    <L
+        <U4 CEID {VfeiName="ProcessProgramSelected"} 1010>
+        <L
+            <V RPTID 7>
+        >
+    >
+    <L
+        <U4 CEID {VfeiName="JobStarted"} 191000>    * A job has started executing.
+        <L
+            <V RPTID 220001>
+        >
+    >
+    <L
+        <U4 CEID {VfeiName="JobCompleted"} 191001>    * A job has completed executing.
+        <L
+            <V RPTID 220001>
+        >
+    >
+    <L
+        <U4 CEID {VfeiName="JobAborted"} 191002>    * A job has aborted executing.
+        <L
+            <V RPTID 220001>
+        >
+    >
+    <L
+        <U4 CEID {VfeiName="UserLoggedIn"} 221000>    * A new user has logged in.
+        <L
+            <V RPTID 220000>
+        >
+    >
+    <L
+        <U4 CEID {VfeiName="E10ModuleStatusChanged"} 321000>    * The status of a module has changed (SEMI E10 RAM). Available only on platforms with RAM (SEMI E10) screen in Cortex.
+        <L
+            <V RPTID 4000>
+        >
+    >
+    <L
+        <U4 CEID {VfeiName="E10SystemStatusChanged"} 321001>    * The System (MPCT) Status has changed (SEMI E10 RAM). Available only on platforms with RAM (SEMI E10) screen in Cortex.
+        <L
+            <V RPTID 4000>
+        >
+    >
+    <L
+        <U4 CEID {VfeiName="E10IPSStatusChanged"} 321002>    * The Critical Module Flow (IPS) Status has changed (SEMI E10 RAM).
+        <L
+            <V RPTID 4000>
+        >
+    >
+    <L
+        <U4 CEID {VfeiName="ALMapCassetteCompleted"} 21201010>    * AL map cassette has completed.
+        <L
+            <V RPTID 220002>
+        >
+    >
+    <L
+        <U4 CEID {VfeiName="ALMapLeftCassetteCompleted"} 21201011>    * AL map left cassette has completed. Valid only on material handlers with Left and Right cassettes in the AL load port.
+        <L
+            <V RPTID 220003>
+        >
+    >
+    <L
+        <U4 CEID {VfeiName="ALMapRightCassetteCompleted"} 21201012>    * AL map right cassette has completed. Valid only on material handlers with Left and Right cassettes in the AL load port.
+        <L
+            <V RPTID 220004>
+        >
+    >
+    <L
+        <U4 CEID {VfeiName="ALMaterialReceived"} 21241000>    * AL has received transferred material.
+        <L
+            <V RPTID 4000>
+            <V RPTID 244001>
+        >
+    >
+    <L
+        <U4 CEID {VfeiName="ALMaterialSent"} 21241001>    * AL has sent (transferred) material.
+        <L
+            <V RPTID 4000>
+            <V RPTID 244001>
+        >
+    >
+    <L
+        <U4 CEID {VfeiName="ALBarcodeScanCompleted"} 21241043>    * The carrier code has been scanned at AL.
+        <L
+            <V RPTID 21244000>
+        >
+    >
+    <L
+        <U4 CEID {VfeiName="BLMapCassetteCompleted"} 22201010>    * BL cassette mapping has completed.
+        <L
+            <V RPTID 220007>
+        >
+    >
+    <L
+        <U4 CEID {VfeiName="BLMaterialReceived"} 22241000>    * BL has received transferred material.
+        <L
+            <V RPTID 4000>
+            <V RPTID 244001>
+        >
+    >
+    <L
+        <U4 CEID {VfeiName="BLMaterialSent"} 22241001>    * BL has sent (transferred) material.
+        <L
+            <V RPTID 4000>
+            <V RPTID 244001>
+        >
+    >
+    <L
+        <U4 CEID {VfeiName="BLBarcodeScanCompleted"} 22241043>    * The carrier code has been scanned at BL.
+        <L
+            <V RPTID 22244000>
+        >
+    >
+    <L
+        <U4 CEID {VfeiName="TMMaterialReceived"} 31241000>    * TM has received transferred material.
+        <L
+            <V RPTID 4000>
+            <V RPTID 244001>
+        >
+    >
+    <L
+        <U4 CEID {VfeiName="TMMaterialSent"} 31241001>    * TM has sent (transferred) material.
+        <L
+            <V RPTID 4000>
+            <V RPTID 244001>
+        >
+    >
+    <L
+        <U4 CEID {VfeiName="TMMaterialArrived"} 31241010>    * Material has arrived (been added to system) at TM.
+        <L
+            <V RPTID 244001>
+        >
+    >
+    <L
+        <U4 CEID {VfeiName="TMMaterialDeparted"} 31241011>    * Material has departed (been deleted from system) from TM.
+        <L
+            <V RPTID 244001>
+        >
+    >
+    <L
+        <U4 CEID {VfeiName="TMBarcodeScanCompleted"} 31241043>    * The barcode scanner has completed scanning a wafer.
+        <L
+            <V RPTID 31244000>
+        >
+    >
+    <L
+        <U4 CEID {VfeiName="PM1GasCalibrationChanged"} 11121000>    * A gas calibration factor for PM1 has been changed.
+        <L
+            <V RPTID 11124000>
+        >
+    >
+    <L
+        <U4 CEID {VfeiName="PM1ProcessRecipeStarted"} 11151000>    * A process recipe has started executing.
+        <L
+            <V RPTID 220006>
+        >
+    >
+    <L
+        <U4 CEID {VfeiName="PM1ProcessingCompleted"} 11151001>    * A process recipe has completed executing.
+        <L
+            <V RPTID 220006>
+        >
+    >
+    <L
+        <U4 CEID {VfeiName="PM1ProcessRecipeAborted"} 11151002>    * A process recipe has been aborted.
+        <L
+            <V RPTID 220006>
+        >
+    >
+    <L
+        <U4 CEID {VfeiName="PM1ProcessEndpointFound"} 11151003>    * A process step/loop has ended via successful endpoint detection.
+        <L
+            <V RPTID 220006>
+        >
+    >
+    <L
+        <U4 CEID {VfeiName="PM1ProcessEndpointNotFound"} 11151004>    * A process step/loop has ended with a failure to detect endpoint.
+        <L
+            <V RPTID 220006>
+        >
+    >
+    <L
+        <U4 CEID {VfeiName="PM1ProcessStateChanged"} 11151005>    * The state of the process module has changed.
+        <L
+            <V RPTID 11154001>
+        >
+    >
+    <L
+        <U4 CEID {VfeiName="PM1MaterialReceived"} 11241000>    * PM1 has received transferred material.
+        <L
+            <V RPTID 4000>
+            <V RPTID 220005>
+        >
+    >
+    <L
+        <U4 CEID {VfeiName="PM1MaterialSent"} 11241001>    * PM1 has sent (transferred) material.
+        <L
+            <V RPTID 4000>
+            <V RPTID 244001>
+        >
+    >
+    <L
+        <U4 CEID {VfeiName="PM1MaterialArrived"} 11241010>    * Material has been detected in PM1.
+        <L
+            <V RPTID 220005>
+        >
+    >
+    <L
+        <U4 CEID {VfeiName="PM1ModeChanged"} 11001107>    * Process module mode has changed between Enabled-Disabled.
+        <L
+            <V RPTID 220125>
+        >
+    >
+    <L
+        <U4 CEID {VfeiName="PM2GasCalibrationChanged"} 12121000>    * A gas calibration factor for PM2 has been changed.
+        <L
+            <V RPTID 12124000>
+        >
+    >
+    <L
+        <U4 CEID {VfeiName="PM2ProcessRecipeStarted"} 12151000>    * A process recipe has started executing.
+        <L
+            <V RPTID 220009>
+        >
+    >
+    <L
+        <U4 CEID {VfeiName="PM2ProcessingCompleted"} 12151001>    * A process recipe has completed executing.
+        <L
+            <V RPTID 220009>
+        >
+    >
+    <L
+        <U4 CEID {VfeiName="PM2ProcessRecipeAborted"} 12151002>    * A process recipe has been aborted.
+        <L
+            <V RPTID 220009>
+        >
+    >
+    <L
+        <U4 CEID {VfeiName="PM2ProcessEndpointFound"} 12151003>    * A process step/loop has ended via successful endpoint detection.
+        <L
+            <V RPTID 220009>
+        >
+    >
+    <L
+        <U4 CEID {VfeiName="PM2ProcessEndpointNotFound"} 12151004>    * A process step/loop has ended with a failure to detect endpoint.
+        <L
+            <V RPTID 220009>
+        >
+    >
+    <L
+        <U4 CEID {VfeiName="PM2ProcessStateChanged"} 12151005>    * The state of the process module has changed.
+        <L
+            <V RPTID 12154001>
+        >
+    >
+    <L
+        <U4 CEID {VfeiName="PM2MaterialReceived"} 12241000>    * PM2 has received transferred material.
+        <L
+            <V RPTID 4000>
+            <V RPTID 244001>
+        >
+    >
+    <L
+        <U4 CEID {VfeiName="PM2MaterialSent"} 12241001>    * PM2 has sent (transferred) material.
+        <L
+            <V RPTID 4000>
+            <V RPTID 244001>
+        >
+    >
+    <L
+        <U4 CEID {VfeiName="PM2MaterialArrived"} 12241010>    * Material has arrived (been added to system) at PM2.
+        <L
+            <V RPTID 220008>
+        >
+    >
+    <L
+        <U4 CEID {VfeiName="PM2ModeChanged"} 12001107>    * Material has arrived (been added to system) at PM2.
+        <L
+            <V RPTID 220225>
+        >
+    >
+    <L
+        <U4 CEID {VfeiName="PM3GasCalibrationChanged"} 13121000>    * A gas calibration factor for PM3 has been changed.
+        <L
+            <V RPTID 13124000>
+        >
+    >
+    <L
+        <U4 CEID {VfeiName="PM3ProcessRecipeStarted"} 13151000>    * A process recipe has started executing.
+        <L
+            <V RPTID 220011>
+        >
+    >
+    <L
+        <U4 CEID {VfeiName="PM3ProcessingCompleted"} 13151001>    * A process recipe has completed executing.
+        <L
+            <V RPTID 220011>
+        >
+    >
+    <L
+        <U4 CEID {VfeiName="PM3ProcessRecipeAborted"} 13151002>    * A process recipe has been aborted.
+        <L
+            <V RPTID 220011>
+        >
+    >
+    <L
+        <U4 CEID {VfeiName="PM3ProcessEndpointFound"} 13151003>    * A process step/loop has ended via successful endpoint detection.
+        <L
+            <V RPTID 220011>
+        >
+    >
+    <L
+        <U4 CEID {VfeiName="PM3ProcessEndpointNotFound"} 13151004>    * A process step/loop has ended with a failure to detect endpoint.
+        <L
+            <V RPTID 220011>
+        >
+    >
+    <L
+        <U4 CEID {VfeiName="PM3ProcessStateChanged"} 13151005>    * The state of the process module has changed.
+        <L
+            <V RPTID 13154001>
+        >
+    >
+    <L
+        <U4 CEID {VfeiName="PM3MaterialReceived"} 13241000>    * PM3 has received transferred material.
+        <L
+            <V RPTID 4000>
+            <V RPTID 244001>
+        >
+    >
+    <L
+        <U4 CEID {VfeiName="PM3MaterialSent"} 13241001>    * PM3 has sent (transferred) material.
+        <L
+            <V RPTID 4000>
+            <V RPTID 244001>
+        >
+    >
+    <L
+        <U4 CEID {VfeiName="PM3MaterialArrived"} 13241010>    * Material has arrived (been added to system) at PM3.
+        <L
+            <V RPTID 220010>
+        >
+    >
+    <L
+        <U4 CEID {VfeiName="PM3ModeChanged"} 13001107>    * Process module mode has changed between Enabled-Disabled.
+        <L
+            <V RPTID 220225>
+        >
+    >
+    <L
+        <U4 CEID {VfeiName="PM4GasCalibrationChanged"} 14121000>    * A gas calibration factor for PM4 has been changed.
+        <L
+            <V RPTID 14124000>
+        >
+    >
+    <L
+        <U4 CEID {VfeiName="PM4ProcessRecipeStarted"} 14151000>    * A process recipe has started executing.
+        <L
+            <V RPTID 220013>
+        >
+    >
+    <L
+        <U4 CEID {VfeiName="PM4ProcessingCompleted"} 14151001>    * A process recipe has completed executing.
+        <L
+            <V RPTID 220013>
+        >
+    >
+    <L
+        <U4 CEID {VfeiName="PM4ProcessRecipeAborted"} 14151002>    * A process recipe has been aborted.
+        <L
+            <V RPTID 220013>
+        >
+    >
+    <L
+        <U4 CEID {VfeiName="PM4ProcessEndpointFound"} 14151003>    * A process step/loop has ended via successful endpoint detection.
+        <L
+            <V RPTID 220013>
+        >
+    >
+    <L
+        <U4 CEID {VfeiName="PM4ProcessEndpointNotFound"} 14151004>    * A process step/loop has ended with a failure to detect endpoint.
+        <L
+            <V RPTID 220013>
+        >
+    >
+    <L
+        <U4 CEID {VfeiName="PM4ProcessStateChanged"} 14151005>    * The state of the process module has changed.
+        <L
+            <V RPTID 14154001>
+        >
+    >
+    <L
+        <U4 CEID {VfeiName="PM4MaterialReceived"} 14241000>    * PM4 has received transferred material.
+        <L
+            <V RPTID 4000>
+            <V RPTID 244001>
+        >
+    >
+    <L
+        <U4 CEID {VfeiName="PM4MaterialSent"} 14241001>    * PM4 has sent (transferred) material.
+        <L
+            <V RPTID 4000>
+            <V RPTID 244001>
+        >
+    >
+    <L
+        <U4 CEID {VfeiName="PM4MaterialArrived"} 14241010>    * Material has arrived (been added to system) at PM4.
+        <L
+            <V RPTID 220012>
+        >
+    >
+    <L
+        <U4 CEID {VfeiName="PM4ModeChanged"} 14001107>    * Process module mode has changed between Enabled-Disabled.
+        <L
+            <V RPTID 220325>
+        >
+    >
+    <L
+        <U4 CEID {VfeiName="PM5GasCalibrationChanged"} 15121000>    * A gas calibration factor for PM5 has been changed.
+        <L
+            <V RPTID 15124000>
+        >
+    >
+    <L
+        <U4 CEID {VfeiName="PM5ProcessRecipeStarted"} 15151000>    * A process recipe has started executing.
+        <L
+            <V RPTID 220019>
+        >
+    >
+    <L
+        <U4 CEID {VfeiName="PM5ProcessingCompleted"} 15151001>    * A process recipe has completed executing.
+        <L
+            <V RPTID 220019>
+        >
+    >
+    <L
+        <U4 CEID {VfeiName="PM5ProcessRecipeAborted"} 15151002>    * A process recipe has been aborted.
+        <L
+            <V RPTID 220019>
+        >
+    >
+    <L
+        <U4 CEID {VfeiName="PM5ProcessEndpointFound"} 15151003>    * A process step/loop has ended via successful endpoint detection.
+        <L
+            <V RPTID 220019>
+        >
+    >
+    <L
+        <U4 CEID {VfeiName="PM5ProcessEndpointNotFound"} 15151004>    * A process step/loop has ended with a failure to detect endpoint.
+        <L
+            <V RPTID 220019>
+        >
+    >
+    <L
+        <U4 CEID {VfeiName="PM5ProcessStateChanged"} 15151005>    * The state of the process module has changed.
+        <L
+            <V RPTID 15154001>
+        >
+    >
+    <L
+        <U4 CEID {VfeiName="PM5MaterialReceived"} 15241000>    * PM5 has received transferred material.
+        <L
+            <V RPTID 4000>
+            <V RPTID 244001>
+        >
+    >
+    <L
+        <U4 CEID {VfeiName="PM5MaterialSent"} 15241001>    * PM5 has sent (transferred) material.
+        <L
+            <V RPTID 4000>
+            <V RPTID 244001>
+        >
+    >
+    <L
+        <U4 CEID {VfeiName="PM5MaterialArrived"} 15241010>    * Material has arrived (been added to system) at PM5.
+        <L
+            <V RPTID 220018>
+        >
+    >
+    <L
+        <U4 CEID {VfeiName="PM5ModeChanged"} 15001107>    * Process module mode has changed between Enabled-Disabled.
+        <L
+            <V RPTID 220525>
+        >
+    >
+    <L
+        <U4 CEID {VfeiName="PM6GasCalibrationChanged"} 16121000>    * A gas calibration factor for PM6 has been changed.
+        <L
+            <V RPTID 16124000>
+        >
+    >
+    <L
+        <U4 CEID {VfeiName="PM6ProcessRecipeStarted"} 16151000>    * A process recipe has started executing.
+        <L
+            <V RPTID 220019>
+        >
+    >
+    <L
+        <U4 CEID {VfeiName="PM6ProcessingCompleted"} 16151001>    * A process recipe has completed executing.
+        <L
+            <V RPTID 220225>
+        >
+    >
+    <L
+        <U4 CEID {VfeiName="PM6ProcessRecipeAborted"} 16151002>    * A process recipe has been aborted.
+        <L
+            <V RPTID 220225>
+        >
+    >
+    <L
+        <U4 CEID {VfeiName="PM6ProcessEndpointFound"} 16151003>    * A process step/loop has ended via successful endpoint detection.
+        <L
+            <V RPTID 220225>
+        >
+    >
+    <L
+        <U4 CEID {VfeiName="PM6ProcessEndpointNotFound"} 16151004>    * A process step/loop has ended with a failure to detect endpoint.
+        <L
+            <V RPTID 220225>
+        >
+    >
+    <L
+        <U4 CEID {VfeiName="PM6ProcessStateChanged"} 16151005>    * The state of the process module has changed.
+        <L
+            <V RPTID 16154001>
+        >
+    >
+    <L
+        <U4 CEID {VfeiName="PM6MaterialReceived"} 16241000>    * PM6 has received transferred material.
+        <L
+            <V RPTID 4000>
+            <V RPTID 244001>
+        >
+    >
+    <L
+        <U4 CEID {VfeiName="PM6MaterialSent"} 16241001>    * PM6 has sent (transferred) material.
+        <L
+            <V RPTID 4000>
+            <V RPTID 244001>
+        >
+    >
+    <L
+        <U4 CEID {VfeiName="PM6MaterialArrived"} 16241010>    * Material has arrived (been added to system) at PM6.
+        <L
+            <V RPTID 220020>
+        >
+    >
+    <L
+        <U4 CEID {VfeiName="PM6ModeChanged"} 16001107>    * Module mode changed (Enabled-Disabled).
+        <L
+            <V RPTID 220625>
+        >
+    >
+    <L
+        <U4 CEID {VfeiName="ALPortStateChanged"} 21241040>    * Module mode changed (Enabled-Disabled).
+        <L
+            <V RPTID 220014> * ALPortStateReport
+        >
+    >
+    <L
+        <U4 CEID {VfeiName="BLPortStateChanged"} 22241040>    * Module mode changed (Enabled-Disabled).
+        <L
+            <V RPTID 220015> * BLPortStateReport
+        >
+    >
+ >
+>.
+
+ER_DISABLE: S2F37 W * Enable-disable event report
+<L
+  <Boolean false>
+  <L
+  >
+>.
+
+ER_ENABLE: S2F37 W * Enable-disable event report
+<L
+  <Boolean true>
+  <L
+  >
+>.
+
+EAS_ENABLE: S5F3 W * Enables alarm send
+<L
+   <V ALED 0x80 >
+   <V ALID>
+>.
+
+EAS_DISABLE: S5F3 W * Disables alarm send
+<L
+   <V ALED 00 >
+   <V ALID>
+>.
+
+DATAVARIABLES:
+<L
+    <V DVID {VfeiName="EventLimit" VfeiType="U4" } 3001>  * Contains the LIMITID of the limit reached or crossed by LimitVariable. This can be a list.
+    <V DVID {VfeiName="LimitVariable" VfeiType="U4" } 3002>  * Contains the VID for the variable whose value changed monitoring zones.
+    <V DVID {VfeiName="PPChangeName" VfeiType="A" } 3003>  * The name of a changed process program, in the form PMn/category/ppname. This value is set when Save is clicked in the Cortex Recipe Editor, or a recipe is saved in Cortex at the request of the host.
+    <V DVID {VfeiName="PPChangeStatus" VfeiType="U2" } 3004>  * Type of process program change. Status code: 1=Created; 2=Edited; 3=Deleted.
+    <V DVID {VfeiName="TransitionType" VfeiType="B" } 3005>  * Used with Limits Monitoring, defines the direction of the zone transition which has occurred.
+    <V DVID {VfeiName="AlarmID" VfeiType="U4" } 3006>  * Identifies the Alarm ID for an alarm event.
+    <V DVID {VfeiName="ECChangedID" VfeiType="U4" } 3007>  * The ID of a changed equipment constant.
+    <V DVID {VfeiName="CurrentJobId" VfeiType="A" } 3008>  * This variable holds the Job ID for job-related events, such as job start, job completed, etc. This variable is included in various pre-defined reports that are linked to events.
+    <V DVID {VfeiName="EventData" VfeiType="A" } 3009>  * Holds data related to a variety of system events. This variable is contained in RPTID 4000, which is linked to material transfer events and contains the material IDs associated with each transfer.
+    <V DVID {VfeiName="SUBST_ID" VfeiType="A" } 245001>  * Contains the material ID for some events involving material. DVID 3009 also contains material information for some events. DVID 245001 is contained in a pre-defined report, RPTID 244001.
+    <V DVID {VfeiName="PM1ProcessStateCurrent" VfeiType="U4" } 11155001>  * The current processing state of PM1, according to the Process Module Process State Model. Values: 0=Unknown; 1=Idle; 4=Executing; 5=Pause.
+    <V DVID {VfeiName="PM1ProcessStatePrevious" VfeiType="U4" } 11155002>  * The previous processing state of PM1, according to the Process Module Process State Model. Values: 0=Unknown; 1=Idle; 4=Executing; 5=Pause.
+    <V DVID {VfeiName="PM2ProcessStateCurrent" VfeiType="U4" } 12155001>  * The current processing state of PM2, according to the Process Module Process State Model. Values: 0=Unknown; 1=Idle; 4=Executing; 5=Pause.
+    <V DVID {VfeiName="PM2ProcessStatePrevious" VfeiType="U4" } 12155002>  * The previous processing state of PM2, according to the Process Module Process State Model. Values: 0=Unknown; 1=Idle; 4=Executing; 5=Pause.
+    <V DVID {VfeiName="PM3ProcessStateCurrent" VfeiType="U4" } 13155001>  * The current processing state of PM3, according to the Process Module Process State Model. Values: 0=Unknown; 1=Idle; 4=Executing; 5=Pause.
+    <V DVID {VfeiName="PM3ProcessStatePrevious" VfeiType="U4" } 13155002>  * The previous processing state of PM3, according to the Process Module Process State Model. Values: 0=Unknown; 1=Idle; 4=Executing; 5=Pause.
+    <V DVID {VfeiName="PM4ProcessStateCurrent" VfeiType="U4" } 14155001>  * The current processing state of PM4, according to the Process Module Process State Model. Values: 0=Unknown; 1=Idle; 4=Executing; 5=Pause.
+    <V DVID {VfeiName="PM4ProcessStatePrevious" VfeiType="U4" } 14155002>  * The previous processing state of PM4, according to the Process Module Process State Model. Values: 0=Unknown; 1=Idle; 4=Executing; 5=Pause.
+    <V DVID {VfeiName="PM5ProcessStateCurrent" VfeiType="U4" } 15155001>  * The current processing state of PM5, according to the Process Module Process State Model. Values: 0=Unknown; 1=Idle; 4=Executing; 5=Pause.
+    <V DVID {VfeiName="PM5ProcessStatePrevious" VfeiType="U4" } 15155002>  * The previous processing state of PM5, according to the Process Module Process State Model. Values: 0=Unknown; 1=Idle; 4=Executing; 5=Pause.
+    <V DVID {VfeiName="PM6ProcessStateCurrent" VfeiType="U4" } 16155001>  * The current processing state of PM6, according to the Process Module Process State Model. Values: 0=Unknown; 1=Idle; 4=Executing; 5=Pause.
+    <V DVID {VfeiName="PM6ProcessStatePrevious" VfeiType="U4" } 16155002>  * The previous processing state of PM6, according to the Process Module Process State Model. Values: 0=Unknown; 1=Idle; 4=Executing; 5=Pause.
+>.
+
+STATUSVARIABLES:
+<L
+    <V SVID {VfeiName="Clock" VfeiType="A"} 3> * Data is “yymmddhhmmss” (year, month, day, hours, minutes, seconds). The time is in 24-hour format.
+    <V SVID {VfeiName="CONTROL_STATE" VfeiType="U4" SecsValueToVfeiText="true" } 4> * 0=Unknown; 1=Equipment Offline; 2=Attempt Online; 3=Host Offline; 4=Online Local; 5=Online Remote.
+    <V SVID {VfeiName="PPExecName" VfeiType="A" SecsValueToVfeiText="true" } 6> * NOT SUPPORTED. Cortex does not have a ‘selected’ process program; the host must specify the flow or recipe to use in any message that initiates a job.
+    <V SVID {VfeiName="PreviousProcessState" VfeiType="U1"} 7> * System previous process state: 0=Unknown; 1=Idle; 2=Setup; 3=Ready; 4=Executing; 5=Paused.
+    <V SVID {VfeiName="PROCESS_STATE" VfeiType="U1" SecsValueToVfeiText="true"} 8> * System process state: 0=Unknown; 1=Idle; 2=Setup; 3=Ready; 4=Executing; 5=Paused.
+
+    <V SVID {VfeiName="PORT_STATE" VfeiType="A" SecsValueToVfeiText="true"} 21200040> * Current AL Port State Model state..
+    <V SVID {VfeiName="PORT_PREV_STATE" VfeiType="A" SecsValueToVfeiText="true"} 21200041> * Current AL Port State Model state..
+
+    <V SVID {VfeiName="PORT_STATE" VfeiType="A" SecsValueToVfeiText="true"} 22200040> * Current BL Port State Model state..
+    <V SVID {VfeiName="PORT_PREV_STATE" VfeiType="A" SecsValueToVfeiText="true"} 22200041> * Current BL Port State Model state..
+
+
+    <V SVID {VfeiName="PM1Gas1CalibrationFactor" VfeiType="F4"} 11120060> * Current correction factor for gas channel 1.
+    <V SVID {VfeiName="PM1Gas2CalibrationFactor" VfeiType="F4"} 11120061> * Current correction factor for gas channel 2.
+    <V SVID {VfeiName="PM1Gas3CalibrationFactor" VfeiType="F4"} 11120062> * Current correction factor for gas channel 3.
+    <V SVID {VfeiName="PM1Gas4CalibrationFactor" VfeiType="F4"} 11120063> * Current correction factor for gas channel 4.
+    <V SVID {VfeiName="PM1Gas5CalibrationFactor" VfeiType="F4"} 11120064> * Current correction factor for gas channel 5.
+    <V SVID {VfeiName="PM1Gas6CalibrationFactor" VfeiType="F4"} 11120065> * Current correction factor for gas channel 6.
+    <V SVID {VfeiName="PM1Gas7CalibrationFactor" VfeiType="F4"} 11120066> * Current correction factor for gas channel 7.
+    <V SVID {VfeiName="PM1Gas8CalibrationFactor" VfeiType="F4"} 11120067> * Current correction factor for gas channel 8.
+    <V SVID {VfeiName="PM1Gas9CalibrationFactor" VfeiType="F4"} 11120068> * Current correction factor for gas channel 9.
+    <V SVID {VfeiName="PM1Gas10CalibrationFactor" VfeiType="F4"} 11120069> * Current correction factor for gas channel 10.
+    <V SVID {VfeiName="PM1Gas11CalibrationFactor" VfeiType="F4"} 11120070> * Current correction factor for gas channel 11.
+    <V SVID {VfeiName="PM1Gas12CalibrationFactor" VfeiType="F4"} 11120071> * Current correction factor for gas channel 12.
+    <V SVID {VfeiName="PM1Gas13CalibrationFactor" VfeiType="F4"} 11120072> * Current correction factor for gas channel 13.
+    <V SVID {VfeiName="PM1Gas14CalibrationFactor" VfeiType="F4"} 11120073> * Current correction factor for gas channel 14.
+    <V SVID {VfeiName="PM1Gas15CalibrationFactor" VfeiType="F4"} 11120074> * Current correction factor for gas channel 15.
+    <V SVID {VfeiName="PM1Gas16CalibrationFactor" VfeiType="F4"} 11120075> * Current correction factor for gas channel 16.
+    <V SVID {VfeiName="PM2Gas1CalibrationFactor" VfeiType="F4"} 12120060> * Current correction factor for gas channel 1.
+    <V SVID {VfeiName="PM2Gas2CalibrationFactor" VfeiType="F4"} 12120061> * Current correction factor for gas channel 2.
+    <V SVID {VfeiName="PM2Gas3CalibrationFactor" VfeiType="F4"} 12120062> * Current correction factor for gas channel 3.
+    <V SVID {VfeiName="PM2Gas4CalibrationFactor" VfeiType="F4"} 12120063> * Current correction factor for gas channel 4.
+    <V SVID {VfeiName="PM2Gas5CalibrationFactor" VfeiType="F4"} 12120064> * Current correction factor for gas channel 5.
+    <V SVID {VfeiName="PM2Gas6CalibrationFactor" VfeiType="F4"} 12120065> * Current correction factor for gas channel 6.
+    <V SVID {VfeiName="PM2Gas7CalibrationFactor" VfeiType="F4"} 12120066> * Current correction factor for gas channel 7.
+    <V SVID {VfeiName="PM2Gas8CalibrationFactor" VfeiType="F4"} 12120067> * Current correction factor for gas channel 8.
+    <V SVID {VfeiName="PM2Gas9CalibrationFactor" VfeiType="F4"} 12120068> * Current correction factor for gas channel 9.
+    <V SVID {VfeiName="PM2Gas10CalibrationFactor" VfeiType="F4"} 12120069> * Current correction factor for gas channel 10.
+    <V SVID {VfeiName="PM2Gas11CalibrationFactor" VfeiType="F4"} 12120070> * Current correction factor for gas channel 11.
+    <V SVID {VfeiName="PM2Gas12CalibrationFactor" VfeiType="F4"} 12120071> * Current correction factor for gas channel 12.
+    <V SVID {VfeiName="PM2Gas13CalibrationFactor" VfeiType="F4"} 12120072> * Current correction factor for gas channel 13.
+    <V SVID {VfeiName="PM2Gas14CalibrationFactor" VfeiType="F4"} 12120073> * Current correction factor for gas channel 14.
+    <V SVID {VfeiName="PM2Gas15CalibrationFactor" VfeiType="F4"} 12120074> * Current correction factor for gas channel 15.
+    <V SVID {VfeiName="PM2Gas16CalibrationFactor" VfeiType="F4"} 12120075> * Current correction factor for gas channel 16.
+    <V SVID {VfeiName="PM3Gas1CalibrationFactor" VfeiType="F4"} 13120060> * Current correction factor for gas channel 1.
+    <V SVID {VfeiName="PM3Gas2CalibrationFactor" VfeiType="F4"} 13120061> * Current correction factor for gas channel 2.
+    <V SVID {VfeiName="PM3Gas3CalibrationFactor" VfeiType="F4"} 13120062> * Current correction factor for gas channel 3.
+    <V SVID {VfeiName="PM3Gas4CalibrationFactor" VfeiType="F4"} 13120063> * Current correction factor for gas channel 4.
+    <V SVID {VfeiName="PM3Gas5CalibrationFactor" VfeiType="F4"} 13120064> * Current correction factor for gas channel 5.
+    <V SVID {VfeiName="PM3Gas6CalibrationFactor" VfeiType="F4"} 13120065> * Current correction factor for gas channel 6.
+    <V SVID {VfeiName="PM3Gas7CalibrationFactor" VfeiType="F4"} 13120066> * Current correction factor for gas channel 7.
+    <V SVID {VfeiName="PM3Gas8CalibrationFactor" VfeiType="F4"} 13120067> * Current correction factor for gas channel 8.
+    <V SVID {VfeiName="PM3Gas9CalibrationFactor" VfeiType="F4"} 13120068> * Current correction factor for gas channel 9.
+    <V SVID {VfeiName="PM3Gas10CalibrationFactor" VfeiType="F4"} 13120069> * Current correction factor for gas channel 10.
+    <V SVID {VfeiName="PM3Gas11CalibrationFactor" VfeiType="F4"} 13120070> * Current correction factor for gas channel 11.
+    <V SVID {VfeiName="PM3Gas12CalibrationFactor" VfeiType="F4"} 13120071> * Current correction factor for gas channel 12.
+    <V SVID {VfeiName="PM3Gas13CalibrationFactor" VfeiType="F4"} 13120072> * Current correction factor for gas channel 13.
+    <V SVID {VfeiName="PM3Gas14CalibrationFactor" VfeiType="F4"} 13120073> * Current correction factor for gas channel 14.
+    <V SVID {VfeiName="PM3Gas15CalibrationFactor" VfeiType="F4"} 13120074> * Current correction factor for gas channel 15.
+    <V SVID {VfeiName="PM3Gas16CalibrationFactor" VfeiType="F4"} 13120075> * Current correction factor for gas channel 16.
+    <V SVID {VfeiName="PM4Gas1CalibrationFactor" VfeiType="F4"} 14120060> * Current correction factor for gas channel 1.
+    <V SVID {VfeiName="PM4Gas2CalibrationFactor" VfeiType="F4"} 14120061> * Current correction factor for gas channel 2.
+    <V SVID {VfeiName="PM4Gas3CalibrationFactor" VfeiType="F4"} 14120062> * Current correction factor for gas channel 3.
+    <V SVID {VfeiName="PM4Gas4CalibrationFactor" VfeiType="F4"} 14120063> * Current correction factor for gas channel 4.
+    <V SVID {VfeiName="PM4Gas5CalibrationFactor" VfeiType="F4"} 14120064> * Current correction factor for gas channel 5.
+    <V SVID {VfeiName="PM4Gas6CalibrationFactor" VfeiType="F4"} 14120065> * Current correction factor for gas channel 6.
+    <V SVID {VfeiName="PM4Gas7CalibrationFactor" VfeiType="F4"} 14120066> * Current correction factor for gas channel 7.
+    <V SVID {VfeiName="PM4Gas8CalibrationFactor" VfeiType="F4"} 14120067> * Current correction factor for gas channel 8.
+    <V SVID {VfeiName="PM4Gas9CalibrationFactor" VfeiType="F4"} 14120068> * Current correction factor for gas channel 9.
+    <V SVID {VfeiName="PM4Gas10CalibrationFactor" VfeiType="F4"} 14120069> * Current correction factor for gas channel 10.
+    <V SVID {VfeiName="PM4Gas11CalibrationFactor" VfeiType="F4"} 14120070> * Current correction factor for gas channel 11.
+    <V SVID {VfeiName="PM4Gas12CalibrationFactor" VfeiType="F4"} 14120071> * Current correction factor for gas channel 12.
+    <V SVID {VfeiName="PM4Gas13CalibrationFactor" VfeiType="F4"} 14120072> * Current correction factor for gas channel 13.
+    <V SVID {VfeiName="PM4Gas14CalibrationFactor" VfeiType="F4"} 14120073> * Current correction factor for gas channel 14.
+    <V SVID {VfeiName="PM4Gas15CalibrationFactor" VfeiType="F4"} 14120074> * Current correction factor for gas channel 15.
+    <V SVID {VfeiName="PM4Gas16CalibrationFactor" VfeiType="F4"} 14120075> * Current correction factor for gas channel 16.
+    <V SVID {VfeiName="PM5Gas1CalibrationFactor" VfeiType="F4"} 15120060> * Current correction factor for gas channel 1.
+    <V SVID {VfeiName="PM5Gas2CalibrationFactor" VfeiType="F4"} 15120061> * Current correction factor for gas channel 2.
+    <V SVID {VfeiName="PM5Gas3CalibrationFactor" VfeiType="F4"} 15120062> * Current correction factor for gas channel 3.
+    <V SVID {VfeiName="PM5Gas4CalibrationFactor" VfeiType="F4"} 15120063> * Current correction factor for gas channel 4.
+    <V SVID {VfeiName="PM5Gas5CalibrationFactor" VfeiType="F4"} 15120064> * Current correction factor for gas channel 5.
+    <V SVID {VfeiName="PM5Gas6CalibrationFactor" VfeiType="F4"} 15120065> * Current correction factor for gas channel 6.
+    <V SVID {VfeiName="PM5Gas7CalibrationFactor" VfeiType="F4"} 15120066> * Current correction factor for gas channel 7.
+    <V SVID {VfeiName="PM5Gas8CalibrationFactor" VfeiType="F4"} 15120067> * Current correction factor for gas channel 8.
+    <V SVID {VfeiName="PM5Gas9CalibrationFactor" VfeiType="F4"} 15120068> * Current correction factor for gas channel 9.
+    <V SVID {VfeiName="PM5Gas10CalibrationFactor" VfeiType="F4"} 15120069> * Current correction factor for gas channel 10.
+    <V SVID {VfeiName="PM5Gas11CalibrationFactor" VfeiType="F4"} 15120070> * Current correction factor for gas channel 11.
+    <V SVID {VfeiName="PM5Gas12CalibrationFactor" VfeiType="F4"} 15120071> * Current correction factor for gas channel 12.
+    <V SVID {VfeiName="PM5Gas13CalibrationFactor" VfeiType="F4"} 15120072> * Current correction factor for gas channel 13.
+    <V SVID {VfeiName="PM5Gas14CalibrationFactor" VfeiType="F4"} 15120073> * Current correction factor for gas channel 14.
+    <V SVID {VfeiName="PM5Gas15CalibrationFactor" VfeiType="F4"} 15120074> * Current correction factor for gas channel 15.
+    <V SVID {VfeiName="PM5Gas16CalibrationFactor" VfeiType="F4"} 15120075> * Current correction factor for gas channel 16.
+    <V SVID {VfeiName="PM6Gas1CalibrationFactor" VfeiType="F4"} 16120060> * Current correction factor for gas channel 1.
+    <V SVID {VfeiName="PM6Gas2CalibrationFactor" VfeiType="F4"} 16120061> * Current correction factor for gas channel 2.
+    <V SVID {VfeiName="PM6Gas3CalibrationFactor" VfeiType="F4"} 16120062> * Current correction factor for gas channel 3.
+    <V SVID {VfeiName="PM6Gas4CalibrationFactor" VfeiType="F4"} 16120063> * Current correction factor for gas channel 4.
+    <V SVID {VfeiName="PM6Gas5CalibrationFactor" VfeiType="F4"} 16120064> * Current correction factor for gas channel 5.
+    <V SVID {VfeiName="PM6Gas6CalibrationFactor" VfeiType="F4"} 16120065> * Current correction factor for gas channel 6.
+    <V SVID {VfeiName="PM6Gas7CalibrationFactor" VfeiType="F4"} 16120066> * Current correction factor for gas channel 7.
+    <V SVID {VfeiName="PM6Gas8CalibrationFactor" VfeiType="F4"} 16120067> * Current correction factor for gas channel 8.
+    <V SVID {VfeiName="PM6Gas9CalibrationFactor" VfeiType="F4"} 16120068> * Current correction factor for gas channel 9.
+    <V SVID {VfeiName="PM6Gas10CalibrationFactor" VfeiType="F4"} 16120069> * Current correction factor for gas channel 10.
+    <V SVID {VfeiName="PM6Gas11CalibrationFactor" VfeiType="F4"} 16120070> * Current correction factor for gas channel 11.
+    <V SVID {VfeiName="PM6Gas12CalibrationFactor" VfeiType="F4"} 16120071> * Current correction factor for gas channel 12.
+    <V SVID {VfeiName="PM6Gas13CalibrationFactor" VfeiType="F4"} 16120072> * Current correction factor for gas channel 13.
+    <V SVID {VfeiName="PM6Gas14CalibrationFactor" VfeiType="F4"} 16120073> * Current correction factor for gas channel 14.
+    <V SVID {VfeiName="PM6Gas15CalibrationFactor" VfeiType="F4"} 16120074> * Current correction factor for gas channel 15.
+    <V SVID {VfeiName="PM6Gas16CalibrationFactor" VfeiType="F4"} 16120075> * Current correction factor for gas channel 16.
+
+    <V SVID {VfeiName="PM1ProcessRecipeName" VfeiType="A"} 11150001> * The current job's recipe name.
+    <V SVID {VfeiName="PM2ProcessRecipeName" VfeiType="A"} 12150001> * The current job's recipe name.
+    <V SVID {VfeiName="PM3ProcessRecipeName" VfeiType="A"} 13150001> * The current job's recipe name.
+    <V SVID {VfeiName="PM4ProcessRecipeName" VfeiType="A"} 14150001> * The current job's recipe name.
+    <V SVID {VfeiName="PM5ProcessRecipeName" VfeiType="A"} 15150001> * The current job's recipe name.
+    <V SVID {VfeiName="PM6ProcessRecipeName" VfeiType="A"} 16150001> * The current job's recipe name.
+
+    <V SVID {VfeiName="PM1MaterialId" VfeiType="A"} 11200010> * The ID of the material in PM1.
+    <V SVID {VfeiName="PM2MaterialId" VfeiType="A"} 12200010> * The ID of the material in PM2.
+    <V SVID {VfeiName="PM3MaterialId" VfeiType="A"} 13200010> * The ID of the material in PM3.
+    <V SVID {VfeiName="PM4MaterialId" VfeiType="A"} 14200010> * The ID of the material in PM4.
+    <V SVID {VfeiName="PM5MaterialId" VfeiType="A"} 15200010> * The ID of the material in PM5.
+    <V SVID {VfeiName="PM6MaterialId" VfeiType="A"} 16200010> * The ID of the material in PM6.
+
+    <V SVID {VfeiName="PM1Mode" VfeiType="A" } 11190002> * Enabled or Disabled. Null if module not configured.
+    <V SVID {VfeiName="PM2Mode" VfeiType="A" } 12190002> * Enabled or Disabled. Null if module not configured.
+    <V SVID {VfeiName="PM3Mode" VfeiType="A" } 13190002> * Enabled or Disabled. Null if module not configured.
+    <V SVID {VfeiName="PM4Mode" VfeiType="A" } 14190002> * Enabled or Disabled. Null if module not configured.
+    <V SVID {VfeiName="PM5Mode" VfeiType="A" } 15190002> * Enabled or Disabled. Null if module not configured.
+    <V SVID {VfeiName="PM6Mode" VfeiType="A" } 16190002> * Enabled or Disabled. Null if module not configured.
+
+    <V SVID {VfeiName="CurrentUser" VfeiType="A"} 220000> * The name of the user that is currently logged in to Cortex.
+    <V SVID {VfeiName="WAFER_ID_READ" VfeiType="A"} 31200060> * The code read by the TM barcode scanner. Included in RPTID 31244000.
+
+    <V SVID {VfeiName="ALLeftCassetteMap" VfeiType="A"} 21260001> * 0=Not present; 1=Unprocessed; 2=Processed; 3=Bad. Dual-cassette load port only. Valid only on material handlers with Left and Right cassettes in the AL load port.
+    <V SVID {VfeiName="ALRightCassetteMap" VfeiType="A"} 21260002> * 0=Not Present; 1=Unprocessed; 2=Processed; 3=Bad. Dual-cassette load port only. Valid only on material handlers with Left and Right cassettes in the AL load port.
+    <V SVID {VfeiName="ALScannedCarrierId" VfeiType="A"} 21260007> * The carrier ID read by the scanner at AL.
+    <V SVID {VfeiName="ALCassetteMap" VfeiType="A"} 21260000>  * NotPresent = 0, Unprocessed = 1, Processed = 2, Bad = 3.
+    <V SVID {VfeiName="BLCassetteMap" VfeiType="A"} 22260000> * NotPresent = 0, Unprocessed = 1, Processed = 2, Bad = 3.
+    <V SVID {VfeiName="BLScannedCarrierId" VfeiType="A"} 22260007> * The carrier ID read by the scanner at BL.
+
+>.
+
+EQUIPMENTCONSTANTS:
+<L
+	<V ECID {VfeiName="EstablishCommunicationsTimeout" VfeiType="U2"} 2000>
+	<V ECID {VfeiName="MaxSpoolTransmit" VfeiType="U4"} 2001>
+	<V ECID {VfeiName="OverWriteSpool" VfeiType="B"} 2003>
+	<V ECID {VfeiName="MaxSpoolCapacity" VfeiType="U4"} 2005>
+	<V ECID {VfeiName="SpoolEnabled" VfeiType="B"} 2006>
+	<V ECID {VfeiName="TimeFormat" VfeiType="A"} 2007>
+	<V ECID {VfeiName="SystemLoggingLogFilePurgeTime" VfeiType="U4"} 2010>
+	<V ECID {VfeiName="SystemLoggingJobHistoryPurgeTime" VfeiType="U4"} 2011>
+	<V ECID {VfeiName="SystemLoggingUserLogPurgeTime" VfeiType="U4"} 2012>
+	<V ECID {VfeiName="SystemLoggingLowDiskSpaceLimit" VfeiType="U4"} 2013>
+	<V ECID {VfeiName="SystemLoggingProcessInterruptLogDuration" VfeiType="U4"} 2014>
+	<V ECID {VfeiName="SystemBarcodeReaderVerificationMode" VfeiType="A"} 2020>
+	<V ECID {VfeiName="PM1TemperatureStandbyTime" VfeiType="U4"} 11182000>
+	<V ECID {VfeiName="PM3TemperatureStandbyTime" VfeiType="U4"} 13182000>
+	<V ECID {VfeiName="PM4TemperatureStandbyTime" VfeiType="U4"} 14182000>
+    <V ECID {VfeiName="PM5TemperatureStandbyTime" VfeiType="U4"} 15182000>
+    <V ECID {VfeiName="PM6TemperatureStandbyTime" VfeiType="U4"} 16182000>
+    <V ECID {VfeiName="ALVacuumAutoPumpTime" VfeiType="U4"} 21212000>
+    <V ECID {VfeiName="BLVacuumAutoPumpTime" VfeiType="U4"} 22212000>
+    <V ECID {VfeiName="TMVacuumAutoPumpTime" VfeiType="U4"} 31212000>
+    <V ECID {VfeiName="ALVacuumDoorClosedPumpMode" VfeiType="A"} 21212001>
+    <V ECID {VfeiName="BLVacuumDoorClosedPumpMode" VfeiType="A"} 22212001>
+>.
+
+COLLECTIONEVENT_VARIABLES:
+<L
+      <V CEID { VfeiName="EquipmentOFFLINE" EventLevel8="CONTROL_STATE_CHANGED" ReplaceItems="EVENT_ID/A=\"CONTROL_STATE_CHANGED\" CONTROL_STATE/A=\"OFFLINE\""}  1001>
+      <V CEID { VfeiName="ControlStateLOCAL" EventLevel8="CONTROL_STATE_CHANGED" ReplaceItems="EVENT_ID/A=\"CONTROL_STATE_CHANGED\" CONTROL_STATE/A=\"LOCAL\""}  1002>
+      <V CEID { VfeiName="ControlStateREMOTE" EventLevel8="CONTROL_STATE_CHANGED" ReplaceItems="EVENT_ID/A=\"CONTROL_STATE_CHANGED\" CONTROL_STATE/A=\"REMOTE\""}  1003>
+
+      <V CEID { VfeiName="ProcessingStarted"                                                                                }  1004>
+      <V CEID { VfeiName="ProcessingCompleted"                                                                              }  1005>
+      <V CEID { VfeiName="ProcessingStopped"                                                                                }  1006>
+
+      <V CEID { VfeiName="ProcessingStateChanged"                                                                           }  1007>
+
+      <V CEID { VfeiName="EquipmentConstantChanged"                                                                         }  1008>
+      <V CEID { VfeiName="ProcessProgramChanged"                                                                            }  1009>
+      <V CEID { VfeiName="ProcessProgramSelected"                                                                           }  1010>
+
+      <V CEID { VfeiName="JobStarted"       ReplaceItems="EVENT_ID/A=\"PROCESSING_STARTED\""                                }  191000>
+      <V CEID { VfeiName="JobCompleted"     ReplaceItems="EVENT_ID/A=\"PROCESSING_COMPLETED\""                              }  191001>
+
+      <V CEID { VfeiName="JobAborted"                                                                                       }  191002>
+      <V CEID { VfeiName="UserLoggedIn"                                                                                     }  221000>
+      <V CEID { VfeiName="E10ModuleStatusChanged"                                                                           }  321000>
+      <V CEID { VfeiName="E10SystemStatusChanged"                                                                           }  321001>
+      <V CEID { VfeiName="E10IPSStatusChanged"                                                                              }  321002>
+
+      <V CEID { VfeiName="ALMapCassetteCompleted"  ReplaceItems="EVENT_ID/A=\"SLOTMAP_RECEIVED\" PORT_ID/A=\"1\""            }  21201010>
+      <V CEID { VfeiName="BLMapCassetteCompleted"  ReplaceItems="EVENT_ID/A=\"SLOTMAP_RECEIVED\" PORT_ID/A=\"2\""            }  22201010>
+
+      <V CEID { VfeiName="ALPortStateChanged"      ReplaceItems="EVENT_ID/A=\"PORT_STATE_CHANGED\" PORT_ID/A=\"1\""            }  21241040>
+      <V CEID { VfeiName="BLPortStateChanged"      ReplaceItems="EVENT_ID/A=\"PORT_STATE_CHANGED\" PORT_ID/A=\"2\""            }  22241040>
+
+      <V CEID { VfeiName="ALMapLeftCassetteCompleted"                                                                           }  21201011>
+      <V CEID { VfeiName="ALMapRightCassetteCompleted"                                                                          }  21201012>
+
+      <V CEID { VfeiName="ALCassetteHasArrived"  ReplaceItems="EVENT_ID/A=\"POD_ARRIVED\" PORT_ID/A=\"1\""                      }  21241030>
+      <V CEID { VfeiName="BLCassetteHasArrived"  ReplaceItems="EVENT_ID/A=\"POD_ARRIVED\" PORT_ID/A=\"2\""                      }  22241030>
+      <V CEID { VfeiName="ALCassetteHasDeparted"  ReplaceItems="EVENT_ID/A=\"POD_REMOVED\" PORT_ID/A=\"1\""                     }  21241020>
+      <V CEID { VfeiName="BLCassetteHasDeparted"  ReplaceItems="EVENT_ID/A=\"POD_REMOVED\" PORT_ID/A=\"2\""                     }  22241020>
+
+      <V CEID { VfeiName="ALMaterialReceived"  ReplaceItems="EVENT_ID/A=\"SUBST_STATE_CHANGED\" SUBST_STATE/A=\"PROCESSED\""       }  21241000>
+      <V CEID { VfeiName="BLMaterialReceived"  ReplaceItems="EVENT_ID/A=\"SUBST_STATE_CHANGED\" SUBST_STATE/A=\"PROCESSED\""       }  22241000>
+      <V CEID { VfeiName="ALMaterialSent"  ReplaceItems="EVENT_ID/A=\"SUBST_STATE_CHANGED\" SUBST_STATE/A=\"IN_PROCESS\""          }  21241001>
+      <V CEID { VfeiName="BLMaterialSent"  ReplaceItems="EVENT_ID/A=\"SUBST_STATE_CHANGED\" SUBST_STATE/A=\"IN_PROCESS\""          }  22241001>
+
+      <V CEID { VfeiName="ALBarcodeScanCompleted"                                                                                   }  21241043>
+      <V CEID { VfeiName="BLBarcodeScanCompleted"                                                                                   }  22241043>
+
+      <V CEID { VfeiName="TMMaterialReceived"                                                                                       }  31241000>
+      <V CEID { VfeiName="TMMaterialSent"                                                                                           }  31241001>
+      <V CEID { VfeiName="TMMaterialArrived"                                                                                        }  31241010>
+      <V CEID { VfeiName="TMMaterialDeparted"                                                                                       }  31241011>
+
+      <V CEID { VfeiName="TMBarcodeScanCompleted"  ReplaceItems="EVENT_ID/A=\"WAFER_ID_READ\""                                                                      }  31241043>
+
+      <V CEID { VfeiName="PM1ProcessRecipeStarted"  ReplaceItems="EVENT_ID/A=\"CHAMBER_STATE_CHANGED\" CHAMBER_NAME/A=\"PM1\" CHAMBER_STATE/A=\"IN_PROCESS\""         }  11151000>        //IN_PROCESS
+      <V CEID { VfeiName="PM1ProcessingCompleted"   ReplaceItems="EVENT_ID/A=\"CHAMBER_STATE_CHANGED\" CHAMBER_NAME/A=\"PM1\" CHAMBER_STATE/A=\"PROCESSED\""          }  11151001>     //PROCESSED
+      <V CEID { VfeiName="PM1ProcessRecipeAborted"  ReplaceItems="EVENT_ID/A=\"CHAMBER_STATE_CHANGED\" CHAMBER_NAME/A=\"PM1\" CHAMBER_STATE/A=\"ABORTED\""            }  11151002>
+      <V CEID { VfeiName="PM1MaterialReceived"      ReplaceItems="EVENT_ID/A=\"WAFER_IN_PM\" CHAMBER_NAME/A=\"PM1\""                                            }  11241000>
+      <V CEID { VfeiName="PM1MaterialSent"          ReplaceItems="EVENT_ID/A=\"WAFER_OUT_PM\" CHAMBER_NAME/A=\"PM1\""                                         }  11241001>
+
+
+      <V CEID { VfeiName="PM2ProcessRecipeStarted"  ReplaceItems="EVENT_ID/A=\"CHAMBER_STATE_CHANGED\" CHAMBER_NAME/A=\"PM2\" CHAMBER_STATE/A=\"IN_PROCESS\""         }  12151000>
+      <V CEID { VfeiName="PM2ProcessingCompleted"   ReplaceItems="EVENT_ID/A=\"CHAMBER_STATE_CHANGED\" CHAMBER_NAME/A=\"PM2\" CHAMBER_STATE/A=\"PROCESSED\""          }  12151001>
+      <V CEID { VfeiName="PM2ProcessRecipeAborted"  ReplaceItems="EVENT_ID/A=\"CHAMBER_STATE_CHANGED\" CHAMBER_NAME/A=\"PM2\" CHAMBER_STATE/A=\"ABORTED\""    }  12151002>
+      <V CEID { VfeiName="PM2MaterialReceived"      ReplaceItems="EVENT_ID/A=\"WAFER_IN_PM\" CHAMBER_NAME/A=\"PM2\""                                          }  12241000>
+      <V CEID { VfeiName="PM2MaterialSent"          ReplaceItems="EVENT_ID/A=\"WAFER_OUT_PM\" CHAMBER_NAME/A=\"PM2\""                                          }  12241001>
+
+
+      <V CEID { VfeiName="PM3ProcessRecipeStarted"  ReplaceItems="EVENT_ID/A=\"CHAMBER_STATE_CHANGED\" CHAMBER_NAME/A=\"PM3\" CHAMBER_STATE/A=\"IN_PROCESS\""         }  13151000>
+      <V CEID { VfeiName="PM3ProcessingCompleted"   ReplaceItems="EVENT_ID/A=\"CHAMBER_STATE_CHANGED\" CHAMBER_NAME/A=\"PM3\" CHAMBER_STATE/A=\"PROCESSED\""          }  13151001>
+      <V CEID { VfeiName="PM3ProcessRecipeAborted"  ReplaceItems="EVENT_ID/A=\"CHAMBER_STATE_CHANGED\" CHAMBER_NAME/A=\"PM3\" CHAMBER_STATE/A=\"ABORTED\""   }  13151002>
+      <V CEID { VfeiName="PM3MaterialReceived"      ReplaceItems="EVENT_ID/A=\"WAFER_IN_PM\" CHAMBER_NAME/A=\"PM3\""                                            }  13241000>
+      <V CEID { VfeiName="PM3MaterialSent"          ReplaceItems="EVENT_ID/A=\"WAFER_OUT_PM\" CHAMBER_NAME/A=\"PM3\"" }  13241001>
+
+
+      <V CEID { VfeiName="PM4ProcessRecipeStarted"  ReplaceItems="EVENT_ID/A=\"CHAMBER_STATE_CHANGED\" CHAMBER_NAME/A=\"PM4\" CHAMBER_STATE/A=\"IN_PROCESS\""         }  14151000>
+      <V CEID { VfeiName="PM4ProcessingCompleted"   ReplaceItems="EVENT_ID/A=\"CHAMBER_STATE_CHANGED\" CHAMBER_NAME/A=\"PM4\" CHAMBER_STATE/A=\"PROCESSED\""          }  14151001>
+      <V CEID { VfeiName="PM4ProcessRecipeAborted"  ReplaceItems="EVENT_ID/A=\"CHAMBER_STATE_CHANGED\" CHAMBER_NAME/A=\"PM4\" CHAMBER_STATE/A=\"ABORTED\""     }  14151002>
+      <V CEID { VfeiName="PM4MaterialReceived"      ReplaceItems="EVENT_ID/A=\"WAFER_IN_PM\" CHAMBER_NAME/A=\"PM4\""                                            }  14241000>
+      <V CEID { VfeiName="PM4MaterialSent"          ReplaceItems="EVENT_ID/A=\"WAFER_OUT_PM\" CHAMBER_NAME/A=\"PM4\"" }  14241001>
+
+
+      <V CEID { VfeiName="PM5ProcessRecipeStarted"  ReplaceItems="EVENT_ID/A=\"CHAMBER_STATE_CHANGED\" CHAMBER_NAME/A=\"PM5\" CHAMBER_STATE/A=\"IN_PROCESS\""         }  15151000>
+      <V CEID { VfeiName="PM5ProcessingCompleted"   ReplaceItems="EVENT_ID/A=\"CHAMBER_STATE_CHANGED\" CHAMBER_NAME/A=\"PM5\" CHAMBER_STATE/A=\"PROCESSED\""          }  15151001>
+      <V CEID { VfeiName="PM5ProcessRecipeAborted"  ReplaceItems="EVENT_ID/A=\"CHAMBER_STATE_CHANGED\" CHAMBER_NAME/A=\"PM5\" CHAMBER_STATE/A=\"ABORTED\""   }  15151002>
+      <V CEID { VfeiName="PM5MaterialReceived"      ReplaceItems="EVENT_ID/A=\"WAFER_IN_PM\" CHAMBER_NAME/A=\"PM5\""  }  15241000>
+      <V CEID { VfeiName="PM5MaterialSent"          ReplaceItems="EVENT_ID/A=\"WAFER_OUT_PM\" CHAMBER_NAME/A=\"PM5\""  }  15241001>
+
+
+      <V CEID { VfeiName="PM6ProcessRecipeStarted"  ReplaceItems="EVENT_ID/A=\"CHAMBER_STATE_CHANGED\" CHAMBER_NAME/A=\"PM6\" CHAMBER_STATE/A=\"IN_PROCESS\""         }  16151000>
+      <V CEID { VfeiName="PM6ProcessingCompleted"   ReplaceItems="EVENT_ID/A=\"CHAMBER_STATE_CHANGED\" CHAMBER_NAME/A=\"PM6\" CHAMBER_STATE/A=\"PROCESSED\""          }  16151001>
+      <V CEID { VfeiName="PM6ProcessRecipeAborted"  ReplaceItems="EVENT_ID/A=\"CHAMBER_STATE_CHANGED\" CHAMBER_NAME/A=\"PM6\" CHAMBER_STATE/A=\"ABORTED\""      }  16151002>
+      <V CEID { VfeiName="PM6MaterialReceived"      ReplaceItems="EVENT_ID/A=\"WAFER_IN_PM\" CHAMBER_NAME/A=\"PM6\"" }  16241000>
+      <V CEID { VfeiName="PM6MaterialSent"          ReplaceItems="EVENT_ID/A=\"WAFER_OUT_PM\" CHAMBER_NAME/A=\"PM6\""  }  16241001>
+
+
+      <V CEID { VfeiName="PM1GasCalibrationChanged"                                           }  11121000>
+      <V CEID { VfeiName="PM1ProcessEndpointFound"                                            }  11151003>
+      <V CEID { VfeiName="PM1ProcessEndpointNotFound"                                         }  11151004>
+      <V CEID { VfeiName="PM1ProcessStateChanged"                                             }  11151005>
+      <V CEID { VfeiName="PM1MaterialArrived"                                                 }  11241010>
+      <V CEID { VfeiName="PM1ModeChanged"                                                     }  11001107>
+      <V CEID { VfeiName="PM2GasCalibrationChanged"                                           }  12121000>
+      <V CEID { VfeiName="PM2ProcessEndpointFound"                                            }  12151003>
+      <V CEID { VfeiName="PM2ProcessEndpointNotFound"                                         }  12151004>
+      <V CEID { VfeiName="PM2ProcessStateChanged"                                             }  12151005>
+      <V CEID { VfeiName="PM2MaterialArrived"                                                 }  12241010>
+      <V CEID { VfeiName="PM2ModeChanged"                                                     }  12001107>
+      <V CEID { VfeiName="PM3GasCalibrationChanged"                                           }  13121000>
+      <V CEID { VfeiName="PM3ProcessEndpointFound"                                            }  13151003>
+      <V CEID { VfeiName="PM3ProcessEndpointNotFound"                                         }  13151004>
+      <V CEID { VfeiName="PM3ProcessStateChanged"                                             }  13151005>
+      <V CEID { VfeiName="PM3MaterialArrived"                                                 }  13241010>
+      <V CEID { VfeiName="PM3ModeChanged"                                                     }  13001107>
+      <V CEID { VfeiName="PM4GasCalibrationChanged"                                           }  14121000>
+      <V CEID { VfeiName="PM4ProcessEndpointFound"                                            }  14151003>
+      <V CEID { VfeiName="PM4ProcessEndpointNotFound"                                         }  14151004>
+      <V CEID { VfeiName="PM4ProcessStateChanged"                                             }  14151005>
+      <V CEID { VfeiName="PM4MaterialArrived"                                                 }  14241010>
+      <V CEID { VfeiName="PM4ModeChanged"                                                     }  14001107>
+      <V CEID { VfeiName="PM5GasCalibrationChanged"                                           }  15121000>
+      <V CEID { VfeiName="PM5ProcessEndpointFound"                                            }  15151003>
+      <V CEID { VfeiName="PM5ProcessEndpointNotFound"                                         }  15151004>
+      <V CEID { VfeiName="PM5ProcessStateChanged"                                             }  15151005>
+      <V CEID { VfeiName="PM5MaterialArrived"                                                 }  15241010>
+      <V CEID { VfeiName="PM5ModeChanged"                                                     }  15001107>
+      <V CEID { VfeiName="PM6GasCalibrationChanged"                                           }  16121000>
+      <V CEID { VfeiName="PM6ProcessEndpointFound"                                            }  16151003>
+      <V CEID { VfeiName="PM6ProcessEndpointNotFound"                                         }  16151004>
+      <V CEID { VfeiName="PM6ProcessStateChanged"                                             }  16151005>
+      <V CEID { VfeiName="PM6MaterialArrived"                                                 }  16241010>
+      <V CEID { VfeiName="PM6ModeChanged"                                                     }  16001107>
+
+
+      // =================================== CLEAR ALERTS SECTION ===========================================
+
+     <V CEID { VfeiName="Clear_SystemCycleTestAborted"  			                   ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\""                               }  200004>
+     <V CEID { VfeiName="Clear_SystemCycleTestError"  			                       ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\""                               }  200013>
+     <V CEID { VfeiName="Clear_SystemSecurityKeyError"  			                   ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\""                               }  200012>
+     <V CEID { VfeiName="Clear_SystemJobInterrupted"  			                       ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\""                               }  200030>
+     <V CEID { VfeiName="Clear_SystemLogError"  			                           ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\""                               }  200152>
+     <V CEID { VfeiName="Clear_SystemSchedulerError"  			                       ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\""                               }  200167>
+     <V CEID { VfeiName="Clear_LowDiskSpace"  			                               ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\""                               }  200220>
+     <V CEID { VfeiName="Clear_SystemTransferError"  			                       ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\""                               }  200006>
+     <V CEID { VfeiName="Clear_SystemMappingError"  			                       ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\""                               }  200160>
+     <V CEID { VfeiName="Clear_SystemRobotError"  			                           ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\""                               }  200165>
+     <V CEID { VfeiName="Clear_SystemACAPError"  			                           ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\""                               }  200166>
+     <V CEID { VfeiName="Clear_SystemEtherCATError"  			                       ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\""                               }  200227>
+     <V CEID { VfeiName="Clear_PM1FacilitiesError"  			                       ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM1\""                    }  200010>
+     <V CEID { VfeiName="Clear_PM1MaintenanceMechanismFailure"  			           ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM1\""                    }  200044>
+     <V CEID { VfeiName="Clear_PM1LogError"  			                               ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM1\""                    }  200153>
+     <V CEID { VfeiName="Clear_PM1GasAbatementError"  			                       ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM1\""                    }  200221>
+     <V CEID { VfeiName="Clear_PM1GlanceError"  			                           ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM1\""                    }  200142>
+     <V CEID { VfeiName="Clear_PM1DeviceCommunicationError"  			               ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM1\""                    }  200052>
+     <V CEID { VfeiName="Clear_PM1DeviceNetError"  			                           ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM1\""                    }  200055>
+     <V CEID { VfeiName="Clear_PM1EndpointNotFoundError"  			                   ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM1\""                    }  200032>
+     <V CEID { VfeiName="Clear_PM1ProcessInterrupted"  			                       ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM1\""                    }  200031>
+     <V CEID { VfeiName="Clear_PM1AMNError"  			                               ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM1\""                    }  200134>
+     <V CEID { VfeiName="Clear_PM1RFGeneratorError"  			                       ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM1\""                    }  200023>
+     <V CEID { VfeiName="Clear_PM1TempChannelError"  			                       ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM1\""                    }  200008>
+     <V CEID { VfeiName="Clear_PM1TransferError"  			                           ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM1\""                    }  200048>
+     <V CEID { VfeiName="Clear_PM1MappingError"  			                           ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM1\""                    }  200061>
+     <V CEID { VfeiName="Clear_PM1RobotError"  			                               ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM1\""                    }  200161>
+     <V CEID { VfeiName="Clear_PM1ElectrodeError"  			                           ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM1\""                    }  200148>
+     <V CEID { VfeiName="Clear_PM1ChamberPumpdownError"  			                   ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM1\""                    }  200007>
+     <V CEID { VfeiName="Clear_PM1UnsafeVentError"  			                       ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM1\""                    }  200015>
+     <V CEID { VfeiName="Clear_PM1ChamberVentError"  			                       ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM1\""                    }  200016>
+     <V CEID { VfeiName="Clear_PM1ThrottleValveError"  			                       ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM1\""                    }  200019>
+     <V CEID { VfeiName="Clear_PM1ForelineValveError"  			                       ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM1\""                    }  200020>
+     <V CEID { VfeiName="Clear_PM1TurboPumpError"  			                           ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM1\""                    }  200021>
+     <V CEID { VfeiName="Clear_PM1ChamberPumpError"  			                       ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM1\""                    }  200024>
+     <V CEID { VfeiName="Clear_PM1ChamberPressureError"  			                   ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM1\""                    }  200026>
+     <V CEID { VfeiName="Clear_PM1SafetyInterlockTripped"  			                   ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM1\""                    }  200028>
+     <V CEID { VfeiName="Clear_PM1ACAPError"  			                               ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM1\""                    }  200049>
+     <V CEID { VfeiName="Clear_PM1VDSError"  			                               ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM1\""                    }  200143>
+     <V CEID { VfeiName="Clear_PM1EtherCATError"  			                           ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM1\""                    }  200228>
+     <V CEID { VfeiName="Clear_PM2FacilitiesError"  			                       ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM2\""                    }  200072>
+     <V CEID { VfeiName="Clear_PM2MaintenanceMechanismFailure"  			           ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM2\""                    }  200086>
+     <V CEID { VfeiName="Clear_PM2LogError"  			                               ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM2\""                    }  200154>
+     <V CEID { VfeiName="Clear_PM2AMNError"  			                               ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM2\""                    }  200135>
+     <V CEID { VfeiName="Clear_PM2RFGeneratorError"  			                       ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM2\""                    }  200082>
+     <V CEID { VfeiName="Clear_PM2TempChannelError"  			                       ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM2\""                    }  200081>
+     <V CEID { VfeiName="Clear_PM2TransferError"  			                           ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM2\""                    }  200087>
+     <V CEID { VfeiName="Clear_PM2MappingError"  			                           ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM2\""                    }  200092>
+     <V CEID { VfeiName="Clear_PM2RobotError"  			                               ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM2\""                    }  200162>
+     <V CEID { VfeiName="Clear_PM2ElectrodeError"  			                           ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM2\""                    }  200149>
+     <V CEID { VfeiName="Clear_PM2ChamberPumpdownError"  			                   ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM2\""                    }  200075>
+     <V CEID { VfeiName="Clear_PM2UnsafeVentError"  			                       ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM2\""                    }  200076>
+     <V CEID { VfeiName="Clear_PM2ChamberVentError"  			                       ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM2\""                    }  200077>
+     <V CEID { VfeiName="Clear_PM2ThrottleValveError"  			                       ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM2\""                    }  200078>
+     <V CEID { VfeiName="Clear_PM2ForelineValveError"  			                       ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM2\""                    }  200079>
+     <V CEID { VfeiName="Clear_PM2TurboPumpError"  			                           ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM2\""                    }  200080>
+     <V CEID { VfeiName="Clear_PM2ChamberPumpError"  			                       ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM2\""                    }  200083>
+     <V CEID { VfeiName="Clear_PM2ChamberPressureError"  			                   ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM2\""                    }  200084>
+     <V CEID { VfeiName="Clear_PM2SafetyInterlockTripped"  			                   ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM2\""                    }  200085>
+     <V CEID { VfeiName="Clear_PM2ACAPError"  			                               ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM2\""                    }  200088>
+     <V CEID { VfeiName="Clear_PM2VDSError"  			                               ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM2\""                    }  200144>
+     <V CEID { VfeiName="Clear_PM2EtherCATError"  			                           ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM2\""                    }  200229>
+     <V CEID { VfeiName="Clear_PM3FacilitiesError"  			                       ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM3\""                    }  200147>
+     <V CEID { VfeiName="Clear_PM3MaintenanceMechanismFailure"  			           ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM3\""                    }  200106>
+     <V CEID { VfeiName="Clear_PM3LogError"  			                               ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM3\""                    }  200155>
+     <V CEID { VfeiName="Clear_PM3GasAbatementError"  			                       ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM3\""                    }  200223>
+     <V CEID { VfeiName="Clear_PM3GlanceError"  			                           ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM3\""                    }  200158>
+     <V CEID { VfeiName="Clear_PM3DeviceCommunicationError"  			               ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM3\""                    }  200109>
+     <V CEID { VfeiName="Clear_PM3DeviceNetError"  			                           ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM3\""                    }  200110>
+     <V CEID { VfeiName="Clear_PM3EndpointNotFoundError"  			                   ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM3\""                    }  200093>
+     <V CEID { VfeiName="Clear_PM3ProcessInterrupted"  			                       ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM3\""                    }  200094>
+     <V CEID { VfeiName="Clear_PM3AMNError"  			                               ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM3\""                    }  200136>
+     <V CEID { VfeiName="Clear_PM3RFGeneratorError"  			                       ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM3\""                    }  200102>
+     <V CEID { VfeiName="Clear_PM3TempChannelError"  			                       ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM3\""                    }  200101>
+     <V CEID { VfeiName="Clear_PM3TransferError"  			                           ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM3\""                    }  200107>
+     <V CEID { VfeiName="Clear_PM3MappingError"  			                           ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM3\""                    }  200112>
+     <V CEID { VfeiName="Clear_PM3RobotError"  			                               ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM3\""                    }  200163>
+     <V CEID { VfeiName="Clear_PM3ElectrodeError"  			                           ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM3\""                    }  200150>
+     <V CEID { VfeiName="Clear_PM3ChamberPumpdownError"  			                   ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM3\""                    }  200095>
+     <V CEID { VfeiName="Clear_PM3UnsafeVentError"  			                       ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM3\""                    }  200096>
+     <V CEID { VfeiName="Clear_PM3ChamberVentError"  			                       ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM3\""                    }  200097>
+     <V CEID { VfeiName="Clear_PM3ThrottleValveError"  			                       ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM3\""                    }  200098>
+     <V CEID { VfeiName="Clear_PM3ForelineValveError"  			                       ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM3\""                    }  200099>
+     <V CEID { VfeiName="Clear_PM3TurboPumpError"  			                           ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM3\""                    }  200100>
+     <V CEID { VfeiName="Clear_PM3ChamberPumpError"  			                       ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM3\""                    }  200103>
+     <V CEID { VfeiName="Clear_PM3ChamberPressureError"  			                   ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM3\""                    }  200104>
+     <V CEID { VfeiName="Clear_PM3SafetyInterlockTripped"  			                   ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM3\""                    }  200105>
+     <V CEID { VfeiName="Clear_PM3ACAPError"  			                               ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM3\""                    }  200108>
+     <V CEID { VfeiName="Clear_PM3VDSError"  			                               ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM3\""                    }  200145>
+     <V CEID { VfeiName="Clear_PM3EtherCATError"  			                           ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM3\""                    }  200230>
+     <V CEID { VfeiName="Clear_PM4FacilitiesError"  			                       ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM4\""                    }  200113>
+     <V CEID { VfeiName="Clear_PM4MaintenanceMechanismFailure"  			           ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM4\""                    }  200127>
+     <V CEID { VfeiName="Clear_PM4LogError"  			                               ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM4\""                    }  200156>
+     <V CEID { VfeiName="Clear_PM4GasAbatementError"  			                       ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM4\""                    }  200224>
+     <V CEID { VfeiName="Clear_PM4GlanceError"  			                           ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM4\""                    }  200159>
+     <V CEID { VfeiName="Clear_PM4DeviceCommunicationError"  			               ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM4\""                    }  200130>
+     <V CEID { VfeiName="Clear_PM4DeviceNetError"  			                           ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM4\""                    }  200131>
+     <V CEID { VfeiName="Clear_PM4EndpointNotFoundError"  			                   ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM4\""                    }  200114>
+     <V CEID { VfeiName="Clear_PM4ProcessInterrupted"  			                       ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM4\""                    }  200115>
+     <V CEID { VfeiName="Clear_PM4AMNError"  			                               ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM4\""                    }  200137>
+     <V CEID { VfeiName="Clear_PM4RFGeneratorError"  			                       ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM4\""                    }  200123>
+     <V CEID { VfeiName="Clear_PM4TempChannelError"  			                       ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM4\""                    }  200122>
+     <V CEID { VfeiName="Clear_PM4TransferError"  			                           ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM4\""                    }  200128>
+     <V CEID { VfeiName="Clear_PM4MappingError"  			                           ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM4\""                    }  200133>
+     <V CEID { VfeiName="Clear_PM4RobotError"  			                               ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM4\""                    }  200164>
+     <V CEID { VfeiName="Clear_PM4ElectrodeError"  			                           ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM4\""                    }  200151>
+     <V CEID { VfeiName="Clear_PM4ChamberPumpdownError"  			                   ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM4\""                    }  200116>
+     <V CEID { VfeiName="Clear_PM4UnsafeVentError"  			                       ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM4\""                    }  200117>
+     <V CEID { VfeiName="Clear_PM4ChamberVentError"  			                       ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM4\""                    }  200118>
+     <V CEID { VfeiName="Clear_PM4ThrottleValveError"  			                       ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM4\""                    }  200119>
+     <V CEID { VfeiName="Clear_PM4ForelineValveError"  			                       ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM4\""                    }  200120>
+     <V CEID { VfeiName="Clear_PM4TurboPumpError"  			                           ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM4\""                    }  200121>
+     <V CEID { VfeiName="Clear_PM4ChamberPumpError"  			                       ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM4\""                    }  200124>
+     <V CEID { VfeiName="Clear_PM4ChamberPressureError"  			                   ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM4\""                    }  200125>
+     <V CEID { VfeiName="Clear_PM4SafetyInterlockTripped"  			                   ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM4\""                    }  200126>
+     <V CEID { VfeiName="Clear_PM4ACAPError"  			                               ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM4\""                    }  200129>
+     <V CEID { VfeiName="Clear_PM4VDSError"  			                               ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM4\""                    }  200146>
+     <V CEID { VfeiName="Clear_PM4EtherCATError"  			                           ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM4\""                    }  200231>
+     <V CEID { VfeiName="Clear_PM5FacilitiesError"  			                       ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM5\""                    }  200168>
+     <V CEID { VfeiName="Clear_PM5MaintenanceMechanismFailure"  			           ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM5\""                    }  200170>
+     <V CEID { VfeiName="Clear_PM5LogError"  			                               ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM5\""                    }  200172>
+     <V CEID { VfeiName="Clear_PM5GasAbatementError"  			                       ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM5\""                    }  200225>
+     <V CEID { VfeiName="Clear_PM5GlanceError"  			                           ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM5\""                    }  200174>
+     <V CEID { VfeiName="Clear_PM5DeviceCommunicationError"  			               ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM5\""                    }  200176>
+     <V CEID { VfeiName="Clear_PM5DeviceNetError"  			                           ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM5\""                    }  200178>
+     <V CEID { VfeiName="Clear_PM5EndpointNotFoundError"  			                   ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM5\""                    }  200180>
+     <V CEID { VfeiName="Clear_PM5ProcessInterrupted"  			                       ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM5\""                    }  200182>
+     <V CEID { VfeiName="Clear_PM5AMNError"  			                               ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM5\""                    }  200184>
+     <V CEID { VfeiName="Clear_PM5RFGeneratorError"  			                       ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM5\""                    }  200186>
+     <V CEID { VfeiName="Clear_PM5TempChannelError"  			                       ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM5\""                    }  200188>
+     <V CEID { VfeiName="Clear_PM5TransferError"  			                           ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM5\""                    }  200190>
+     <V CEID { VfeiName="Clear_PM5MappingError"  			                           ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM5\""                    }  200192>
+     <V CEID { VfeiName="Clear_PM5RobotError"  			                               ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM5\""                    }  200194>
+     <V CEID { VfeiName="Clear_PM5ElectrodeError"  			                           ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM5\""                    }  200196>
+     <V CEID { VfeiName="Clear_PM5ChamberPumpdownError"  			                   ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM5\""                    }  200198>
+     <V CEID { VfeiName="Clear_PM5UnsafeVentError"  			                       ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM5\""                    }  200200>
+     <V CEID { VfeiName="Clear_PM5ChamberVentError"  			                       ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM5\""                    }  200202>
+     <V CEID { VfeiName="Clear_PM5ThrottleValveError"  			                       ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM5\""                    }  200204>
+     <V CEID { VfeiName="Clear_PM5ForelineValveError"  			                       ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM5\""                    }  200206>
+     <V CEID { VfeiName="Clear_PM5TurboPumpError"  			                           ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM5\""                    }  200208>
+     <V CEID { VfeiName="Clear_PM5ChamberPumpError"  			                       ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM5\""                    }  200210>
+     <V CEID { VfeiName="Clear_PM5ChamberPressureError"  			                   ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM5\""                    }  200212>
+     <V CEID { VfeiName="Clear_PM5SafetyInterlockTripped"  			                   ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM5\""                    }  200214>
+     <V CEID { VfeiName="Clear_PM5ACAPError"  			                               ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM5\""                    }  200216>
+     <V CEID { VfeiName="Clear_PM5VDSError"  			                               ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM5\""                    }  200218>
+     <V CEID { VfeiName="Clear_PM5EtherCATError"  			                           ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM5\""                    }  200232>
+     <V CEID { VfeiName="Clear_PM6FacilitiesError"  			                       ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM6\""                    }  200169>
+     <V CEID { VfeiName="Clear_PM6MaintenanceMechanismFailure"  			           ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM6\""                    }  200171>
+     <V CEID { VfeiName="Clear_PM6LogError"  			                               ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM6\""                    }  200173>
+     <V CEID { VfeiName="Clear_PM6GasAbatementError"  			                       ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM6\""                    }  200226>
+     <V CEID { VfeiName="Clear_PM6GlanceError"  			                           ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM6\""                    }  200175>
+     <V CEID { VfeiName="Clear_PM6DeviceCommunicationError"  			               ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM6\""                    }  200177>
+     <V CEID { VfeiName="Clear_PM6DeviceNetError"  			                           ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM6\""                    }  200179>
+     <V CEID { VfeiName="Clear_PM6EndpointNotFoundError"  			                   ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM6\""                    }  200181>
+     <V CEID { VfeiName="Clear_PM6ProcessInterrupted"  			                       ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM6\""                    }  200183>
+     <V CEID { VfeiName="Clear_PM6AMNError"  			                               ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM6\""                    }  200185>
+     <V CEID { VfeiName="Clear_PM6RFGeneratorError"  			                       ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM6\""                    }  200187>
+     <V CEID { VfeiName="Clear_PM6TempChannelError"  			                       ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM6\""                    }  200189>
+     <V CEID { VfeiName="Clear_PM6TransferError"  			                           ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM6\""                    }  200191>
+     <V CEID { VfeiName="Clear_PM6MappingError"  			                           ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM6\""                    }  200193>
+     <V CEID { VfeiName="Clear_PM6RobotError"  			                               ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM6\""                    }  200195>
+     <V CEID { VfeiName="Clear_PM6ElectrodeError"  			                           ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM6\""                    }  200197>
+     <V CEID { VfeiName="Clear_PM6ChamberPumpdownError"  			                   ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM6\""                    }  200199>
+     <V CEID { VfeiName="Clear_PM6UnsafeVentError"  			                       ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM6\""                    }  200201>
+     <V CEID { VfeiName="Clear_PM6ChamberVentError"  			                       ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM6\""                    }  200203>
+     <V CEID { VfeiName="Clear_PM6ThrottleValveError"  			                       ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM6\""                    }  200205>
+     <V CEID { VfeiName="Clear_PM6ForelineValveError"  			                       ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM6\""                    }  200207>
+     <V CEID { VfeiName="Clear_PM6TurboPumpError"  			                           ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM6\""                    }  200209>
+     <V CEID { VfeiName="Clear_PM6ChamberPumpError"  			                       ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM6\""                    }  200211>
+     <V CEID { VfeiName="Clear_PM6ChamberPressureError"  			                   ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM6\""                    }  200213>
+     <V CEID { VfeiName="Clear_PM6SafetyInterlockTripped"  			                   ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM6\""                    }  200215>
+     <V CEID { VfeiName="Clear_PM6ACAPError"  			                               ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM6\""                    }  200217>
+     <V CEID { VfeiName="Clear_PM6VDSError"  			                               ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM6\""                    }  200219>
+     <V CEID { VfeiName="Clear_PM6EtherCATError"  			                           ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PM/A=\"PM6\""                    }  200233>
+     <V CEID { VfeiName="Clear_ALDeviceCommunicationError"  			               ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PORT_ID/A=\"1\""               }  200003>
+     <V CEID { VfeiName="Clear_ALTransferError"  			                           ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PORT_ID/A=\"1\""               }  200045>
+     <V CEID { VfeiName="Clear_ALMappingError"  			                           ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PORT_ID/A=\"1\""               }  200040>
+     <V CEID { VfeiName="Clear_ALRobotError"  			                               ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PORT_ID/A=\"1\""               }  200037>
+     <V CEID { VfeiName="Clear_ALSlitValveError"  			                           ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PORT_ID/A=\"1\""               }  200022>
+     <V CEID { VfeiName="Clear_ALCassetteError"  			                           ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PORT_ID/A=\"1\""               }  200039>
+     <V CEID { VfeiName="Clear_ALElevatorError"  			                           ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PORT_ID/A=\"1\""               }  200035>
+     <V CEID { VfeiName="Clear_ALShuttleError"  			                           ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PORT_ID/A=\"1\""               }  200034>
+     <V CEID { VfeiName="Clear_ALValveError"  			                               ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PORT_ID/A=\"1\""               }  200036>
+     <V CEID { VfeiName="Clear_ALHandlerPumpdownError"  			                   ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PORT_ID/A=\"1\""               }  200017>
+     <V CEID { VfeiName="Clear_ALHandlerVentError"  			                       ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PORT_ID/A=\"1\""               }  200018>
+     <V CEID { VfeiName="Clear_ALLockPumpError"  			                           ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PORT_ID/A=\"1\""               }  200025>
+     <V CEID { VfeiName="Clear_ALLockVentError"  			                           ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PORT_ID/A=\"1\""               }  200041>
+     <V CEID { VfeiName="Clear_ALLockPressureError"  			                       ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PORT_ID/A=\"1\""               }  200027>
+     <V CEID { VfeiName="Clear_BLDeviceCommunicationError"  			               ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PORT_ID/A=\"2\""               }  200050>
+     <V CEID { VfeiName="Clear_BLTransferError"  			                           ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PORT_ID/A=\"2\""               }  200046>
+     <V CEID { VfeiName="Clear_BLMappingError"  			                           ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PORT_ID/A=\"2\""               }  200059>
+     <V CEID { VfeiName="Clear_BLRobotError"  			                               ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PORT_ID/A=\"2\""               }  200062>
+     <V CEID { VfeiName="Clear_BLCassetteError"  			                           ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PORT_ID/A=\"2\""               }  200067>
+     <V CEID { VfeiName="Clear_BLElevatorError"  			                           ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PORT_ID/A=\"2\""               }  200068>
+     <V CEID { VfeiName="Clear_BLValveError"  			                               ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PORT_ID/A=\"2\""               }  200056>
+     <V CEID { VfeiName="Clear_BLLockPumpError"  			                           ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PORT_ID/A=\"2\""               }  200069>
+     <V CEID { VfeiName="Clear_BLLockVentError"  			                           ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PORT_ID/A=\"2\""               }  200070>
+     <V CEID { VfeiName="Clear_BLLockPressureError"  			                       ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\" PORT_ID/A=\"2\""               }  200071>
+     <V CEID { VfeiName="Clear_TMDeviceCommunicationError"  			               ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\""                               }  200051>
+     <V CEID { VfeiName="Clear_TMDeviceNetError"  			                           ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\""                               }  200054>
+     <V CEID { VfeiName="Clear_TMTransferError"  			                           ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\""                               }  200047>
+     <V CEID { VfeiName="Clear_TMMappingError"  			                           ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\""                               }  200060>
+     <V CEID { VfeiName="Clear_TMRobotError"  			                               ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\""                               }  200063>
+     <V CEID { VfeiName="Clear_TMSlitValveError"  			                           ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\""                               }  200064>
+     <V CEID { VfeiName="Clear_TMAlignerError"  			                           ReplaceItems="EVENT_ID/A=\"ALARM_CLEARED\""                               }  200033>
+
+
+
+
+      // ====================================================================================================
+
+>.
+
+SECSITEM_TYPES:
+<L
+  <U4 ALID>
+  <B ALED>
+  <A CPNAME>
+  <A CPVAL>
+  <U4 ECID>
+  <U4 SVID>
+  <U4 DVID>
+  <U4 CEID>
+  <U4 DATAID>
+  <U4 RPTID>
+  <A RCMD>
+  <A MID>
+  <A OBJTYPE>
+  <A OBJID>
+  <A ATTRID>
+  <A ATTRDATA>
+  <A PPID>
+  <A MDLN>
+  <A SOFTREV>
+  <B PPBODY> * Process program body
+  <U4 LENGTH>
+>.
+
+VFEI_SECS_SEQUENCES:
+<L
+  <L INITIALIZE
+    <A 'RONL : S1F17'  >  * Online request
+    <A {CheckAck="true" SecsItemsToCheck="ERACK"} 'ER_DISABLE : S2F37' >  * Disable all Event Reports - DDER_ALL: S2F37
+    // <A {CheckAck="true" SecsItemsToCheck="ERACK"} 'EAS_DISABLE: S5F3'  >  * Disable all Alarms
+    <A {CheckAck="true" SecsItemsToCheck="LRACK"} 'LER_CLEAR  : S2F35' >  * Link event report
+    <A {CheckAck="true" SecsItemsToCheck="DRACK"} 'DR_CLEAR   : S2F33' >  * Clear report
+    <A {CheckAck="true" SecsItemsToCheck="DRACK"} 'DR_INIT    : S2F33' >  * Define report
+    <A {CheckAck="true" SecsItemsToCheck="LRACK"} 'LER_INIT   : S2F35' >  * Link event report
+    <A {CheckAck="true" SecsItemsToCheck="ERACK"} 'ER_ENABLE  : S2F37' >  * Enable all Event Reports
+    // <A {CheckAck="true" SecsItemsToCheck="ERACK"} 'ER_ENABLE_SEP  : S2F37' >  * Enable separate Event Reports
+    <A {CheckAck="true" SecsItemsToCheck="ACKC5"} 'EAS_ENABLE : S5F3'  >  * Enables alarm send
+  >
+>.
+
+VFEI_TO_NONGEM_MESSAGES:
+<L
+    <L START_JOB_SECOND_RUN
+        <A REQUEST {CheckAck="true" SecsItemsToCheck="SJACK"} 'ASJ: S2F65 W * Advanced Start Job'> * start job second run
+    >
+    <L GET_SLOT_MAP
+        <A REQUEST {CheckAck="true" SecsItemsToCheck="PCACK" PutSecsReplyToVfeiReply="true"} 'GSM: S2F69 W * Get Slot Map'> * Get Slot Map from EQP
+    >
+>.
+
+SCRIPTS:
+<L
+>.
+
+ASJ: S2F65 W * Advanced Start Job
+<L
+    <A {VfeiName="JOB_ID"} >
+    <L
+        <L {IsTemplate="true" VfeiNameTemplateNames="1-25"}
+            <A {VfeiName="MATERIALSPEC_"} > * material ID name
+            <A {VfeiName="FLOWSPEC_"} > * <Category>/<Flow> name
+        >
+    >
+>.
+
+GSM: S2F69 W * Get Slot Map
+<L[1]
+     <A {VfeiName="PORT_NAME"} > * AL or BL
+>
+.
+
+RSM: S2F70 * Get Slot Map reply
+<L[1]
+     <B PCACK >
+     <L
+          // <L {IsTemplate="true" VfeiNameTemplateNames="1-25"}
+           <L {IsTemplate="true" VfeiNameTemplateNames="1-25"}
+                 <A {VfeiName="LP_ID"} >
+                 <A {VfeiName="WAFER_ID"}  >
+                 <A {VfeiName="WAFER_STATE"}>
+          >
+      >
+>
+.
+
+REMOTE_COMMANDS:
+<L
+    <L
+        <V RCMD {VfeiName="ABORT_JOB" SxFy="S2F41"} 'ABORT_JOB'> * Remote command code
+        <L
+              <L
+                <V CPNAME {VfeiName="JOB_ID"} 'JOB_ID'> * Command parameter name
+                <V CPVAL {SecsType="A"} > * Command parameter value
+              >
+        >
+    >
+    <L
+        <V RCMD {VfeiName="ABORT_JOB_LL" SxFy="S2F41"} 'ABORT_JOB_LL'> * Remote command code
+        <L
+        >
+    >
+    <L
+        <V RCMD {VfeiName="LOAD_POD" SxFy="S2F41"} 'LOAD_POD'> * Remote command code
+        <L
+              <L
+                <V CPNAME {VfeiName="PORT_NAME"} 'PORT_NAME'> * Command parameter name
+                <V CPVAL {SecsType="A"} > * Command parameter value
+              >
+        >
+    >
+    <L
+        <V RCMD {VfeiName="MOVE_XY" SxFy="S2F41"} 'MOVE_XY'> * Remote command code
+        <L
+              <L
+                <V CPNAME {VfeiName="MODULE_NAME"} 'MODULE_NAME'> * Command parameter name
+                <V CPVAL {SecsType="A"} > * Command parameter value
+              >
+              <L
+                <V CPNAME {VfeiName="X"} 'X'> * Command parameter name
+                <V CPVAL {SecsType="F4"} > * Command parameter value
+              >
+              <L
+                <V CPNAME {VfeiName="Y"} 'Y'> * Command parameter name
+                <V CPVAL {SecsType="F4"} > * Command parameter value
+              >
+        >
+    >
+    <L
+        <V RCMD {VfeiName="NEXT_STEP" SxFy="S2F41"} 'NEXT_STEP'> * Remote command code
+        <L
+              <L
+                <V CPNAME {VfeiName="MODULE_NAME"} 'MODULE_NAME'> * Command parameter name
+                <V CPVAL {SecsType="A"} > * Command parameter value
+              >
+        >
+    >
+    <L
+        <V RCMD {VfeiName="PUMP_LOCK" SxFy="S2F41"} 'PUMP_LOCK'> * Remote command code
+        <L
+              <L
+                <V CPNAME {VfeiName="PORT_NAME"} 'PORT_NAME'> * Command parameter name
+                <V CPVAL {SecsType="A"} > * Command parameter value
+              >
+        >
+    >
+    <L
+        <V RCMD {VfeiName="RECIPE_TEMPS" SxFy="S2F41"} 'RECIPE_TEMPS'> * Remote command code
+        <L
+              <L
+                <V CPNAME {VfeiName="PORT_NAME"} 'PORT_NAME'> * Command parameter name
+                <V CPVAL {SecsType="A"} > * Command parameter value
+              >
+              <L
+                <V CPNAME {VfeiName="RECIPE_NAME"} 'RECIPE_NAME'> * Command parameter name
+                <V CPVAL {SecsType="A"} > * Command parameter value
+              >
+              <L
+                <V CPNAME {VfeiName="RECIPE_CATEGORY"} 'RECIPE_CATEGORY'> * Command parameter name
+                <V CPVAL {SecsType="A"} > * Command parameter value
+              >
+              <L
+                <V CPNAME {VfeiName="MODULE_NAME"} 'MODULE_NAME'> * Command parameter name
+                <V CPVAL {SecsType="A"} > * Command parameter value
+              >
+        >
+    >
+    <L
+        <V RCMD {VfeiName="RENAME_CASSETTE" SxFy="S2F41"} 'RENAME_CASSETTE'> * Remote command code
+        <L
+              <L
+                <V CPNAME {VfeiName="NEW_NAME"} 'NEW_NAME'> * Command parameter name
+                <V CPVAL {SecsType="A"} > * Command parameter value
+              >
+              <L
+                <V CPNAME {VfeiName="PORT_NAME"} 'PORT_NAME'> * Command parameter name
+                <V CPVAL {SecsType="A"} > * Command parameter value
+              >
+              <L
+                <V CPNAME {VfeiName="CASSETTE_POSITION"} 'CASSETTE_POSITION'> * Command parameter name
+                <V CPVAL {SecsType="A"} > * Command parameter value
+              >
+        >
+    >
+    <L
+        <V RCMD {VfeiName="STANDBY_TEMPS" SxFy="S2F41"} 'STANDBY_TEMPS'> * Remote command code
+        <L
+              <L
+                <V CPNAME {VfeiName="MODULE_NAME"} 'MODULE_NAME'> * Command parameter name
+                <V CPVAL {SecsType="A"} > * Command parameter value
+              >
+        >
+    >
+    <L
+        <V RCMD {VfeiName="START_JOB" SxFy="S2F41"} 'START_JOB'> * Remote command code
+        <L
+              <L
+                <V CPNAME {VfeiName="JOB_ID"} 'JOB_ID'> * Command parameter name
+                <V CPVAL {SecsType="A"} > * Command parameter value
+              >
+              <L
+                <V CPNAME {VfeiName="FLOW_NAME"} 'FLOW_NAME'> * Command parameter name
+                <V CPVAL {SecsType="A"} > * Command parameter value
+              >
+              <L
+                <V CPNAME {VfeiName="PORT_NAME"} 'PORT_NAME'> * Command parameter name
+                <V CPVAL {SecsType="A"} > * Command parameter value
+              >
+              <L
+                <V CPNAME {VfeiName="CASSETTE_POSITION"} 'CASSETTE_POSITION'> * Command parameter name
+                <V CPVAL {SecsType="A"} > * Command parameter value
+              >
+        >
+    >
+    <L
+        <V RCMD {VfeiName="START_JOB_LL" SxFy="S2F41"} 'START_JOB_LL'> * Remote command code
+        <L
+              <L
+                <V CPNAME {VfeiName="JOB_ID"} 'JOB_ID'> * Command parameter name
+                <V CPVAL {SecsType="A"} > * Command parameter value
+              >
+              <L
+                <V CPNAME {VfeiName="RECIPE_NAME"} 'RECIPE_NAME'> * Command parameter name
+                <V CPVAL {SecsType="A"} > * Command parameter value
+              >
+              <L
+                <V CPNAME {VfeiName="AUTO_VENT"} 'AUTO_VENT'> * Command parameter name
+                <V CPVAL {SecsType="B"} > * Command parameter value
+              >
+        >
+    >
+    <L
+        <V RCMD {VfeiName="VENT_LOCK" SxFy="S2F41"} 'VENT_LOCK'> * Remote command code
+        <L
+              <L
+                <V CPNAME {VfeiName="PORT_NAME"} 'PORT_NAME'> * Command parameter name
+                <V CPVAL {SecsType="A"} > * Command parameter value
+              >
+        >
+    >
+    <L
+        <V RCMD {VfeiName="UNLOAD_POD" SxFy="S2F41"} 'UNLOAD_POD'> * Remote command code
+        <L
+              <L
+                <V CPNAME {VfeiName="PORT_NAME"} 'PORT_NAME'> * Command parameter name
+                <V CPVAL {SecsType="A"} > * Command parameter value
+              >
+        >
+    >
+>.
+
+SECSVALUE_TO_VFEITEXTVALUE_VARIABLES:
+<L
+	<L {VfeiName="CONTROL_STATE"}
+		<V {VfeiValue="OFFLINE"} '1'> * Offline/Eq.Offline
+		<V {VfeiValue="OFFLINE"} '2'> * Offline/Attempt Online
+		<V {VfeiValue="OFFLINE"} '3'> * Offline/Host Offline
+		<V {VfeiValue="LOCAL"}   '4'> * Online/Local
+		<V {VfeiValue="REMOTE"}  '5'> * Online/Remote
+	>
+    <L {VfeiName="PROCESS_STATE"}
+        <V {VfeiValue="Unknown"} 0>
+        <V {VfeiValue="Idle"} 1>
+        <V {VfeiValue="Setup"} 2>
+        <V {VfeiValue="Ready"} 3>
+        <V {VfeiValue="Executing"} 4>
+        <V {VfeiValue="Paused"} 5>
+    >
+>.
+
+FORMATTED_RECIPES:
+<L
+>.
+
+OVERWRITTEN_SECS_STANDARD_MESSAGES:
+<L
+>.
+
+PREDEFINED_FORMATTED_STATUS_LISTS:
+<L
+>.
+
+PREDEFINED_UNIQUE_REPORT_ID_REPORTS:
+<L
+>.
+
+PREDEFINED_UNIQUE_CEID_REPORTS:
+<L
+>.
+
+POLLING_EVENT_DEFINITIONS:
+<L
+>.
+
+TRACE_DEFINITIONS:
+<L
+>.

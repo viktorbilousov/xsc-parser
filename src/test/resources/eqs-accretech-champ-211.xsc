@@ -1,0 +1,1292 @@
+//overwritten SECS standard
+D: S1F2 * On line data
+<L
+>
+.
+
+//overwritten SECS standard
+CR: S1F13 W * Establish Communication Request
+<L
+>
+.
+
+//overwritten SECS standard
+CRA: S1F14  * Establish Communication Request Acknowledge
+<L
+  <B[1] COMMACK 0>
+  <L
+  >
+>
+.
+
+DR_CLEAR: S2F33 W * Clear all Reports
+<L
+  <V DATAID >
+  <L
+  >
+>
+.
+
+DR_INIT: S2F33 W * Define Reports
+<L
+  <V DATAID 1>
+  <L
+  	<L
+		<V RPTID 1> *
+		<L
+			<V SVID {VfeiName="Clock"} 11> *     Clock
+			<V SVID {VfeiName="OperatorID"} 101>  *   OperatorID
+		>
+	>
+  	<L
+		<V RPTID 2> *
+		<L
+			<V SVID {VfeiName="CONTROL_STATE"} 1> *  CONTROL_STATE
+		>
+	>
+  	<L
+		<V RPTID 3> *
+		<L
+			<V SVID {VfeiName="PROCESS_STATE"} 2> *  PROCESS_STATE
+		>
+	>
+  	<L
+		<V RPTID 5> *
+		<L
+		    <V DVID {VfeiName="SUBST_ID"} 2020> *  SubstID
+			<V DVID {VfeiName="UnitStatus"} 2001>  *  UnitStatus
+			<V DVID {VfeiName="UnitNo"} 2002>  *    UnitNo
+//			<V DVID {VfeiName="CASSETTE_ID"} 2016>  *    CASSETTE_ID
+//			<V DVID {VfeiName="LOT_ID"} 2017>  *  LOT_ID
+		>
+	>
+  	<L
+		<V RPTID 7> *
+		<L
+			<V DVID {VfeiName="CassetteRecipeList"} 2012> * CassetteRecipeList
+		>
+	>
+  	<L
+		<V RPTID 11> *
+		<L
+			<V DVID {VfeiName="Result"} 2010> * Result
+			<V DVID {VfeiName="WaferCount"} 2004>  * WaferCount
+		>
+	>
+  	<L
+		<V RPTID 14> *
+		<L
+			<V DVID {VfeiName="PORT_ID"} 2015> *    PORT_ID
+			<V DVID {VfeiName="CASSETTE_ID"} 2016>  *    CASSETTE_ID
+			<V DVID {VfeiName="LOT_ID"} 2017>  *    LOT_ID
+		>
+	>
+  	<L
+		<V RPTID 15> *
+		<L
+		    <V DVID {VfeiName="SUBST_ID"} 2020> *  SubstID
+			<V DVID {VfeiName="PORT_ID"} 2015> *  PORT_ID
+		>
+	>
+  	<L
+		<V RPTID 16> *
+		<L
+			<V DVID {VfeiName="SystemDataChangeResponse"} 2018> *   SystemDataChangeResponse
+		>
+	>
+  	<L
+		<V RPTID 20> *
+		<L
+			<V DVID {VfeiName="ChangeParameterList"} 2011> *    ChangeParameterList
+		>
+	>
+  	<L
+		<V RPTID 21> *
+		<L
+			<V DVID {VfeiName="PPID"} 2007>  *  PPID
+			<V DVID {VfeiName="PPChangeStatus"} 2008>  *    PPChangeStatus
+			<V DVID {VfeiName="PPChangeType"} 2009>  *  PPChangeType
+		>
+	>
+  	<L
+		<V RPTID 22> * e
+		<L
+			<V DVID {VfeiName="ProcessResult"} 2500> *  ProcessResult
+		>
+	>
+//  	<L
+//		<V RPTID 23> *
+//		<L
+//			<V DVID {VfeiName="NPWResult"} 2600>  *   NPWResult
+//		>
+//	>
+  	<L
+		<V RPTID 23> * e
+		<L
+            <V SVID {VfeiName="Platen1OperationFlag"} 401>
+            <V SVID {VfeiName="Platen1TotalProcessTime"} 403>
+            <V SVID {VfeiName="Platen1StepNumberBeingProcessed"} 404>
+            <V SVID {VfeiName="Platen1StepProcessTime"} 405>
+    	>
+	>
+  	<L
+		<V RPTID 26> * c
+		<L
+			<V DVID {VfeiName=""} 2019> *   SlotMap
+		>
+	>
+  >
+>
+.
+
+LER_CLEAR: S2F35 W * Delete all Event Report Links
+<L
+  <V DATAID 2>
+  <L
+  >
+>
+.
+
+LER_INIT: S2F35 W * Link event reports
+<L
+ <V DATAID 1>  *  DATAID
+ <L
+  	<L
+		<U4 CEID {VfeiName="EQUIPMENT_OFFLINE"} 1>	*   EQUIPMENT_OFFLINE
+		<L
+			<V RPTID 1>
+			<V RPTID 2>
+		>
+	>
+	<L
+        <U4 CEID {VfeiName="HOST_OFFLINE"} 2>	*   HOST_OFFLINE
+        <L
+            <V RPTID 1>
+            <V RPTID 2>
+        >
+    >
+	<L
+        <U4 CEID {VfeiName="ONLINE_LOCAL"} 3>	*   ONLINE_LOCAL
+        <L
+            <V RPTID 1>
+            <V RPTID 2>
+        >
+    >
+	<L
+        <U4 CEID {VfeiName="ONLINE_REMOTE"} 4>	*   ONLINE_REMOTE
+        <L
+            <V RPTID 1>
+            <V RPTID 2>
+        >
+    >
+	<L
+        <U4 CEID {VfeiName="IDLE"} 10>	*   IDLE
+        <L
+            <V RPTID 1>
+            <V RPTID 3>
+        >
+    >
+	<L
+        <U4 CEID {VfeiName="SETUP"} 11>	*   SETUP
+        <L
+            <V RPTID 1>
+            <V RPTID 3>
+        >
+    >
+	<L
+        <U4 CEID {VfeiName="READY"} 12>	*   READY
+        <L
+            <V RPTID 1> *
+            <V RPTID 3> *
+            <V RPTID 7> *
+        >
+    >
+	<L
+        <U4 CEID {VfeiName="EXECUTING"} 13>	*   EXECUTING
+        <L
+            <V RPTID 1> *
+            <V RPTID 3> *
+            <V RPTID 15>
+        >
+    >
+	<L
+        <U4 CEID {VfeiName="PAUSE"} 14>	*   PAUSE
+        <L
+            <V RPTID 1>
+            <V RPTID 3>
+        >
+    >
+	<L
+        <U4 CEID {VfeiName="UNIT_READY"} 17>	*   UNIT_READY
+        <L
+            <V RPTID 1>
+            <V RPTID 23>
+            <V RPTID 5>
+            <V RPTID 15>
+        >
+    >
+	<L
+        <U4 CEID {VfeiName="UNIT_EXECUTING"} 18>	*   UNIT_EXECUTING
+        <L
+            <V RPTID 1>
+            <V RPTID 23>
+            <V RPTID 5>
+            <V RPTID 15>
+        >
+    >
+	<L
+        <U4 CEID {VfeiName="ScreenOperationECChange"} 19>	*   ScreenOperationECChange
+        <L
+            <V RPTID 1>
+            <V RPTID 20>
+        >
+    >
+	<L
+        <U4 CEID {VfeiName="EquipmentConstantChangeByHost"} 20>	*   EquipmentConstantChangeByHost
+        <L
+            <V RPTID 1>
+            <V RPTID 16>
+        >
+    >
+	<L
+        <U4 CEID {VfeiName="SetWaferRecipe"} 21>	*   SetWaferRecipe
+        <L
+            <V RPTID 1>
+            <V RPTID 7>
+            <V RPTID 15>
+        >
+    >
+	<L
+        <U4 CEID {VfeiName="UpdateWaferRecipe"} 22>	*   UpdateWaferRecipe
+        <L
+            <V RPTID 1>
+            <V RPTID 15>
+            <V RPTID 21>
+        >
+    >
+	<L
+        <U4 CEID {VfeiName="OperatorLogging"} 24>	*   OperatorLogging
+        <L
+            <V RPTID 1>
+        >
+    >
+	<L
+        <U4 CEID {VfeiName="TerminalMessage"} 25>	*   TerminalMessage
+        <L
+            <V RPTID 1>
+        >
+    >
+	<L
+        <U4 CEID {VfeiName="LotStopProcessingStarted"} 26>	*   LotStopProcessingStarted
+        <L
+            <V RPTID 1>
+            <V RPTID 14>
+        >
+    >
+	<L
+        <U4 CEID {VfeiName="Abort"} 27>	*   Abort
+        <L
+            <V RPTID 1>
+        >
+    >
+	<L
+        <U4 CEID {VfeiName="NotArrival"} 34>	*   POD_REMOVED
+        <L
+            <V RPTID 1>
+            <V RPTID 14>
+        >
+    >
+	<L
+        <U4 CEID {VfeiName="CanSet"} 35>	*   POD_ARRIVED
+        <L
+            <V RPTID 1>
+            <V RPTID 7>
+            <V RPTID 14>
+        >
+    >
+	<L
+        <U4 CEID {VfeiName="InProcess"} 36>	*   POD_LOADED
+        <L
+            <V RPTID 1>
+            <V RPTID 14>
+        >
+    >
+	<L
+        <U4 CEID {VfeiName="CanRelease"} 37>	*   POD_UNLOADED
+        <L
+            <V RPTID 1>
+            <V RPTID 14>
+        >
+    >
+	<L
+        <U4 CEID {VfeiName="LotProcessingStart"} 70>	*   PROCESSING_STARTED
+        <L
+            <V RPTID 1>
+            <V RPTID 14>
+        >
+    >
+	<L
+        <U4 CEID {VfeiName="LotProcessingComplete"} 71>	*   PROCESSING_COMPLETED
+        <L
+            <V RPTID 1>
+            <V RPTID 11>
+            <V RPTID 14>
+        >
+    >
+	<L
+        <U4 CEID {VfeiName="WaferProcessResult"} 73>	*   SUBST_STATE_CHANGED
+        <L
+            <V RPTID 1>
+            <V RPTID 22>
+            <V RPTID 23>
+        >
+    >
+	<L
+        <U4 CEID {VfeiName="ApproachingComplete"} 76>	*   ApproachingComplete
+        <L
+            <V RPTID 1>
+            <V RPTID 14>
+        >
+    >
+	<L
+        <U4 CEID {VfeiName="MappingResultReport"} 80>	*   MappingResultReport
+        <L
+            <V RPTID 1>
+            <V RPTID 14>
+            <V RPTID 26>
+        >
+    >
+ >
+>
+.
+
+ER_DISABLE: S2F37 W  *  Enable-disable event report
+<L
+  <Boolean false >   *  Collection event enable-disable code
+  <L                 *  CollectionEventIdList
+  >
+>
+.
+ER_ENABLE: S2F37 W  *  Enable-disable event report
+<L
+  <Boolean true >   *  Collection event enable-disable code
+  <L                *  CollectionEventIdList
+  >
+>
+.
+
+EAS_ENABLE: S5F3 W * Enable all Alarms
+<L
+  <B ALED 0x80>
+  <U4 ALID >
+>
+.
+
+EAS_DISABLE: S5F3 W  *  Disables alarm send
+<L
+  <V ALED 00 >       *  Alarm enable-disable code, 128=enable, 00=disable
+  <V ALID    >       *  Alarm identification
+>
+.
+
+DATAVARIABLES:
+<L
+	<V DVID {VfeiName="UnitStatus" VfeiType="I4"} 2001>
+	<V DVID {VfeiName="UnitNo" VfeiType="I4"} 2002>
+	<V DVID {VfeiName="WaferCount" VfeiType="U4"} 2004>
+	<V DVID {VfeiName="PPID" VfeiType="A"} 2007>
+	<V DVID {VfeiName="PPChangeStatus" VfeiType="I4"} 2008>
+
+	<V DVID {VfeiName="PPChangeType" VfeiType="I4"} 2009>
+	<V DVID {VfeiName="Result" VfeiType="I4"} 2010>     * 0:Normal End  1:Abnormal End
+	<L
+        <V DVID {VfeiName="ChangeParameterList" VfeiType="I4"} 2011>
+        <L
+            <V  {VfeiName="ChangedParameterId" VfeiType="A"}>
+            <V  {VfeiName="ChangedParameterValue" VfeiType="U4"}>
+        >
+    >
+    <L
+        <V DVID {VfeiName="CassetteRecipeList" VfeiType="I4"} 2012>
+        <L
+            <V  {VfeiName="PortId" VfeiType="U2"}>
+            <V  {VfeiName="CASSETTE_ID" VfeiType="A"}>
+            <V  {VfeiName="Result" VfeiType="U4"}>
+            <L
+                <V {VfeiName="RecipeNameSlot1Wafer" VfeiType="A"}>
+                <V {VfeiName="RecipeNameSlot2Wafer" VfeiType="A"}>
+                <V {VfeiName="RecipeNameSlot3Wafer" VfeiType="A"}>
+                <V {VfeiName="RecipeNameSlot4Wafer" VfeiType="A"}>
+                <V {VfeiName="RecipeNameSlot5Wafer" VfeiType="A"}>
+                <V {VfeiName="RecipeNameSlot6Wafer" VfeiType="A"}>
+                <V {VfeiName="RecipeNameSlot7Wafer" VfeiType="A"}>
+                <V {VfeiName="RecipeNameSlot8Wafer" VfeiType="A"}>
+                <V {VfeiName="RecipeNameSlot9Wafer" VfeiType="A"}>
+                <V {VfeiName="RecipeNameSlot10Wafer" VfeiType="A"}>
+                <V {VfeiName="RecipeNameSlot10Wafer" VfeiType="A"}>
+                <V {VfeiName="RecipeNameSlot11Wafer" VfeiType="A"}>
+                <V {VfeiName="RecipeNameSlot12Wafer" VfeiType="A"}>
+                <V {VfeiName="RecipeNameSlot13Wafer" VfeiType="A"}>
+                <V {VfeiName="RecipeNameSlot14Wafer" VfeiType="A"}>
+                <V {VfeiName="RecipeNameSlot15Wafer" VfeiType="A"}>
+                <V {VfeiName="RecipeNameSlot16Wafer" VfeiType="A"}>
+                <V {VfeiName="RecipeNameSlot17Wafer" VfeiType="A"}>
+                <V {VfeiName="RecipeNameSlot18Wafer" VfeiType="A"}>
+                <V {VfeiName="RecipeNameSlot19Wafer" VfeiType="A"}>
+                <V {VfeiName="RecipeNameSlot20Wafer" VfeiType="A"}>
+                <V {VfeiName="RecipeNameSlot21Wafer" VfeiType="A"}>
+                <V {VfeiName="RecipeNameSlot22Wafer" VfeiType="A"}>
+                <V {VfeiName="RecipeNameSlot23Wafer" VfeiType="A"}>
+                <V {VfeiName="RecipeNameSlot24Wafer" VfeiType="A"}>
+                <V {VfeiName="RecipeNameSlot25Wafer" VfeiType="A"}>
+            >
+        >
+    >
+    <V DVID {VfeiName="PORT_ID" VfeiType="U4"} 2015>
+    <V DVID {VfeiName="CASSETTE_ID" VfeiType="A"} 2016>
+    <V DVID {VfeiName="LOT_ID" VfeiType="A"} 2017>
+    <V DVID {VfeiName="SystemDataChangeResponse" VfeiType="A"} 2018>
+
+    <L
+        <V DVID {VfeiName="SlotMap"} 2019>  *
+        <L
+            <V DVID {VfeiName="PORT_ID" VfeiType="U4"} 2015>
+            <V DVID {VfeiName="CASSETTE_ID" VfeiType="A"} 2016>
+            <L
+                <V {VfeiName="SlotMap_Entry" SecsValueToVfeiText="true" ReuseProperties="true"} > * ReusePropertiesNoArrays="true"  1:NoWafer 2:Wafer
+            >
+        >
+    >
+
+    <V DVID {VfeiName="SUBST_ID" VfeiType="A"} 2020>
+
+	<L
+        <V DVID {VfeiName="ProcessResult" VfeiType="I4"} 2500>
+        <L
+            <V  {VfeiName="WaferProcessStartTime" VfeiType="A"}>
+            <V  {VfeiName="WaferProcessFinishTime" VfeiType="A"}>
+            <V  {VfeiName="WaferProcessingTime" VfeiType="I4"}>
+            <V  {VfeiName="CASSETTE_ID" VfeiType="A"}>
+            <V  {VfeiName="SUBST_ID" VfeiType="A"}>
+            <V  {VfeiName="PPID" VfeiType="A"}>
+            <V  {VfeiName="FirstPolishing_PlatenNo" VfeiType="I4"}>
+            <V  {VfeiName="FirstPolishing_HeadNo" VfeiType="I4"}>
+            <V  {VfeiName="FirstPolishing_PolishTime" VfeiType="I4"}>
+            <V  {VfeiName="FirstPolishing_HeadUsedTime" VfeiType="I4"}>
+            <V  {VfeiName="FirstPolishing_HeadsUsed" VfeiType="I4"}>
+            <V  {VfeiName="FirstPolishing_PadUsedPolishTime" VfeiType="I4"}>
+            <V  {VfeiName="FirstPolishing_PadUsedDressTime" VfeiType="I4"}>
+            <V  {VfeiName="FirstPolishing_PadUsed" VfeiType="I4"}>
+            <V  {VfeiName="FirstPolishing_DiscUsedTime" VfeiType="I4"}>
+            <V  {VfeiName="FirstPolishing_EPDLampUsedTime" VfeiType="I4"}>
+            <V  {VfeiName="FirstPolishing_MaxCarrierRotationNumber" VfeiType="I4"}>
+            <V  {VfeiName="FirstPolishing_MaxWaferPressure" VfeiType="I4"}>
+            <V  {VfeiName="FirstPolishing_MaxRetainerPressure" VfeiType="I4"}>
+            <V  {VfeiName="FirstPolishing_MaxAirFloatFlowRate" VfeiType="I4"}>
+            <V  {VfeiName="FirstPolishing_MaxZone1Pressure" VfeiType="I4"}>
+            <V  {VfeiName="FirstPolishing_MaxZone2Pressure" VfeiType="I4"}>
+            <V  {VfeiName="FirstPolishing_MaxZone3Pressure" VfeiType="I4"}>
+            <V  {VfeiName="FirstPolishing_MaxZone4Pressure" VfeiType="I4"}>
+            <V  {VfeiName="FirstPolishing_MaxPlatenRotationNumber" VfeiType="I4"}>
+            <V  {VfeiName="FirstPolishing_MaxSlurry1FlowRate" VfeiType="I4"}>
+            <V  {VfeiName="FirstPolishing_MaxSlurry2FlowRate" VfeiType="I4"}>
+            <V  {VfeiName="FirstPolishing_MaxSlurry3FlowRate" VfeiType="I4"}>
+            <V  {VfeiName="FirstPolishing_MaxSlurry4FlowRate" VfeiType="I4"}>
+            <V  {VfeiName="FirstPolishing_MaxPlatenTemp" VfeiType="I4"}>
+            <V  {VfeiName="FirstPolishing_MaxDressRotationNumber" VfeiType="I4"}>
+            <V  {VfeiName="FirstPolishing_MaxDressWeight" VfeiType="I4"}>
+            <V  {VfeiName="FirstPolishing_MinCarrierRotationNumber" VfeiType="I4"}>
+            <V  {VfeiName="FirstPolishing_MinWaferPressure" VfeiType="I4"}>
+            <V  {VfeiName="FirstPolishing_MinRetainerPressure" VfeiType="I4"}>
+            <V  {VfeiName="FirstPolishing_MinAirFloatFlowRate" VfeiType="I4"}>
+            <V  {VfeiName="FirstPolishing_MinZone1Pressure" VfeiType="I4"}>
+            <V  {VfeiName="FirstPolishing_MinZone2Pressure" VfeiType="I4"}>
+            <V  {VfeiName="FirstPolishing_MinZone3Pressure" VfeiType="I4"}>
+            <V  {VfeiName="FirstPolishing_MinZone4Pressure" VfeiType="I4"}>
+            <V  {VfeiName="FirstPolishing_MinPlatenRotationNumber" VfeiType="I4"}>
+            <V  {VfeiName="FirstPolishing_MinSlurry1FlowRate" VfeiType="I4"}>
+            <V  {VfeiName="FirstPolishing_MinSlurry2FlowRate" VfeiType="I4"}>
+            <V  {VfeiName="FirstPolishing_MinSlurry3FlowRate" VfeiType="I4"}>
+            <V  {VfeiName="FirstPolishing_MinSlurry4FlowRate" VfeiType="I4"}>
+            <V  {VfeiName="FirstPolishing_MinPlatenTemp" VfeiType="I4"}>
+            <V  {VfeiName="FirstPolishing_MinDressRotationNumber" VfeiType="I4"}>
+            <V  {VfeiName="FirstPolishing_MinDressWeight" VfeiType="I4"}>
+            <V  {VfeiName="FirstPolishing_MinCarrierRotationNumber" VfeiType="I4"}>
+            <V  {VfeiName="FirstPolishing_AvgWaferPressure" VfeiType="I4"}>
+            <V  {VfeiName="FirstPolishing_AvgRetainerPressure" VfeiType="I4"}>
+            <V  {VfeiName="FirstPolishing_AvgAirFloatFlowRate" VfeiType="I4"}>
+            <V  {VfeiName="FirstPolishing_AvgZone1Pressure" VfeiType="I4"}>
+            <V  {VfeiName="FirstPolishing_AvgZone2Pressure" VfeiType="I4"}>
+            <V  {VfeiName="FirstPolishing_AvgZone3Pressure" VfeiType="I4"}>
+            <V  {VfeiName="FirstPolishing_AvgZone4Pressure" VfeiType="I4"}>
+            <V  {VfeiName="FirstPolishing_AvgPlatenRotationNumber" VfeiType="I4"}>
+            <V  {VfeiName="FirstPolishing_AvgSlurry1FlowRate" VfeiType="I4"}>
+            <V  {VfeiName="FirstPolishing_AvgSlurry2FlowRate" VfeiType="I4"}>
+            <V  {VfeiName="FirstPolishing_AvgSlurry3FlowRate" VfeiType="I4"}>
+            <V  {VfeiName="FirstPolishing_AvgSlurry4FlowRate" VfeiType="I4"}>
+            <V  {VfeiName="FirstPolishing_AvgPlatenTemp" VfeiType="I4"}>
+            <V  {VfeiName="FirstPolishing_AvgDressRotationNumber" VfeiType="I4"}>
+            <V  {VfeiName="FirstPolishing_AvgDressWeight" VfeiType="I4"}>
+            <V  {VfeiName="SecondPolishing_PlatenNo" VfeiType="I4"}>
+            <V  {VfeiName="SecondPolishing_HeadNo" VfeiType="I4"}>
+            <V  {VfeiName="SecondPolishing_PolishTime" VfeiType="I4"}>
+            <V  {VfeiName="SecondPolishing_HeadUsedTime" VfeiType="I4"}>
+            <V  {VfeiName="SecondPolishing_HeadsUsed" VfeiType="I4"}>
+            <V  {VfeiName="SecondPolishing_PadUsedPolishTime" VfeiType="I4"}>
+            <V  {VfeiName="SecondPolishing_PadUsedDressTime" VfeiType="I4"}>
+            <V  {VfeiName="SecondPolishing_PadUsed" VfeiType="I4"}>
+            <V  {VfeiName="SecondPolishing_DiscUsedTime" VfeiType="I4"}>
+            <V  {VfeiName="SecondPolishing_EPDLampUsedTime" VfeiType="I4"}>
+            <V  {VfeiName="SecondPolishing_MaxCarrierRotationNumber" VfeiType="I4"}>
+            <V  {VfeiName="SecondPolishing_MaxWaferPressure" VfeiType="I4"}>
+            <V  {VfeiName="SecondPolishing_MaxRetainerPressure" VfeiType="I4"}>
+            <V  {VfeiName="SecondPolishing_MaxAirFloatFlowRate" VfeiType="I4"}>
+            <V  {VfeiName="SecondPolishing_MaxZone1Pressure" VfeiType="I4"}>
+            <V  {VfeiName="SecondPolishing_MaxZone2Pressure" VfeiType="I4"}>
+            <V  {VfeiName="SecondPolishing_MaxZone3Pressure" VfeiType="I4"}>
+            <V  {VfeiName="SecondPolishing_MaxZone4Pressure" VfeiType="I4"}>
+            <V  {VfeiName="SecondPolishing_MaxPlatenRotationNumber" VfeiType="I4"}>
+            <V  {VfeiName="SecondPolishing_MaxSlurry1FlowRate" VfeiType="I4"}>
+            <V  {VfeiName="SecondPolishing_MaxSlurry2FlowRate" VfeiType="I4"}>
+            <V  {VfeiName="SecondPolishing_MaxSlurry3FlowRate" VfeiType="I4"}>
+            <V  {VfeiName="SecondPolishing_MaxSlurry4FlowRate" VfeiType="I4"}>
+            <V  {VfeiName="SecondPolishing_MaxPlatenTemp" VfeiType="I4"}>
+            <V  {VfeiName="SecondPolishing_MaxDressRotationNumber" VfeiType="I4"}>
+            <V  {VfeiName="SecondPolishing_MaxDressWeight" VfeiType="I4"}>
+            <V  {VfeiName="SecondPolishing_MinCarrierRotationNumber" VfeiType="I4"}>
+            <V  {VfeiName="SecondPolishing_MinWaferPressure" VfeiType="I4"}>
+            <V  {VfeiName="SecondPolishing_MinRetainerPressure" VfeiType="I4"}>
+            <V  {VfeiName="SecondPolishing_MinAirFloatFlowRate" VfeiType="I4"}>
+            <V  {VfeiName="SecondPolishing_MinZone1Pressure" VfeiType="I4"}>
+            <V  {VfeiName="SecondPolishing_MinZone2Pressure" VfeiType="I4"}>
+            <V  {VfeiName="SecondPolishing_MinZone3Pressure" VfeiType="I4"}>
+            <V  {VfeiName="SecondPolishing_MinZone4Pressure" VfeiType="I4"}>
+            <V  {VfeiName="SecondPolishing_MinPlatenRotationNumber" VfeiType="I4"}>
+            <V  {VfeiName="SecondPolishing_MinSlurry1FlowRate" VfeiType="I4"}>
+            <V  {VfeiName="SecondPolishing_MinSlurry2FlowRate" VfeiType="I4"}>
+            <V  {VfeiName="SecondPolishing_MinSlurry3FlowRate" VfeiType="I4"}>
+            <V  {VfeiName="SecondPolishing_MinSlurry4FlowRate" VfeiType="I4"}>
+            <V  {VfeiName="SecondPolishing_MinPlatenTemp" VfeiType="I4"}>
+            <V  {VfeiName="SecondPolishing_MinDressRotationNumber" VfeiType="I4"}>
+            <V  {VfeiName="SecondPolishing_MinDressWeight" VfeiType="I4"}>
+            <V  {VfeiName="SecondPolishing_MinCarrierRotationNumber" VfeiType="I4"}>
+            <V  {VfeiName="SecondPolishing_AvgWaferPressure" VfeiType="I4"}>
+            <V  {VfeiName="SecondPolishing_AvgRetainerPressure" VfeiType="I4"}>
+            <V  {VfeiName="SecondPolishing_AvgAirFloatFlowRate" VfeiType="I4"}>
+            <V  {VfeiName="SecondPolishing_AvgZone1Pressure" VfeiType="I4"}>
+            <V  {VfeiName="SecondPolishing_AvgZone2Pressure" VfeiType="I4"}>
+            <V  {VfeiName="SecondPolishing_AvgZone3Pressure" VfeiType="I4"}>
+            <V  {VfeiName="SecondPolishing_AvgZone4Pressure" VfeiType="I4"}>
+            <V  {VfeiName="SecondPolishing_AvgPlatenRotationNumber" VfeiType="I4"}>
+            <V  {VfeiName="SecondPolishing_AvgSlurry1FlowRate" VfeiType="I4"}>
+            <V  {VfeiName="SecondPolishing_AvgSlurry2FlowRate" VfeiType="I4"}>
+            <V  {VfeiName="SecondPolishing_AvgSlurry3FlowRate" VfeiType="I4"}>
+            <V  {VfeiName="SecondPolishing_AvgSlurry4FlowRate" VfeiType="I4"}>
+            <V  {VfeiName="SecondPolishing_AvgPlatenTemp" VfeiType="I4"}>
+            <V  {VfeiName="SecondPolishing_AvgDressRotationNumber" VfeiType="I4"}>
+            <V  {VfeiName="SecondPolishing_AvgDressWeight" VfeiType="I4"}>
+        >
+    >
+    <L
+        <V DVID {VfeiName="NPWResult" VfeiType="I4"} 2600>
+        <L
+            <V  {VfeiName="WaferProcessStartTime" VfeiType="A"}>
+            <V  {VfeiName="WaferProcessFinishTime" VfeiType="A"}>
+            <V  {VfeiName="SUBST_ID" VfeiType="A"}>
+            <V  {VfeiName="PPID" VfeiType="A"}>
+            <V  {VfeiName="FirstPolishing_PlatenNo" VfeiType="I4"}>
+            <V  {VfeiName="FirstPolishing_HeadNo" VfeiType="I4"}>
+            <V  {VfeiName="FirstPolishing_PolishTime" VfeiType="I4"}>
+            <V  {VfeiName="FirstPolishing_HeadUsedTime" VfeiType="I4"}>
+            <V  {VfeiName="FirstPolishing_HeadsUsed" VfeiType="I4"}>
+            <V  {VfeiName="FirstPolishing_PadUsedPolishTime" VfeiType="I4"}>
+            <V  {VfeiName="FirstPolishing_PadUsedDressTime" VfeiType="I4"}>
+            <V  {VfeiName="FirstPolishing_PadUsed" VfeiType="I4"}>
+            <V  {VfeiName="FirstPolishing_DiscUsedTime" VfeiType="I4"}>
+            <V  {VfeiName="FirstPolishing_EPDLampUsedTime" VfeiType="I4"}>
+            <V  {VfeiName="SecondPolishing_PlatenNo" VfeiType="I4"}>
+            <V  {VfeiName="SecondPolishing_HeadNo" VfeiType="I4"}>
+            <V  {VfeiName="SecondPolishing_PolishTime" VfeiType="I4"}>
+            <V  {VfeiName="SecondPolishing_HeadUsedTime" VfeiType="I4"}>
+            <V  {VfeiName="SecondPolishing_HeadsUsed" VfeiType="I4"}>
+            <V  {VfeiName="SecondPolishing_PadUsedPolishTime" VfeiType="I4"}>
+            <V  {VfeiName="SecondPolishing_PadUsedDressTime" VfeiType="I4"}>
+            <V  {VfeiName="SecondPolishing_PadUsed" VfeiType="I4"}>
+            <V  {VfeiName="SecondPolishing_DiscUsedTime" VfeiType="I4"}>
+            <V  {VfeiName="SecondPolishing_EPDLampUsedTime" VfeiType="I4"}>
+        >
+    >
+>.
+
+STATUSVARIABLES:
+<L
+    <V SVID {VfeiName="CONTROL_STATE" SecsValueToVfeiText="true" VfeiType="U4"} 1>
+    <V SVID {VfeiName="PROCESS_STATE" SecsValueToVfeiText="true" VfeiType="U4"} 2>
+    <V SVID {VfeiName="Clock" VfeiType="A"} 11>
+    <V SVID {VfeiName="OperatorID" VfeiType="U4"} 101>
+
+    <V SVID {VfeiName="Platen1UnitStatus" VfeiType="U4"} 106>
+    <V SVID {VfeiName="Platen2UnitStatus" VfeiType="U4"} 107>
+    <V SVID {VfeiName="Platen3UnitStatus" VfeiType="U4"} 108>
+    <V SVID {VfeiName="Scrub1UnitStatus" VfeiType="U4"} 109>
+    <V SVID {VfeiName="Scrub2UnitStatus" VfeiType="U4"} 110>
+
+    <V SVID {VfeiName="ChemicalSolutionSpinUnitStatus" VfeiType="U4"} 111>
+    <V SVID {VfeiName="RinseDryingUnitStatus" VfeiType="U4"} 112>
+
+    // Platen1PolishingPad : P1PP
+    <V SVID {VfeiName="P1PPPartName" VfeiType="A"} 201>
+    <V SVID {VfeiName="Platen1_PolishPadInstallationTimeStamp" VfeiType="A"} 202>
+    <V SVID {VfeiName="P1PPUserWhoInstalled" VfeiType="A"} 203>
+    <V SVID {VfeiName="P1PPReplacementFlag" VfeiType="I4"} 204>
+    <V SVID {VfeiName="P1PPPartNameOnRemoval" VfeiType="A"} 205>
+    <V SVID {VfeiName="P1PPRemovalTime" VfeiType="A"} 206>
+    <V SVID {VfeiName="P1PPUserWhoRemoved" VfeiType="A"} 207>
+    <V SVID {VfeiName="P1PPPolishingLifetime" VfeiType="I4"} 208>
+    <V SVID {VfeiName="P1PPDressLifetime" VfeiType="I4"} 209>
+    <V SVID {VfeiName="P1PPLifetimeQty" VfeiType="I4"} 210>
+    <V SVID {VfeiName="P1PPElapsedPolishingTime" VfeiType="I4"} 211>
+    <V SVID {VfeiName="P1PPElapsedDressTime" VfeiType="I4"} 212>
+    <V SVID {VfeiName="P1PPPolishedPadNumber" VfeiType="I4"} 213>
+
+    // Platen2PolishingPad : P2PP
+    <V SVID {VfeiName="P2PPPartName" VfeiType="A"} 214>
+    <V SVID {VfeiName="Platen2_PolishPadInstallationTimeStamp" VfeiType="A"} 215>
+    <V SVID {VfeiName="P2PPUserWhoInstalled" VfeiType="A"} 216>
+    <V SVID {VfeiName="P2PPReplacementFlag" VfeiType="I4"} 217>
+    <V SVID {VfeiName="P2PPPartNameOnRemoval" VfeiType="A"} 218>
+    <V SVID {VfeiName="P2PPRemovalTime" VfeiType="A"} 219>
+    <V SVID {VfeiName="P2PPUserWhoRemoved" VfeiType="A"} 220>
+    <V SVID {VfeiName="P2PPPolishingLifetime" VfeiType="I4"} 221>
+    <V SVID {VfeiName="P2PPDressLifetime" VfeiType="I4"} 222>
+    <V SVID {VfeiName="P2PPLifetimeQty" VfeiType="I4"} 223>
+    <V SVID {VfeiName="P2PPElapsedPolishingTime" VfeiType="I4"} 224>
+    <V SVID {VfeiName="P2PPElapsedDressTime" VfeiType="I4"} 225>
+    <V SVID {VfeiName="P2PPPolishedPadNumber" VfeiType="I4"} 226>
+
+    // Platen3PolishingPad : P3PP
+    <V SVID {VfeiName="P3PPPartName" VfeiType="A"} 227>
+    <V SVID {VfeiName="Platen3_PolishPadInstallationTimeStamp" VfeiType="A"} 228>
+    <V SVID {VfeiName="P3PPUserWhoInstalled" VfeiType="A"} 229>
+    <V SVID {VfeiName="P3PPReplacementFlag" VfeiType="I4"} 230>
+    <V SVID {VfeiName="P3PPPartNameOnRemoval" VfeiType="A"} 231>
+    <V SVID {VfeiName="P3PPRemovalTime" VfeiType="A"} 232>
+    <V SVID {VfeiName="P3PPUserWhoRemoved" VfeiType="A"} 233>
+    <V SVID {VfeiName="P3PPPolishingLifetime" VfeiType="I4"} 234>
+    <V SVID {VfeiName="P3PPDressLifetime" VfeiType="I4"} 235>
+    <V SVID {VfeiName="P3PPLifetimeQty" VfeiType="I4"} 236>
+    <V SVID {VfeiName="P3PPElapsedPolishingTime" VfeiType="I4"} 237>
+    <V SVID {VfeiName="P3PPElapsedDressTime" VfeiType="I4"} 238>
+    <V SVID {VfeiName="P3PPPolishedPadNumber" VfeiType="I4"} 239>
+
+    //Dress1Wheel : D1W
+    <V SVID {VfeiName="D1WPartName" VfeiType="A"} 240>
+    <V SVID {VfeiName="D1WInstallTime" VfeiType="A"} 241>
+    <V SVID {VfeiName="D1WUserWhoInstalled" VfeiType="A"} 242>
+    <V SVID {VfeiName="D1WReplacementFlag" VfeiType="I4"} 243>
+    <V SVID {VfeiName="D1WPartNameOnRemoval" VfeiType="A"} 244>
+    <V SVID {VfeiName="D1WRemovelTime" VfeiType="I4"} 245>
+    <V SVID {VfeiName="D1WUserWhoRemoved" VfeiType="A"} 246>
+    <V SVID {VfeiName="D1WLifeTime" VfeiType="I4"} 247>
+    <V SVID {VfeiName="D1WElapsedTime" VfeiType="I4"} 248>
+
+    //Dress2Wheel : D2W
+    <V SVID {VfeiName="D2WPartName" VfeiType="A"} 249>
+    <V SVID {VfeiName="D2WInstallTime" VfeiType="A"} 250>
+    <V SVID {VfeiName="D2WUserWhoInstalled" VfeiType="A"} 251>
+    <V SVID {VfeiName="D2WReplacementFlag" VfeiType="I4"} 252>
+    <V SVID {VfeiName="D2WPartNameOnRemoval" VfeiType="A"} 253>
+    <V SVID {VfeiName="D2WRemovelTime" VfeiType="I4"} 254>
+    <V SVID {VfeiName="D2WUserWhoRemoved" VfeiType="A"} 255>
+    <V SVID {VfeiName="D2WLifeTime" VfeiType="I4"} 256>
+    <V SVID {VfeiName="D2WElapsedTime" VfeiType="I4"} 257>
+
+    //Dress1Wheel : D3W
+    <V SVID {VfeiName="D3WPartName" VfeiType="A"} 258>
+    <V SVID {VfeiName="D3WInstallTime" VfeiType="A"} 259>
+    <V SVID {VfeiName="D3WUserWhoInstalled" VfeiType="A"} 260>
+    <V SVID {VfeiName="D3WReplacementFlag" VfeiType="I4"} 261>
+    <V SVID {VfeiName="D3WPartNameOnRemoval" VfeiType="A"} 262>
+    <V SVID {VfeiName="D3WRemovelTime" VfeiType="I4"} 263>
+    <V SVID {VfeiName="D3WUserWhoRemoved" VfeiType="A"} 264>
+    <V SVID {VfeiName="D3WLifeTime" VfeiType="I4"} 265>
+    <V SVID {VfeiName="D3WElapsedTime" VfeiType="I4"} 266>
+
+    //AAxisCarrierRetainerRing : AACRR
+    <V SVID {VfeiName="AACRRPartName" VfeiType="A"} 267>
+    <V SVID {VfeiName="AACRRInstallTime" VfeiType="A"} 268>
+    <V SVID {VfeiName="AACRRUserWhoInstalled" VfeiType="A"} 269>
+    <V SVID {VfeiName="AACRRReplacementFlag" VfeiType="I4"} 270>
+    <V SVID {VfeiName="AACRRPartNameOnRemoval" VfeiType="A"} 271>
+    <V SVID {VfeiName="AACRRRemovelTime" VfeiType="I4"} 272>
+    <V SVID {VfeiName="AACRRUserWhoRemoved" VfeiType="A"} 273>
+    <V SVID {VfeiName="AAxis_RetainerRingLifeTime" VfeiType="I4"} 274>
+    <V SVID {VfeiName="AACRRLifetimeQty" VfeiType="I4"} 275>
+    <V SVID {VfeiName="AACRRElapsedTime" VfeiType="I4"} 276>
+    <V SVID {VfeiName="AACRRUseQty" VfeiType="I4"} 277>
+
+    //AAxisCarrierCleaningBrush : AACCB
+    <V SVID {VfeiName="AACCBPartName" VfeiType="A"} 278>
+    <V SVID {VfeiName="AACCBInstallTime" VfeiType="A"} 279>
+    <V SVID {VfeiName="AACCBUserWhoInstalled" VfeiType="A"} 280>
+    <V SVID {VfeiName="AACCBReplacementFlag" VfeiType="I4"} 281>
+    <V SVID {VfeiName="AACCBPartNameOnRemoval" VfeiType="A"} 282>
+    <V SVID {VfeiName="AACCBRemovelTime" VfeiType="I4"} 283>
+    <V SVID {VfeiName="AACCBUserWhoRemoved" VfeiType="A"} 284>
+    <V SVID {VfeiName="AACCBLifeTime" VfeiType="I4"} 285>
+    <V SVID {VfeiName="AACCBElapsedTime" VfeiType="I4"} 286>
+
+    //BAxisCarrierRetainerRing : BACRR
+    <V SVID {VfeiName="BACRRPartName" VfeiType="A"} 287>
+    <V SVID {VfeiName="BACRRInstallTime" VfeiType="A"} 288>
+    <V SVID {VfeiName="BACRRUserWhoInstalled" VfeiType="A"} 289>
+    <V SVID {VfeiName="BACRRReplacementFlag" VfeiType="I4"} 290>
+    <V SVID {VfeiName="BACRRPartNameOnRemoval" VfeiType="A"} 291>
+    <V SVID {VfeiName="BACRRRemovelTime" VfeiType="I4"} 292>
+    <V SVID {VfeiName="BACRRUserWhoRemoved" VfeiType="A"} 293>
+    <V SVID {VfeiName="BAxis_RetainerRingLifeTime" VfeiType="I4"} 294>
+    <V SVID {VfeiName="BACRRLifetimeQty" VfeiType="I4"} 295>
+    <V SVID {VfeiName="BACRRElapsedTime" VfeiType="I4"} 296>
+    <V SVID {VfeiName="BACRRUseQty" VfeiType="I4"} 297>
+
+    //BAxisCarrierCleaningBrush : BACCB
+    <V SVID {VfeiName="BACCBPartName" VfeiType="A"} 298>
+    <V SVID {VfeiName="BACCBInstallTime" VfeiType="A"} 299>
+    <V SVID {VfeiName="BACCBUserWhoInstalled" VfeiType="A"} 300>
+    <V SVID {VfeiName="BACCBReplacementFlag" VfeiType="I4"} 301>
+    <V SVID {VfeiName="BACCBPartNameOnRemoval" VfeiType="A"} 302>
+    <V SVID {VfeiName="BACCBRemovelTime" VfeiType="I4"} 303>
+    <V SVID {VfeiName="BACCBUserWhoRemoved" VfeiType="A"} 304>
+    <V SVID {VfeiName="BACCBLifeTime" VfeiType="I4"} 305>
+    <V SVID {VfeiName="BACCBElapsedTime" VfeiType="I4"} 306>
+
+    //OpticalEPDLightSource1 : OEPDLS1
+    <V SVID {VfeiName="OEPDLS1PartName" VfeiType="A"} 307>
+    <V SVID {VfeiName="OEPDLS1InstallTime" VfeiType="A"} 308>
+    <V SVID {VfeiName="OEPDLS1UserWhoInstalled" VfeiType="A"} 309>
+    <V SVID {VfeiName="OEPDLS1ReplacementFlag" VfeiType="I4"} 310>
+    <V SVID {VfeiName="OEPDLS1PartNameOnRemoval" VfeiType="A"} 311>
+    <V SVID {VfeiName="OEPDLS1RemovelTime" VfeiType="I4"} 312>
+    <V SVID {VfeiName="OEPDLS1UserWhoRemoved" VfeiType="A"} 313>
+    <V SVID {VfeiName="OEPDLS1LifeTime" VfeiType="I4"} 314>
+    <V SVID {VfeiName="OEPDLS1ElapsedTime" VfeiType="I4"} 315>
+
+    //OpticalEPDLightSource2 : OEPDLS2
+    <V SVID {VfeiName="OEPDLS2PartName" VfeiType="A"} 316>
+    <V SVID {VfeiName="OEPDLS2InstallTime" VfeiType="A"} 317>
+    <V SVID {VfeiName="OEPDLS2UserWhoInstalled" VfeiType="A"} 318>
+    <V SVID {VfeiName="OEPDLS2ReplacementFlag" VfeiType="I4"} 319>
+    <V SVID {VfeiName="OEPDLS2PartNameOnRemoval" VfeiType="A"} 320>
+    <V SVID {VfeiName="OEPDLS2RemovelTime" VfeiType="I4"} 321>
+    <V SVID {VfeiName="OEPDLS2UserWhoRemoved" VfeiType="A"} 322>
+    <V SVID {VfeiName="OEPDLS2LifeTime" VfeiType="I4"} 323>
+    <V SVID {VfeiName="OEPDLS2ElapsedTime" VfeiType="I4"} 324>
+
+    //OpticalEPDLightSource3 : OEPDLS3
+    <V SVID {VfeiName="OEPDLS3PartName" VfeiType="A"} 325>
+    <V SVID {VfeiName="OEPDLS3InstallTime" VfeiType="A"} 326>
+    <V SVID {VfeiName="OEPDLS3UserWhoInstalled" VfeiType="A"} 327>
+    <V SVID {VfeiName="OEPDLS3ReplacementFlag" VfeiType="I4"} 328>
+    <V SVID {VfeiName="OEPDLS3PartNameOnRemoval" VfeiType="A"} 329>
+    <V SVID {VfeiName="OEPDLS3RemovelTime" VfeiType="I4"} 330>
+    <V SVID {VfeiName="OEPDLS3UserWhoRemoved" VfeiType="A"} 331>
+    <V SVID {VfeiName="OEPDLS3LifeTime" VfeiType="I4"} 332>
+    <V SVID {VfeiName="OEPDLS3ElapsedTime" VfeiType="I4"} 333>
+
+    //CleanerScrub1 : CS1
+    <V SVID {VfeiName="CS1RollBrushElapsedTime" VfeiType="I4"} 334>
+    <V SVID {VfeiName="CS1RollBrushQty" VfeiType="I4"} 335>
+    <V SVID {VfeiName="CS1EdgeBrushElapsedTime" VfeiType="I4"} 336>
+    <V SVID {VfeiName="CS1EdgeBrushQty" VfeiType="I4"} 337>
+
+    //CleanerScrub2 : CS2
+    <V SVID {VfeiName="CS2RollBrushElapsedTime" VfeiType="I4"} 338>
+    <V SVID {VfeiName="CS2RollBrushQty" VfeiType="I4"} 339>
+    <V SVID {VfeiName="CS2EdgeBrushElapsedTime" VfeiType="I4"} 340>
+    <V SVID {VfeiName="CS2EdgeBrushQty" VfeiType="I4"} 341>
+    <V SVID {VfeiName="CleanerIonizerElapseTime" VfeiType="I4"} 342>
+
+    <V SVID {VfeiName="Platen1OperationFlag" VfeiType="I4"} 401>
+    <V SVID {VfeiName="Platen1TotalProcessTime" VfeiType="I4"} 403>
+    <V SVID {VfeiName="Platen1StepNumberBeingProcessed" VfeiType="I4"} 404>
+    <V SVID {VfeiName="Platen1StepProcessTime" VfeiType="I4"} 405>
+>.
+
+EQUIPMENTCONSTANTS:
+<L
+>.
+
+COLLECTIONEVENT_VARIABLES:
+<L
+	<V CEID {VfeiName="EQUIPMENT_OFFLINE" EventLevel8="Report" ReplaceItems="EVENT_ID/A=\"CONTROL_STATE_CHANGED\" CONTROL_STATE/A=\"OFFLINE\""}  '1'>
+	<V CEID {VfeiName="HOST_OFFLINE" EventLevel8="Report" ReplaceItems="EVENT_ID/A=\"CONTROL_STATE_CHANGED\" CONTROL_STATE/A=\"OFFLINE\""}  '2'>
+	<V CEID {VfeiName="ONLINE_LOCAL" EventLevel8="Report" ReplaceItems="EVENT_ID/A=\"CONTROL_STATE_CHANGED\" CONTROL_STATE/A=\"LOCAL\""}  '3'>
+	<V CEID {VfeiName="ONLINE_REMOTE" EventLevel8="Report" ReplaceItems="EVENT_ID/A=\"CONTROL_STATE_CHANGED\" CONTROL_STATE/A=\"REMOTE\""}  '4'>
+
+    <V CEID {VfeiName="IDLE" EventLevel8="Report"}  '10'>
+    <V CEID {VfeiName="SETUP" EventLevel8="Report"}  '11'>
+    <V CEID {VfeiName="READY" EventLevel8="Report"}  '12'>
+    <V CEID {VfeiName="EXECUTING" EventLevel8="Report"}  '13'>
+    <V CEID {VfeiName="PAUSE" EventLevel8="Report"}  '14'>
+
+    <V CEID {VfeiName="UNIT_READY"}  '17'>
+    <V CEID {VfeiName="UNIT_EXECUTING" EventLevel8="Report" ReplaceItems="EVENT_ID/A=\"SUBST_STATE_CHANGED\" SUBST_STATE/A=\"IN_PROCESS\""}  '18'>
+
+    <V CEID {VfeiName="ScreenOperationECChange" EventLevel8="Report"}  '19'>
+    <V CEID {VfeiName="EquipmentConstantChangeByHost" EventLevel8="Report"}  '20'>
+    <V CEID {VfeiName="SetWaferRecipe" EventLevel8="Report"}  '21'>
+    <V CEID {VfeiName="UpdateWaferRecipe" EventLevel8="Report"}  '22'>
+    <V CEID {VfeiName="OperatorLogging" EventLevel8="Report"}  '24'>
+    <V CEID {VfeiName="TerminalMessage" EventLevel8="Report"}  '25'>
+
+    <V CEID {VfeiName="LotStopProcessingStarted" EventLevel8="Report"}  '26'>
+    <V CEID {VfeiName="Abort" EventLevel8="Report"}  '27'>
+
+    <V CEID {VfeiName="NotArrival" EventLevel8="Report" ReplaceItems="EVENT_ID/A=\"POD_REMOVED\""}  '34'>
+    <V CEID {VfeiName="CanSet" EventLevel8="Report" ReplaceItems="EVENT_ID/A=\"POD_ARRIVED\""}  '35'>
+    <V CEID {VfeiName="InProcess" EventLevel8="Report" ReplaceItems="EVENT_ID/A=\"POD_LOADED\""}  '36'>
+    <V CEID {VfeiName="CanRelease" EventLevel8="Report" ReplaceItems="EVENT_ID/A=\"POD_UNLOADED\""}  '37'>
+    <V CEID {VfeiName="LotProcessingStart" EventLevel8="Report" ReplaceItems="EVENT_ID/A=\"PROCESSING_STARTED\""}  '70'>
+    <V CEID {VfeiName="LotProcessingComplete" EventLevel8="Report" ReplaceItems="EVENT_ID/A=\"PROCESSING_COMPLETED\""}  '71'>
+    <V CEID {VfeiName="WaferProcessResult" EventLevel8="Report" ReplaceItems="EVENT_ID/A=\"SUBST_STATE_CHANGED\" SUBST_STATE/A=\"PROCESSED\""}  '73'>
+
+    <V CEID {VfeiName="NPWResultReport" EventLevel8="Report"}  '74'>
+    <V CEID {VfeiName="NPWCassetteEnd" EventLevel8="Report"}  '75'>
+    <V CEID {VfeiName="ApproachingComplete" EventLevel8="Report"}  '76'>
+    <V CEID {VfeiName="NPWUnprepared" EventLevel8="Report"}  '77'>
+    <V CEID {VfeiName="MappingResultReport" EventLevel8="Report" ReplaceItems="EVENT_ID/A=\"SLOTMAP_RECEIVED\""}  '80'>
+>.
+
+SECSITEM_TYPES:
+<L
+  <U4 ALID>
+  <B ALED>
+  <A CPNAME>
+  <A CPVAL>
+  <A TEXT>
+  <U4 ECID>
+  <U4 SVID>
+  <U4 DVID>
+  <U4 CEID>
+  <U4 DATAID>
+  <U4 RPTID>
+  <U2 TRID>
+  <A RCMD>
+  <A MID>
+  <A OBJTYPE>
+  <A OBJID>
+  <A ATTRID>
+  <A ATTRDATA>
+  <A PPID>
+  <U4 TOTSMP>
+  <U2 REPGSZ>
+  <A MDLN>
+  <A SOFTREV>
+  <A PPBODY> * Process program body
+  <U4 LENGTH>
+>.
+
+VFEI_SECS_SEQUENCES:
+<L
+  <L INITIALIZE
+    <A 'RONL : S1F17'  >  * Online request
+    <A {CheckAck="true" SecsItemsToCheck="ERACK"} 'ER_DISABLE : S2F37' >  * Disable all Event Reports - DDER_ALL: S2F37
+    <A {CheckAck="true" SecsItemsToCheck="ERACK"} 'EAS_DISABLE: S5F3'  >  * Disable all Alarms
+    <A {CheckAck="true" SecsItemsToCheck="LRACK"} 'LER_CLEAR  : S2F35' >  * Link event report
+    <A {CheckAck="true" SecsItemsToCheck="DRACK"} 'DR_CLEAR   : S2F33' >  * Clear report
+    <A {CheckAck="true" SecsItemsToCheck="DRACK"} 'DR_INIT    : S2F33' >  * Define report
+    <A {CheckAck="true" SecsItemsToCheck="LRACK"} 'LER_INIT   : S2F35' >  * Link event report
+    <A {CheckAck="true" SecsItemsToCheck="ERACK"} 'ER_ENABLE  : S2F37' >  * Enable all Event Reports
+    //<A {CheckAck="true" SecsItemsToCheck="ERACK"} 'ER_ENABLE_SEP  : S2F37' >  * Enable separate Event Reports
+    <A {CheckAck="true" SecsItemsToCheck="ACKC5"} 'EAS_ENABLE : S5F3'  >  * Enables alarm send
+  >
+>.
+
+VFEI_TO_NONGEM_MESSAGES:
+<L
+>.
+
+SCRIPTS:
+<L
+>.
+
+REMOTE_COMMANDS:
+<L
+	<L
+		<V RCMD {VfeiName="CARRIERID" SxFy="S2F41"} 'CARRIERID'> * Assign a carrierId to Specific port
+		<L
+			<L
+				<A CPNAME {VfeiName="PORT_ID"} 'PORTNO'> * Command parameter name
+				<A CPVAL {SecsType="A"} > * Command parameter value
+			>
+			<L
+                <A CPNAME {VfeiName="CASSETTE_ID"} 'CSTID'> * Command parameter name
+                <A CPVAL {SecsType="A"} > * Command parameter value
+            >
+		>
+	>
+    <L
+        <V RCMD {VfeiName="MAPPING" SxFy="S2F41"} 'MAPPING'> * Remote command code
+        <L
+            <L
+                <A CPNAME {VfeiName="CASSETTE_ID"} 'CSTID'> * Command parameter name
+                <A CPVAL {SecsType="A"} > * Command parameter value
+            >
+        >
+    >
+	<L
+		<V RCMD {VfeiName="PP-SELECT" SxFy="S2F41"} 'PP-SELECT'> * Remote command code
+		<L
+			<L
+				<A CPNAME {VfeiName="CASSETTE_ID"} 'CSTID'> * Command parameter name
+				<A CPVAL {SecsType="A"} > * Command parameter value
+			>
+			<L
+                <A CPNAME {VfeiName="LOT_ID"} 'LOTNAME'> * Command parameter name
+                <A CPVAL {SecsType="A"} > * Command parameter value
+            >
+            <L
+                <A CPNAME {VfeiName="PPID"} 'PPID'> * Command parameter name
+                <A CPVAL {SecsType="A"} > * Command parameter value
+            >
+//            <L {IsTemplate="true" VfeiNameTemplateNames="01,02,03,04,05,06,07,08,09,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25"}
+//                <A CPNAME {VfeiName="SLOT01"} 'SLOT01'> * Command parameter name
+//                <A CPVAL {SecsType="A"} > * Command parameter value
+//            >
+            <L
+                <A CPNAME {VfeiName="SLOT01"} 'SLOT01'> * Command parameter name
+                <A CPVAL {SecsType="A"} > * Command parameter value
+            >
+            <L
+                <A CPNAME {VfeiName="SLOT02"} 'SLOT02'> * Command parameter name
+                <A CPVAL {SecsType="A"} > * Command parameter value
+            >
+            <L
+                <A CPNAME {VfeiName="SLOT03"} 'SLOT03'> * Command parameter name
+                <A CPVAL {SecsType="A"} > * Command parameter value
+            >
+            <L
+                <A CPNAME {VfeiName="SLOT04"} 'SLOT04'> * Command parameter name
+                <A CPVAL {SecsType="A"} > * Command parameter value
+            >
+            <L
+                <A CPNAME {VfeiName="SLOT05"} 'SLOT05'> * Command parameter name
+                <A CPVAL {SecsType="A"} > * Command parameter value
+            >
+            <L
+                <A CPNAME {VfeiName="SLOT06"} 'SLOT06'> * Command parameter name
+                <A CPVAL {SecsType="A"} > * Command parameter value
+            >
+            <L
+                <A CPNAME {VfeiName="SLOT07"} 'SLOT07'> * Command parameter name
+                <A CPVAL {SecsType="A"} > * Command parameter value
+            >
+            <L
+                <A CPNAME {VfeiName="SLOT08"} 'SLOT08'> * Command parameter name
+                <A CPVAL {SecsType="A"} > * Command parameter value
+            >
+            <L
+                <A CPNAME {VfeiName="SLOT09"} 'SLOT09'> * Command parameter name
+                <A CPVAL {SecsType="A"} > * Command parameter value
+            >
+            <L
+                <A CPNAME {VfeiName="SLOT10"} 'SLOT10'> * Command parameter name
+                <A CPVAL {SecsType="A"} > * Command parameter value
+            >
+            <L
+                <A CPNAME {VfeiName="SLOT11"} 'SLOT11'> * Command parameter name
+                <A CPVAL {SecsType="A"} > * Command parameter value
+            >
+            <L
+                <A CPNAME {VfeiName="SLOT12"} 'SLOT12'> * Command parameter name
+                <A CPVAL {SecsType="A"} > * Command parameter value
+            >
+            <L
+                <A CPNAME {VfeiName="SLOT13"} 'SLOT13'> * Command parameter name
+                <A CPVAL {SecsType="A"} > * Command parameter value
+            >
+            <L
+                <A CPNAME {VfeiName="SLOT14"} 'SLOT14'> * Command parameter name
+                <A CPVAL {SecsType="A"} > * Command parameter value
+            >
+            <L
+                <A CPNAME {VfeiName="SLOT15"} 'SLOT15'> * Command parameter name
+                <A CPVAL {SecsType="A"} > * Command parameter value
+            >
+            <L
+                <A CPNAME {VfeiName="SLOT16"} 'SLOT16'> * Command parameter name
+                <A CPVAL {SecsType="A"} > * Command parameter value
+            >
+            <L
+                <A CPNAME {VfeiName="SLOT17"} 'SLOT17'> * Command parameter name
+                <A CPVAL {SecsType="A"} > * Command parameter value
+            >
+            <L
+                <A CPNAME {VfeiName="SLOT18"} 'SLOT18'> * Command parameter name
+                <A CPVAL {SecsType="A"} > * Command parameter value
+            >
+            <L
+                <A CPNAME {VfeiName="SLOT19"} 'SLOT19'> * Command parameter name
+                <A CPVAL {SecsType="A"} > * Command parameter value
+            >
+            <L
+                <A CPNAME {VfeiName="SLOT20"} 'SLOT20'> * Command parameter name
+                <A CPVAL {SecsType="A"} > * Command parameter value
+            >
+            <L
+                <A CPNAME {VfeiName="SLOT21"} 'SLOT21'> * Command parameter name
+                <A CPVAL {SecsType="A"} > * Command parameter value
+            >
+            <L
+                <A CPNAME {VfeiName="SLOT22"} 'SLOT22'> * Command parameter name
+                <A CPVAL {SecsType="A"} > * Command parameter value
+            >
+            <L
+                <A CPNAME {VfeiName="SLOT23"} 'SLOT23'> * Command parameter name
+                <A CPVAL {SecsType="A"} > * Command parameter value
+            >
+            <L
+                <A CPNAME {VfeiName="SLOT24"} 'SLOT24'> * Command parameter name
+                <A CPVAL {SecsType="A"} > * Command parameter value
+            >
+            <L
+                <A CPNAME {VfeiName="SLOT25"} 'SLOT25'> * Command parameter name
+                <A CPVAL {SecsType="A"} > * Command parameter value
+            >
+		>
+	>
+    <L
+		<V RCMD {VfeiName="PP-SELECT-ID" SxFy="S2F41"} 'PP-SELECT-ID'> * Remote command code
+		<L
+			<L
+				<A CPNAME {VfeiName="CASSETTE_ID"} 'CSTID'> * Command parameter name
+				<A CPVAL {SecsType="A"} > * Command parameter value
+			>
+			<L
+                <A CPNAME {VfeiName="LOT_ID"} 'LOTNAME'> * Command parameter name
+                <A CPVAL {SecsType="A"} > * Command parameter value
+            >
+            <L
+                <A CPNAME {VfeiName="WAFER_ID"} 'WAFERID01'> * Command parameter name
+                <A CPVAL {SecsType="A"} > * Command parameter value
+            >
+            <L
+                <A CPNAME {VfeiName="PPID01"} 'PPID01'> * Command parameter name
+                <A CPVAL {SecsType="A"} > * Command parameter value
+            >
+            <L
+                <A CPNAME {VfeiName="TIME01"} 'TIME01'> * Command parameter name
+                <A CPVAL {SecsType="A"} > * Command parameter value
+            >
+		>
+	>
+    <L
+        <V RCMD {VfeiName="PP-SELECT-EDIT" SxFy="S2F41"} 'PP-SELECT-EDIT'> * Remote command code
+        <L
+            <L
+                <A CPNAME {VfeiName="CASSETTE_ID"} 'CSTID'> * Command parameter name
+                <A CPVAL {SecsType="A"} > * Command parameter value
+            >
+            <L
+                <A CPNAME {VfeiName="LOT_ID"} 'LOTNAME'> * Command parameter name
+                <A CPVAL {SecsType="A"} > * Command parameter value
+            >
+            <L
+                <A CPNAME {VfeiName="SLOT"} 'SLOT'> * Command parameter name
+                <A CPVAL {SecsType="A"} > * Command parameter value
+            >
+            <L
+                <A CPNAME {VfeiName="WAFER_ID_01"} 'WAFER01'> * Command parameter name
+                <A CPVAL {SecsType="A"} > * Command parameter value
+            >
+			<L
+                <A CPNAME {VfeiName="WAFER_ID_02"} 'WAFER02'> * Command parameter name
+                <A CPVAL {SecsType="A"} > * Command parameter value
+            >
+			<L
+                <A CPNAME {VfeiName="WAFER_ID_03"} 'WAFER03'> * Command parameter name
+                <A CPVAL {SecsType="A"} > * Command parameter value
+            >
+			<L
+                <A CPNAME {VfeiName="WAFER_ID_04"} 'WAFER04'> * Command parameter name
+                <A CPVAL {SecsType="A"} > * Command parameter value
+            >
+			<L
+                <A CPNAME {VfeiName="WAFER_ID_05"} 'WAFER05'> * Command parameter name
+                <A CPVAL {SecsType="A"} > * Command parameter value
+            >
+			<L
+                <A CPNAME {VfeiName="WAFER_ID_06"} 'WAFER06'> * Command parameter name
+                <A CPVAL {SecsType="A"} > * Command parameter value
+            >
+			<L
+                <A CPNAME {VfeiName="WAFER_ID_07"} 'WAFER07'> * Command parameter name
+                <A CPVAL {SecsType="A"} > * Command parameter value
+            >
+			<L
+                <A CPNAME {VfeiName="WAFER_ID_08"} 'WAFER08'> * Command parameter name
+                <A CPVAL {SecsType="A"} > * Command parameter value
+            >
+			<L
+                <A CPNAME {VfeiName="WAFER_ID_09"} 'WAFER09'> * Command parameter name
+                <A CPVAL {SecsType="A"} > * Command parameter value
+            >
+			<L
+                <A CPNAME {VfeiName="WAFER_ID_10"} 'WAFER10'> * Command parameter name
+                <A CPVAL {SecsType="A"} > * Command parameter value
+            >
+			<L
+                <A CPNAME {VfeiName="WAFER_ID_11"} 'WAFER11'> * Command parameter name
+                <A CPVAL {SecsType="A"} > * Command parameter value
+            >
+			<L
+                <A CPNAME {VfeiName="WAFER_ID_12"} 'WAFER12'> * Command parameter name
+                <A CPVAL {SecsType="A"} > * Command parameter value
+            >
+			<L
+                <A CPNAME {VfeiName="WAFER_ID_13"} 'WAFER13'> * Command parameter name
+                <A CPVAL {SecsType="A"} > * Command parameter value
+            >
+			<L
+                <A CPNAME {VfeiName="WAFER_ID_14"} 'WAFER14'> * Command parameter name
+                <A CPVAL {SecsType="A"} > * Command parameter value
+            >
+			<L
+                <A CPNAME {VfeiName="WAFER_ID_15"} 'WAFER15'> * Command parameter name
+                <A CPVAL {SecsType="A"} > * Command parameter value
+            >
+			<L
+                <A CPNAME {VfeiName="WAFER_ID_16"} 'WAFER16'> * Command parameter name
+                <A CPVAL {SecsType="A"} > * Command parameter value
+            >
+			<L
+                <A CPNAME {VfeiName="WAFER_ID_17"} 'WAFER17'> * Command parameter name
+                <A CPVAL {SecsType="A"} > * Command parameter value
+            >
+			<L
+                <A CPNAME {VfeiName="WAFER_ID_18"} 'WAFER18'> * Command parameter name
+                <A CPVAL {SecsType="A"} > * Command parameter value
+            >
+			<L
+                <A CPNAME {VfeiName="WAFER_ID_19"} 'WAFER19'> * Command parameter name
+                <A CPVAL {SecsType="A"} > * Command parameter value
+            >
+			<L
+                <A CPNAME {VfeiName="WAFER_ID_20"} 'WAFER20'> * Command parameter name
+                <A CPVAL {SecsType="A"} > * Command parameter value
+            >
+			<L
+                <A CPNAME {VfeiName="WAFER_ID_21"} 'WAFER21'> * Command parameter name
+                <A CPVAL {SecsType="A"} > * Command parameter value
+            >
+			<L
+                <A CPNAME {VfeiName="WAFER_ID_22"} 'WAFER22'> * Command parameter name
+                <A CPVAL {SecsType="A"} > * Command parameter value
+            >
+			<L
+                <A CPNAME {VfeiName="WAFER_ID_23"} 'WAFER23'> * Command parameter name
+                <A CPVAL {SecsType="A"} > * Command parameter value
+            >
+			<L
+                <A CPNAME {VfeiName="WAFER_ID_24"} 'WAFER24'> * Command parameter name
+                <A CPVAL {SecsType="A"} > * Command parameter value
+            >
+			<L
+                <A CPNAME {VfeiName="WAFER_ID_25"} 'WAFER25'> * Command parameter name
+                <A CPVAL {SecsType="A"} > * Command parameter value
+            >
+        >
+    >
+	<L
+        <V RCMD {VfeiName="START" SxFy="S2F41"} 'START'> * Resumes processing from the point where the process was paused.
+        <L
+            <L
+                <A CPNAME {VfeiName="CASSETTE_ID"} 'CSTID'> * Command parameter name
+                <A CPVAL {SecsType="A"} > * Command parameter value
+            >
+        >
+    >
+    <L
+        <V RCMD {VfeiName="STOP" SxFy="S2F41"} 'STOP'> * Resumes processing from the point where the process was paused.
+        <L
+            <L
+                <A CPNAME {VfeiName="CASSETTE_ID"} 'CSTID'> * Command parameter name
+                <A CPVAL {SecsType="A"} > * Command parameter value
+            >
+        >
+    >
+    <L
+        <V RCMD {VfeiName="RESUME" SxFy="S2F41"} 'RESUME'> * Resumes processing from the point where the process was paused.
+        <L
+        >
+    >
+    <L
+        <V RCMD {VfeiName="ABORT" SxFy="S2F41"} 'ABORT'> * Command to terminate the current cycle prior to its completion. Abort has the intent of immediately stopping the process and is used because of abnormal conditions. Abort makes no guarantee about the subsequent condition of material
+        <L
+        >
+    >
+
+>.
+
+SECSVALUE_TO_VFEITEXTVALUE_VARIABLES:
+<L
+	<L {VfeiName="CONTROL_STATE"}
+		<V {VfeiValue="OFFLINE"} '1'> * Offline/Eq.Offline
+		<V {VfeiValue="OFFLINE"} '2'> * Offline/Attempt Online
+		<V {VfeiValue="OFFLINE"} '3'> * Offline/Host Offline
+		<V {VfeiValue="LOCAL"}   '4'> * Online/Local
+		<V {VfeiValue="REMOTE"}  '5'> * Online/Remote
+	>
+    <L {VfeiName="PROCESS_STATE"}
+        <V {VfeiValue="INIT"} 1>
+        <V {VfeiValue="IDLE"} 2>
+        <V {VfeiValue="SETUP"} 3>
+        <V {VfeiValue="READY"} 4>
+        <V {VfeiValue="EXECUTING"} 5>
+        <V {VfeiValue="EXECUTING"} 6>
+        <V {VfeiValue="PROCESSING_ACTIVE"} 7>
+        <V {VfeiValue="EXECUTING"} 8>
+        <V {VfeiValue="PAUSE"} 9>
+    >
+>.
+
+FORMATTED_RECIPES:
+<L
+>.
+
+OVERWRITTEN_SECS_STANDARD_MESSAGES:
+<L
+    <A 'D: S1F2 * On line data' > * overwritten SECS standard messag
+    <A 'CR: S1F13 W  * Establish communications request' > * overwritten SECS standard message
+  	<A 'CRA: S1F14  * Establish communications request acknowledge' > * overwritten SECS standard message
+
+//    <L PP-SELECT
+//        <A REQUEST {CheckAck="true" SecsItemsToCheck="HCACK" PutSecsReplyToVfeiReply="true"} 'PP-SELECT: S2F41 W * PP-SELECT'>
+//    >
+//    <L PP-SELECT-EDIT
+//        <A REQUEST {CheckAck="true" SecsItemsToCheck="HCACK" PutSecsReplyToVfeiReply="true"} 'PP-SELECT-EDIT: S2F41 W * PP-SELECT-EDIT'>
+//    >
+//    <L PP-SELECT-ID
+//        <A REQUEST {CheckAck="true" SecsItemsToCheck="HCACK" PutSecsReplyToVfeiReply="true"} 'PP-SELECT-ID: S2F41 W * PP-SELECT-ID'>
+//    >
+>.
+
+PREDEFINED_FORMATTED_STATUS_LISTS:
+<L
+>.
+
+PREDEFINED_UNIQUE_REPORT_ID_REPORTS:
+<L
+>.
+
+PREDEFINED_UNIQUE_CEID_REPORTS:
+<L
+>.
+
+POLLING_EVENT_DEFINITIONS:
+<L
+>.
+
+TRACE_DEFINITIONS:
+<L
+>.

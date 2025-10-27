@@ -1,0 +1,1287 @@
+ECS: S2F15
+<L
+
+>
+.
+
+
+DR_CLEAR: S2F33 W
+<L
+  <V DATAID 1 >
+  <L
+  >
+>
+.
+
+ER_ENABLE_SEP: S2F37 W  *  Enable-disable separate event report
+<L [2]
+   <Boolean True >
+   <L [42]
+  >
+>.
+
+ER_DISABLE: S2F37 W  *  Enable-disable event report
+<L
+  <Boolean false >   *  Collection event enable-disable code
+  <L                 *  CollectionEventIdList
+  >
+>
+.
+ER_ENABLE: S2F37 W  *  Enable-disable event report
+<L
+  <Boolean true >   *  Collection event enable-disable code
+  <L                *  CollectionEventIdList
+  >
+>
+.
+
+EAS_ENABLE: S5F3 W  *  Enables alarm send
+<L
+  <V ALED 128 >     *  Alarm enable-disable code, 1=enable, 0=disable
+  <V ALID    >      *  Alarm identification
+>
+.
+
+EAS_DISABLE: S5F3 W  *  Disables alarm send
+<L
+  <V ALED 00 >       *  Alarm enable-disable code, 1=enable, 0=disable
+  <V ALID    >       *  Alarm identification
+>
+.
+
+LER_CLEAR: S2F35 W * Delete all Event Report Links
+<L
+  <V DATAID 2>
+  <L
+  >
+>
+.
+
+
+
+DR_INIT: S2F33 W * Define reports
+< L[2]
+   < U4 1 >
+   < L
+        < L[2]
+            < V RPTID 4000 >
+            < L[1]
+               < V SVID 301 > * ControlState (1=off-line/eq off-line 2=off/seek on 3=off/host off 4=on/local 5=on/remote)
+            >
+        >
+
+        < L[2]
+            < V RPTID 4001 >
+            < L[1]
+               < V SVID 300 > * ControlMode (0=Local  1=Remote (aka E5-95 ControlState 2nd definition))
+            >
+        >
+
+        < L[2]
+            < V RPTID 4002 >
+            < L[1]
+               < V SVID 300 > * ControlMode (0=Local  1=Remote (aka E5-95 ControlState 2nd definition))
+            >
+        >
+
+        < L[2]
+            < V RPTID 4005 >
+            < L[6]
+               < V SVID 5510 > * PM1_WaferOnChuck (Wafer is on chuck or not in process module 1 Values: -1=unknown; 0=not existing; 1=existing)
+               < V SVID 5511 > * PM1_SourceLoadlock (Defines the loadlock where the actual wafer in process module 1 came from Values: 0=no wafer on the way; 1=loadlock 1; 2=loadlock 2)
+               < V SVID 5512 > * PM1_SourceSlot (Defines the slot of the loadlock where the actual wafer in process module 1 came from Values: 0=no wafer on the way; 1- 25=slot number)
+               < V SVID 7510 > * PM2_WaferOnChuck (Wafer is on chuck or not in process module 2 Values: -1=unknown; 0=not existing; 1=existing)
+               < V SVID 7511 > * PM2_SourceLoadlock (Defines the loadlock where the actual wafer in process module 2 came from Values: 0=no wafer on the way; 1=loadlock 1; 2=loadlock 2)
+               < V SVID 7512 > * PM2_SourceSlot (Defines the slot of the loadlock where the actual wafer in process module 2 came from Values: 0=no wafer on the way; 1- 25=slot number)
+            >
+        >
+
+        < L[2]
+            < V RPTID 4006 >
+            < L[6]
+               < V SVID 5510 > * PM1_WaferOnChuck (Wafer is on chuck or not in process module 1 Values: -1=unknown; 0=not existing; 1=existing)
+               < V SVID 5511 > * PM1_SourceLoadlock (Defines the loadlock where the actual wafer in process module 1 came from Values: 0=no wafer on the way; 1=loadlock 1; 2=loadlock 2)
+               < V SVID 5512 > * PM1_SourceSlot (Defines the slot of the loadlock where the actual wafer in process module 1 came from Values: 0=no wafer on the way; 1- 25=slot number)
+               < V SVID 7510 > * PM2_WaferOnChuck (Wafer is on chuck or not in process module 2 Values: -1=unknown; 0=not existing; 1=existing)
+               < V SVID 7511 > * PM2_SourceLoadlock (Defines the loadlock where the actual wafer in process module 2 came from Values: 0=no wafer on the way; 1=loadlock 1; 2=loadlock 2)
+               < V SVID 7512 > * PM2_SourceSlot (Defines the slot of the loadlock where the actual wafer in process module 2 came from Values: 0=no wafer on the way; 1- 25=slot number)
+            >
+        >
+
+        < L[2]
+            < V RPTID 4047 >
+            < L[1]
+               < V SVID 810 > *  1 power-on, 2 idle, 3 idle-load, 4 job active , 5 paused, 6 error
+            >
+        >
+
+        < L[2]
+            < V RPTID 4048 >
+            < L[1]
+               < V SVID 810 > *  1 power-on, 2 idle, 3 idle-load, 4 job active , 5 paused, 6 error
+            >
+        >
+
+        < L[2]
+            < V RPTID 4049 >
+            < L[1]
+               < V SVID 810 > *  1 power-on, 2 idle, 3 idle-load, 4 job active , 5 paused, 6 error
+            >
+        >
+
+        < L[2]
+            < V RPTID 4050 >
+            < L[1]
+               < V SVID 810 > *  1 power-on, 2 idle, 3 idle-load, 4 job active , 5 paused, 6 error
+            >
+        >
+        < L[2]
+            < V RPTID 6101 >
+            < L[1]
+               < V SVID 4001 > * Gate to loadlock 1 opened or closed
+            >
+        >
+
+        < L[2]
+            < V RPTID 6201 >
+            < L[1]
+               < V SVID 6001 > * Gate to loadlock 2 opened or closed
+            >
+        >
+        < L[2]
+            < V RPTID 6030 >
+            < L[53]
+               < V SVID 4101 > * LL1_Slot1 (Slot 1 of loadlock  1 Values: -1=unknown; 0=not detected; 1=detected)
+               < V SVID 4102 > * LL1_Slot2 (Slot 1 of loadlock  1 Values: -1=unknown; 0=not detected; 1=detected)
+               < V SVID 4103 > * LL1_Slot3 (Slot 1 of loadlock  1 Values: -1=unknown; 0=not detected; 1=detected)
+               < V SVID 4104 > * LL1_Slot4 (Slot 1 of loadlock  1 Values: -1=unknown; 0=not detected; 1=detected)
+               < V SVID 4105 > * LL1_Slot5 (Slot 1 of loadlock  1 Values: -1=unknown; 0=not detected; 1=detected)
+               < V SVID 4106 > * LL1_Slot6 (Slot 1 of loadlock  1 Values: -1=unknown; 0=not detected; 1=detected)
+               < V SVID 4107 > * LL1_Slot7 (Slot 1 of loadlock  1 Values: -1=unknown; 0=not detected; 1=detected)
+               < V SVID 4108 > * LL1_Slot8 (Slot 1 of loadlock  1 Values: -1=unknown; 0=not detected; 1=detected)
+               < V SVID 4109 > * LL1_Slot9 (Slot 1 of loadlock  1 Values: -1=unknown; 0=not detected; 1=detected)
+               < V SVID 4110 > * LL1_Slot10 (Slot 1 of loadlock  1 Values: -1=unknown; 0=not detected; 1=detected)
+               < V SVID 4111 > * LL1_Slot11 (Slot 1 of loadlock  1 Values: -1=unknown; 0=not detected; 1=detected)
+               < V SVID 4112 > * LL1_Slot12 (Slot 1 of loadlock  1 Values: -1=unknown; 0=not detected; 1=detected)
+               < V SVID 4113 > * LL1_Slot13 (Slot 1 of loadlock  1 Values: -1=unknown; 0=not detected; 1=detected)
+               < V SVID 4114 > * LL1_Slot14 (Slot 1 of loadlock  1 Values: -1=unknown; 0=not detected; 1=detected)
+               < V SVID 4115 > * LL1_Slot15 (Slot 1 of loadlock  1 Values: -1=unknown; 0=not detected; 1=detected)
+               < V SVID 4116 > * LL1_Slot16 (Slot 1 of loadlock  1 Values: -1=unknown; 0=not detected; 1=detected)
+               < V SVID 4117 > * LL1_Slot17 (Slot 1 of loadlock  1 Values: -1=unknown; 0=not detected; 1=detected)
+               < V SVID 4118 > * LL1_Slot18 (Slot 1 of loadlock  1 Values: -1=unknown; 0=not detected; 1=detected)
+               < V SVID 4119 > * LL1_Slot19 (Slot 1 of loadlock  1 Values: -1=unknown; 0=not detected; 1=detected)
+               < V SVID 4120 > * LL1_Slot20 (Slot 1 of loadlock  1 Values: -1=unknown; 0=not detected; 1=detected)
+               < V SVID 4121 > * LL1_Slot21 (Slot 1 of loadlock  1 Values: -1=unknown; 0=not detected; 1=detected)
+               < V SVID 4122 > * LL1_Slot22 (Slot 1 of loadlock  1 Values: -1=unknown; 0=not detected; 1=detected)
+               < V SVID 4123 > * LL1_Slot23 (Slot 1 of loadlock  1 Values: -1=unknown; 0=not detected; 1=detected)
+               < V SVID 4124 > * LL1_Slot24 (Slot 1 of loadlock  1 Values: -1=unknown; 0=not detected; 1=detected)
+               < V SVID 4125 > * LL1_Slot25 (Slot 1 of loadlock  1 Values: -1=unknown; 0=not detected; 1=detected)
+               < V SVID 5130 > * TM_WaferOnPaddle (Actual wafer presence on the robot  arm paddle)
+               < V SVID 5630 > * PM1_WaferPresence (Wafer is in on the chuck in process module 1  Values: -1=unknown; 0=not existing; 1=existing)
+               < V SVID 6101 > * LL2_Slot1 (Slot 2 of loadlock  1 Values: -1=unknown; 0=not detected; 1=detected)
+               < V SVID 6102 > * LL2_Slot2 (Slot 2 of loadlock  1 Values: -1=unknown; 0=not detected; 1=detected)
+               < V SVID 6103 > * LL2_Slot3 (Slot 2 of loadlock  1 Values: -1=unknown; 0=not detected; 1=detected)
+               < V SVID 6104 > * LL2_Slot4 (Slot 2 of loadlock  1 Values: -1=unknown; 0=not detected; 1=detected)
+               < V SVID 6105 > * LL2_Slot5 (Slot 2 of loadlock  1 Values: -1=unknown; 0=not detected; 1=detected)
+               < V SVID 6106 > * LL2_Slot6 (Slot 2 of loadlock  1 Values: -1=unknown; 0=not detected; 1=detected)
+               < V SVID 6107 > * LL2_Slot7 (Slot 2 of loadlock  1 Values: -1=unknown; 0=not detected; 1=detected)
+               < V SVID 6108 > * LL2_Slot8 (Slot 2 of loadlock  1 Values: -1=unknown; 0=not detected; 1=detected)
+               < V SVID 6109 > * LL2_Slot9 (Slot 2 of loadlock  1 Values: -1=unknown; 0=not detected; 1=detected)
+               < V SVID 6110 > * LL2_Slot10 (Slot 2 of loadlock  1 Values: -1=unknown; 0=not detected; 1=detected)
+               < V SVID 6111 > * LL2_Slot11 (Slot 2 of loadlock  1 Values: -1=unknown; 0=not detected; 1=detected)
+               < V SVID 6112 > * LL2_Slot12 (Slot 2 of loadlock  1 Values: -1=unknown; 0=not detected; 1=detected)
+               < V SVID 6113 > * LL2_Slot13 (Slot 2 of loadlock  1 Values: -1=unknown; 0=not detected; 1=detected)
+               < V SVID 6114 > * LL2_Slot14 (Slot 2 of loadlock  1 Values: -1=unknown; 0=not detected; 1=detected)
+               < V SVID 6115 > * LL2_Slot15 (Slot 2 of loadlock  1 Values: -1=unknown; 0=not detected; 1=detected)
+               < V SVID 6116 > * LL2_Slot16 (Slot 2 of loadlock  1 Values: -1=unknown; 0=not detected; 1=detected)
+               < V SVID 6117 > * LL2_Slot17 (Slot 2 of loadlock  1 Values: -1=unknown; 0=not detected; 1=detected)
+               < V SVID 6118 > * LL2_Slot18 (Slot 2 of loadlock  1 Values: -1=unknown; 0=not detected; 1=detected)
+               < V SVID 6119 > * LL2_Slot19 (Slot 2 of loadlock  1 Values: -1=unknown; 0=not detected; 1=detected)
+               < V SVID 6120 > * LL2_Slot20 (Slot 2 of loadlock  1 Values: -1=unknown; 0=not detected; 1=detected)
+               < V SVID 6121 > * LL2_Slot21 (Slot 2 of loadlock  1 Values: -1=unknown; 0=not detected; 1=detected)
+               < V SVID 6122 > * LL2_Slot22 (Slot 2 of loadlock  1 Values: -1=unknown; 0=not detected; 1=detected)
+               < V SVID 6123 > * LL2_Slot23 (Slot 2 of loadlock  1 Values: -1=unknown; 0=not detected; 1=detected)
+               < V SVID 6124 > * LL2_Slot24 (Slot 2 of loadlock  1 Values: -1=unknown; 0=not detected; 1=detected)
+               < V SVID 6125 > * LL2_Slot25 (Slot 2 of loadlock  1 Values: -1=unknown; 0=not detected; 1=detected)
+               < V SVID 7630 > * PM2_WaferPresence (Wafer is in on the chuck in process module 2  Values: -1=unknown; 0=not existing; 1=existing)
+            >
+        >
+
+        < L[2]
+            < V RPTID 6050 >
+            < L[1]
+               < V SVID 3310 > * Barcode1_ScanState (Actual state of the barcode reader Values: -2=read error; 0=not reading; 1=reading)
+            >
+        >
+        < L[2]
+            < V RPTID 6071 >
+            < L[1]
+               < V SVID 3501 > * PM1_is_online (Shows if process module 1 is reachable for processing Values: FALSE=Offline; TRUE=Online)
+            >
+        >
+
+        < L[2]
+            < V RPTID 6072 >
+            < L[1]
+               < V SVID 3502 > * PM2_is_online (Shows if process module 2 is reachable for processing Values: FALSE=Offline; TRUE=Online)
+            >
+        >
+
+        < L[2]
+            < V RPTID 6102 >
+            < L[1]
+               < V SVID 4002 > * LL1_StateDoor (Loadlock 1 door position Values: 0=opened; 1=closed)
+            >
+        >
+
+        < L[2]
+            < V RPTID 6103 >
+            < L[1]
+               < V SVID 4002 > * LL1_StateDoor (Loadlock 1 door position Values: 0=opened; 1=closed)
+            >
+        >
+
+        < L[2]
+            < V RPTID 6107 >
+            < L[1]
+               < V SVID 4007 > * LL1_Pressure_Atm (Atmosphere in loadlock 1 Values: 0=off; 1=on)
+            >
+        >
+        < L[2]
+            < V RPTID 6110 >
+            < L[1]
+               < V SVID 4010 > * LL1_StateLoad (Loading state of the loadlock 1 (mapping + vacuum) Values: -2=error; -1=loading; 0=not loaded; 1=loaded)
+            >
+        >
+
+        < L[2]
+            < V RPTID 6111 >
+            < L[1]
+               < V SVID 4010 > * LL1_StateLoad (Loading state of the loadlock 1 (mapping + vacuum) Values: -2=error; -1=loading; 0=not loaded; 1=loaded)
+            >
+        >
+
+        < L[2]
+            < V RPTID 6113 >
+            < L[1]
+               < V SVID 4013 > * LL1_StateUnload (Unloading state of the loadlock 1 (venting loadlock + moving to unload position) Values: -2=error; -1=unloading; 0=not unloaded; 1=unloaded)
+            >
+        >
+
+        < L[2]
+            < V RPTID 6114 >
+            < L[1]
+               < V SVID 4013 > * LL1_StateUnload (Unloading state of the loadlock 1 (venting loadlock + moving to unload position) Values: -2=error; -1=unloading; 0=not unloaded; 1=unloaded)
+            >
+        >
+
+        < L[2]
+            < V RPTID 6116 >
+            < L[1]
+               < V SVID 4016 > * LL1_StateMapped (Mapping state of the loadlock 1 Values: -2=error; -1=mapping; 0=not mapped; 1=mapped)
+            >
+        >
+
+        < L[2]
+            < V RPTID 6147 >
+            < L[1]
+               < V SVID 3321 > * LL1_JobState (Process state for the job of loadlock 1, values similar to variable 810 “ProcessState” (see Process State Model))
+            >
+        >
+
+        < L[2]
+            < V RPTID 6148 >
+            < L[1]
+               < V SVID 3321 > * LL1_JobState (Process state for the job of loadlock 1, values similar to variable 810 “ProcessState” (see Process State Model))
+            >
+        >
+
+        < L[2]
+            < V RPTID 6149 >
+            < L[1]
+               < V SVID 3321 > * LL1_JobState (Process state for the job of loadlock 1, values similar to variable 810 “ProcessState” (see Process State Model))
+            >
+        >
+
+        < L[2]
+            < V RPTID 6150 >
+            < L[1]
+               < V SVID 3321 > * LL1_JobState (Process state for the job of loadlock 1, values similar to variable 810 “ProcessState” (see Process State Model))
+            >
+        >
+
+        < L[2]
+            < V RPTID 6151 >
+            < L[1]
+               < V SVID 4100 > * LL1_CassettePosition (Number of the cassette slot in front of the handler arm or other defined position in loadlock 1 Values: -1=unknown; 1  25=slot number)
+            >
+        >
+
+        < L[2]
+            < V RPTID 6152 >
+            < L[1]
+               < V SVID 4100 > * LL1_CassettePosition (Number of the cassette slot in front of the handler arm or other defined position in loadlock 1 Values: -1=unknown; 1  25=slot number)
+            >
+        >
+
+        < L[2]
+            < V RPTID 6153 >
+            < L[1]
+               < V SVID 4126 > * LL1_Set_LotID (LotID, which was set for loadlock 1)
+            >
+        >
+
+        < L[2]
+            < V RPTID 6202 >
+            < L[1]
+               < V SVID 6002 > * LL2_StateDoor (Loadlock 2 door position Values: 0=opened; 1=closed)
+            >
+        >
+
+        < L[2]
+            < V RPTID 6203 >
+            < L[1]
+               < V SVID 6002 > * LL2_StateDoor (Loadlock 2 door position Values: 0=opened; 1=closed)
+            >
+        >
+        < L[2]
+            < V RPTID 6210 >
+            < L[1]
+               < V SVID 6010 > * LL2_StateLoad (Loading state of the loadlock 2 (mapping + vacuum) Values: -2=error; -1=loading; 0=not loaded; 1=loaded)
+            >
+        >
+
+        < L[2]
+            < V RPTID 6211 >
+            < L[1]
+               < V SVID 6010 > * LL2_StateLoad (Loading state of the loadlock 2 (mapping + vacuum) Values: -2=error; -1=loading; 0=not loaded; 1=loaded)
+            >
+        >
+
+        < L[2]
+            < V RPTID 6213 >
+            < L[1]
+               < V SVID 6013 > * LL2_StateUnload (Unloading state of the loadlock 2 (venting loadlock + moving to unload position) Values: -2=error; -1=unloading; 0=not unloaded; 1=unloaded)
+            >
+        >
+
+        < L[2]
+            < V RPTID 6214 >
+            < L[1]
+               < V SVID 6013 > * LL2_StateUnload (Unloading state of the loadlock 2 (venting loadlock + moving to unload position) Values: -2=error; -1=unloading; 0=not unloaded; 1=unloaded)
+            >
+        >
+
+        < L[2]
+            < V RPTID 6216 >
+            < L[1]
+               < V SVID 6016 > * LL2_StateMapped (Mapping state of the loadlock 2 Values: -2=error; -1=mapping; 0=not mapped; 1=mapped)
+            >
+        >
+        < L[2]
+            < V RPTID 6247 >
+            < L[1]
+               < V SVID 3322 > * LL2_JobState (Process state for the job of loadlock 2, values similar to variable 810 “ProcessState” (see Process State Model))
+            >
+        >
+
+        < L[2]
+            < V RPTID 6248 >
+            < L[1]
+               < V SVID 3322 > * LL2_JobState (Process state for the job of loadlock 2, values similar to variable 810 “ProcessState” (see Process State Model))
+            >
+        >
+
+        < L[2]
+            < V RPTID 6249 >
+            < L[1]
+               < V SVID 3322 > * LL2_JobState (Process state for the job of loadlock 2, values similar to variable 810 “ProcessState” (see Process State Model))
+            >
+        >
+
+        < L[2]
+            < V RPTID 6250 >
+            < L[1]
+               < V SVID 3322 > * LL2_JobState (Process state for the job of loadlock 2, values similar to variable 810 “ProcessState” (see Process State Model))
+            >
+        >
+
+        < L[2]
+            < V RPTID 6251 >
+            < L[1]
+               < V SVID 6100 > * LL2_CassettePosition (Number of the cassette slot in front of the handler arm or other defined position in loadlock 2)
+            >
+        >
+
+        < L[2]
+            < V RPTID 6252 >
+            < L[1]
+               < V SVID 6100 > * LL2_CassettePosition (Number of the cassette slot in front of the handler arm or other defined position in loadlock 2)
+            >
+        >
+
+        < L[2]
+            < V RPTID 6253 >
+            < L[1]
+               < V SVID 6126 > * LL2_Set_LotID (LotID, which was set for loadlock 2)
+            >
+        >
+        < L[2]
+            < V RPTID 6321 >
+            < L[1]
+               < V SVID 5801 > * PM1_Recipe_State (Recipe state of process module 1 values: -2=error; 0=no recipe running; 1=recipe running)
+            >
+        >
+
+        < L[2]
+            < V RPTID 6322 >
+            < L[1]
+               < V SVID 5801 > * PM1_Recipe_State (Recipe state of process module 1 values: -2=error; 0=no recipe running; 1=recipe running)
+            >
+        >
+
+        < L[2]
+            < V RPTID 6323 >
+            < L[1]
+               < V SVID 5801 > * PM1_Recipe_State (Recipe state of process module 1 values: -2=error; 0=no recipe running; 1=recipe running)
+            >
+        >
+
+        < L[2]
+            < V RPTID 6354 >
+            < L[1]
+               < V SVID 5801 > * PM1_Recipe_State (Recipe state of process module 1 values: -2=error; 0=no recipe running; 1=recipe running)
+            >
+        >
+        < L[2]
+            < V RPTID 6421 >
+            < L[1]
+               < V SVID 7801 > * PM2_Recipe_State (Recipe state of process module 2 values: -2=error; 0=no recipe running; 1=recipe running)
+            >
+        >
+
+        < L[2]
+            < V RPTID 6422 >
+            < L[1]
+               < V SVID 7801 > * PM2_Recipe_State (Recipe state of process module 2 values: -2=error; 0=no recipe running; 1=recipe running)
+            >
+        >
+
+        < L[2]
+            < V RPTID 6423 >
+            < L[1]
+               < V SVID 7801 > * PM2_Recipe_State (Recipe state of process module 2 values: -2=error; 0=no recipe running; 1=recipe running)
+            >
+        >
+
+        < L[2]
+            < V RPTID 6454 >
+            < L[1]
+               < V SVID 7801 > * PM2_Recipe_State (Recipe state of process module 2 values: -2=error; 0=no recipe running; 1=recipe running)
+            >
+        >
+
+          < L[2]
+                < V RPTID 6119 >
+                < L[1]
+                   < V SVID 4019 > * LL1_PumpMode Pumping mode of loadlock 1 Values: 0=pumps off; 2=evacuating;  3=venting; 4=standby
+                >
+        >
+
+        < L[2]
+            < V RPTID 6219 >
+            < L[1]
+               < V SVID 6019 > * LL2_PumpMode Pumping mode of loadlock 2 Values: 0=pumps off; 2=evacuating;  3=venting; 4=standby
+            >
+        >
+        < L[2]
+            < V RPTID 6021 >
+            < L[1]
+               < V SVID 3301 > * Handler_ProcessStateChange
+            >
+        >
+    >
+ >.
+
+LER_INIT: S2F35 W * Link Event reports
+< L[2]
+   < U4 2 >
+    < L
+         < L[2]
+            < V CEID 4000 > * Control State changed to OFF-LINE
+            < L[1]
+               < V RPTID 4000 >
+             >
+          >
+         < L[2]
+            < V CEID 4001 > * Control State changed to LOCAL
+            < L[1]
+               < V RPTID 4001 >
+             >
+          >
+         < L[2]
+            < V CEID 4002 > * Control State changed to REMOTE
+            < L[1]
+               < V RPTID 4002 >
+             >
+          >
+         < L[2]
+            < V CEID 4005 > * Wafer arrived on the chuck during process transport
+            < L[1]
+               < V RPTID 4005 >
+             >
+          >
+         < L[2]
+            < V CEID 4006 > * Wafer removed from chuck during process transport
+            < L[1]
+               < V RPTID 4006 >
+             >
+          >
+         < L[2]
+            < V CEID 4030 > * Process Program Change
+            < L >
+          >
+         < L[2]
+            < V CEID 4035 > * Process Program Invalid
+            < L >
+         >
+         < L[2]
+            < V CEID 4040 > * Process Program Selected
+             < L >
+          >
+
+        < L[2]
+            < V CEID 4047 > * Process Program Selected
+            < L[1]
+               < V RPTID 4047 >
+             >
+        >
+        < L[2]
+            < V CEID 4048 > * Process Program Selected
+                < L[1]
+                   < V RPTID 4048 >
+                 >
+        >
+        < L[2]
+            < V CEID 4049 > * Process Program Selected
+                < L[1]
+                   < V RPTID 4049 >
+                 >
+        >
+          < L[2]
+              < V CEID 4050 > * Process Program Selected
+              < L[1]
+                 < V RPTID 4050 >
+               >
+            >
+         < L[2]
+            < V CEID 4091 > * Stream 15 Execution Recipe - New
+            < L >
+          >
+         < L[2]
+            < V CEID 4093 > * Stream 15 Execution Recipe - Change
+            < L >
+          >
+         < L[2]
+            < V CEID 4120 > * Upload of Process Program failed
+            < L >
+          >
+         < L[2]
+            < V CEID 4125 > * Upload of Process Program succeeded
+            < L >
+          >
+         < L[2]
+            < V CEID 4130 > * Conversation timeout during PP Upload
+           < L >
+          >
+         < L[2]
+            < V CEID 6030 > * Wafer presence in loadlock, process module, aligner or paddle changed
+            < L[1]
+               < V RPTID 6030 >
+             >
+          >
+         < L[2]
+            < V CEID 6050 > * State of the wafer ID reader changed
+            < L[1]
+               < V RPTID 6050 >
+             >
+          >
+         < L[2]
+            < V CEID 6051 > * Wafer ID reader finished successfully
+            < L >
+          >
+         < L[2]
+            < V CEID 6052 > * Wafer ID reader finished with error
+            < L >
+          >
+         < L[2]
+            < V CEID 6071 > * Online state of process module 1 changed
+            < L[1]
+               < V RPTID 6071 >
+             >
+          >
+         < L[2]
+            < V CEID 6072 > * Online state of process module 2 changed
+            < L[1]
+               < V RPTID 6072 >
+             >
+          >
+
+         < L[2]
+            < V CEID 6102 > * Door of loadlock 1 has been opened
+            < L[1]
+               < V RPTID 6102 >
+             >
+          >
+         < L[2]
+            < V CEID 6103 > * Door of loadlock 1 has been closed
+            < L[1]
+               < V RPTID 6103 >
+             >
+          >
+         < L[2]
+            < V CEID 6107 > * Pressure in loadlock 1 received to atmosphere or left atmosphere state
+            < L[1]
+               < V RPTID 6107 >
+             >
+          >
+         < L[2]
+            < V CEID 6110 > * Loading of loadlock 1 has been started
+            < L[1]
+               < V RPTID 6110 >
+             >
+          >
+         < L[2]
+            < V CEID 6111 > * Loading of loadlock 1 has been finished
+            < L[1]
+               < V RPTID 6111 >
+             >
+          >
+         < L[2]
+            < V CEID 6113 > * Unloading of loadlock 1 started
+            < L[1]
+               < V RPTID 6113 >
+             >
+          >
+         < L[2]
+            < V CEID 6114 > * Unloading of loadlock 1 finished
+            < L[1]
+               < V RPTID 6114 >
+             >
+          >
+         < L[2]
+            < V CEID 6116 > * Mapping of loadlock 1 finished
+            < L[1]
+               < V RPTID 6116 >
+             >
+          >
+
+         < L[2]
+            < V CEID 6147 > * Job state of loadlock 1 has changed to JOB-ACTIVE
+            < L[1]
+               < V RPTID 6147 >
+             >
+          >
+         < L[2]
+            < V CEID 6148 > * Job of loadlock 1 completed successfully (JOB-READY)
+            < L[1]
+               < V RPTID 6148 >
+             >
+          >
+         < L[2]
+            < V CEID 6149 > * Job of loadlock 1 stopped by operator or because of an error (JOB-PAUSED, JOB- ABORT or ERROR)
+            < L[1]
+               < V RPTID 6149 >
+             >
+          >
+         < L[2]
+            < V CEID 6150 > * Job state of loadlock 1 has changed
+            < L[1]
+               < V RPTID 6150 >
+             >
+          >
+         < L[2]
+            < V CEID 6151 > * Wafer received in cassette in loadlock 1 from robot paddle
+            < L[1]
+               < V RPTID 6151 >
+             >
+          >
+         < L[2]
+            < V CEID 6152 > * Wafer removed from cassette in loadlock 1 to robot paddle
+            < L[1]
+               < V RPTID 6152 >
+             >
+          >
+         < L[2]
+            < V CEID 6153 > * Lot ID for load lock 1 was changed
+            < L[1]
+               < V RPTID 6153 >
+             >
+          >
+         < L[2]
+            < V CEID 6202 > * Door of loadlock 2 has been opened
+            < L[1]
+               < V RPTID 6202 >
+             >
+          >
+         < L[2]
+            < V CEID 6203 > * Door of loadlock 2 has been closed
+            < L[1]
+               < V RPTID 6203 >
+             >
+          >
+         < L[2]
+            < V CEID 6210 > * Loading of loadlock 2 has been started
+            < L[1]
+               < V RPTID 6210 >
+             >
+          >
+         < L[2]
+            < V CEID 6211 > * Loading of loadlock 2 has been finished
+            < L[1]
+               < V RPTID 6211 >
+             >
+          >
+         < L[2]
+            < V CEID 6213 > * Unloading of loadlock 2 started
+            < L[1]
+               < V RPTID 6213 >
+             >
+          >
+         < L[2]
+            < V CEID 6214 > * Unloading of loadlock 2 finished
+            < L[1]
+               < V RPTID 6214 >
+             >
+          >
+         < L[2]
+            < V CEID 6216 > * Mapping of loadlock 2 finished
+            < L[1]
+               < V RPTID 6216 >
+             >
+          >
+         < L[2]
+            < V CEID 6247 > * Job state of loadlock 2 has changed to JOB-ACTIVE
+            < L[1]
+               < V RPTID 6247 >
+             >
+          >
+         < L[2]
+            < V CEID 6248 > * Job of loadlock 2 completed successfully (JOB-READY)
+            < L[1]
+               < V RPTID 6248 >
+             >
+          >
+         < L[2]
+            < V CEID 6249 > * Job of loadlock 2 stopped by operator or because of an error (JOB-PAUSED, JOB- ABORT or ERROR)
+            < L[1]
+               < V RPTID 6249 >
+             >
+          >
+         < L[2]
+            < V CEID 6250 > * Job state of loadlock 2 has changed
+            < L[1]
+               < V RPTID 6250 >
+             >
+          >
+         < L[2]
+            < V CEID 6251 > * Wafer received in cassette in loadlock 2 from robot paddle
+            < L[1]
+               < V RPTID 6251 >
+             >
+          >
+         < L[2]
+            < V CEID 6252 > * Wafer removed from cassette in loadlock 2 to robot paddle
+            < L[1]
+               < V RPTID 6252 >
+             >
+          >
+         < L[2]
+            < V CEID 6253 > * Lot ID for loadlock 2 was changed
+            < L[1]
+               < V RPTID 6253 >
+             >
+          >
+         < L[2]
+            < V CEID 6321 > * Recipe in process module 1 started
+            < L[1]
+               < V RPTID 6321 >
+             >
+          >
+         < L[2]
+            < V CEID 6322 > * Recipe in process module 1 finished successfully
+            < L[1]
+               < V RPTID 6322 >
+             >
+          >
+         < L[2]
+            < V CEID 6323 > * Recipe in process module 1 stopped with error
+            < L[1]
+               < V RPTID 6323 >
+             >
+          >
+         < L[2]
+            < V CEID 6354 > * Recipe state of process module 1 changed
+            < L[1]
+               < V RPTID 6354 >
+             >
+          >
+         < L[2]
+            < V CEID 6421 > * Recipe in process module 2 started
+            < L[1]
+               < V RPTID 6421 >
+             >
+          >
+         < L[2]
+            < V CEID 6422 > * Recipe in process module 2 finished successfully
+            < L[1]
+               < V RPTID 6422 >
+             >
+          >
+         < L[2]
+            < V CEID 6423 > * Recipe in process module 2 stopped with error
+            < L[1]
+               < V RPTID 6423 >
+             >
+          >
+         < L[2]
+            < V CEID 6454 > * Recipe state of process module 2 changed
+            < L[1]
+               < V RPTID 6454 >
+             >
+          >
+
+        < L[2]
+          < V CEID 6119 > * Pump mode of loadlock 1 changed
+          < L[1]
+             < V RPTID 6119 >
+           >
+        >
+
+        < L[2]
+            < V CEID 6219 > * Pump mode of loadlock 2 changed
+            < L[1]
+               < V RPTID 6219 >
+             >
+        >
+        < L[2]
+            < V CEID 6201 > * Pump mode of loadlock 2 changed
+            < L[1]
+               < V RPTID 6201 >
+             >
+        >
+        < L[2]
+            < V CEID 6101 > * Pump mode of loadlock 2 changed
+            < L[1]
+               < V RPTID 6101 >
+             >
+        >
+        < L[2]
+            < V CEID 6021 > * Pump mode of loadlock 2 changed
+            < L[1]
+               < V RPTID 6021 >
+             >
+        >
+
+        < L[2]
+            < V CEID 99999 > * RESET
+            < L[0]>
+        >
+    >
+ >.
+
+
+
+DATAVARIABLES:
+<L
+
+>.
+
+STATUSVARIABLES:
+<L
+                <V  SVID    {  VfeiName="ControlMode"                        VfeiType="U1"                                               }  300 > * ControlMode (0=Local  1=Remote (aka E5-95 ControlState 2nd definition))
+                <V  SVID    {  VfeiName="CONTROL_STATE"                      VfeiType="U1"       SecsValueToVfeiText="True"              }  301 > * ControlState (1=off-line/eq off-line 2=off/seek on 3=off/host off 4=on/local 5=on/remote)
+                <V  SVID    {  VfeiName="PROCESS_STATE"                      VfeiType="U1"       SecsValueToVfeiText="True"              }  810 > * ProcessState (The current processing state for the job of LL1 (see Process State Model))
+                <V  SVID    {  VfeiName="Handler_ProcessState"               VfeiType="I2"                                               }  3301 > * Process state of the handler system Values: -3=offline; 0=drives off; 2=drives on, not initialized; 3=idle, initialized; 4=running; 6=error
+                <V  SVID    {  VfeiName="Barcode1_ScanState"                 VfeiType="I2"                                               }  3310 > * Barcode1_ScanState (Actual state of the barcode reader Values: -2=read error; 0=not reading; 1=reading)
+                <V  SVID    {  VfeiName="LAST_READ_WAFER_ID"                 VfeiType="A"                                                }  3311 > * Number of the last Barcode scan
+                <V  SVID    {  VfeiName="JOB_STATE"                          VfeiType="I2"       SecsValueToVfeiText="True"              }  3321 > * LL1_JobState (Process state for the job of loadlock 1, values similar to variable 810 “ProcessState” (see Process State Model))
+                <V  SVID    {  VfeiName="JOB_STATE"                          VfeiType="I2"       SecsValueToVfeiText="True"              }  3322 > * LL2_JobState (Process state for the job of loadlock 2, values similar to variable 810 “ProcessState” (see Process State Model))
+                <V  SVID    {  VfeiName="PM1_MODE"                           VfeiType="B"        SecsValueToVfeiText="True"              }  3501 > * PM1_is_online (Shows if process module 1 is reachable for processing Values: FALSE=Offline; TRUE=Online)
+                <V  SVID    {  VfeiName="PM2_MODE"                           VfeiType="B"        SecsValueToVfeiText="True"              }  3502 > * PM2_is_online (Shows if process module 2 is reachable for processing Values: FALSE=Offline; TRUE=Online)
+                <V  SVID    {  VfeiName="LL1_State"                          VfeiType="I2"                                               }  4000 > * LL1_State (General State of loadlock 1 Values: 0=undefined; 1=Idle (vented); 2=Pumping; 3=Ready; 4=Venting; 5=Error)
+                <V  SVID    {  VfeiName="LL1_StateGate"                      VfeiType="I2"                                               }  4001 > * Position of the gate between TM and LL2 Values: -2=error; -1=moving; 0=closed; 1=opened
+                <V  SVID    {  VfeiName="LL1_StateDoor"                      VfeiType="B"                                                }  4002 > * LL1_StateDoor (Loadlock 1 door position Values: 0=opened; 1=closed)
+                <V  SVID    {  VfeiName="LL1_Pressure_Atm"                   VfeiType="B"                                                }  4007 > * LL1_Pressure_Atm (Atmosphere in loadlock 1 Values: 0=off; 1=on)
+                <V  SVID    {  VfeiName="LL1_Pressure_Vacuum"                VfeiType="B"                                                }  4008 > * LL1_Pressure_Vacuum (High vacuum in loadlock 1 Values: 0=off; 1=on)
+                <V  SVID    {  VfeiName="LL1_StateLoad"                      VfeiType="I2"                                               }  4010 > * LL1_StateLoad (Loading state of the loadlock 1 (mapping + vacuum) Values: -2=error; -1=loading; 0=not loaded; 1=loaded)
+                <V  SVID    {  VfeiName="LL1_StateUnload"                    VfeiType="I2"                                               }  4013 > * LL1_StateUnload (Unloading state of the loadlock 1 (venting loadlock + moving to unload position) Values: -2=error; -1=unloading; 0=not unloaded; 1=unloaded)
+                <V  SVID    {  VfeiName="LL1_StateMapped"                    VfeiType="I2"                                               }  4016 > * LL1_StateMapped (Mapping state of the loadlock 1 Values: -2=error; -1=mapping; 0=not mapped; 1=mapped)
+                <V  SVID    {  VfeiName="LL1_StateLeakTest"                  VfeiType="I2"                                               }  4030 > * LL1_StateLeakTest (State of the leak test process of loadlock 1 Values: 0=off; 1=running)
+                <V  SVID    {  VfeiName="CassettePosition"                   VfeiType="I2"                                               }  4100 > * LL1_CassettePosition (Number of the cassette slot in front of the handler arm or other defined position in loadlock 1 Values: -1=unknown; 1  25=slot number)
+                <V  SVID    {  VfeiName="LL1_Slot01"                          VfeiType="I2"                                               }  4101 > * Slot 1 of loadlock  1 Values: -1=unknown; 0=not detected; 1=detected
+                <V  SVID    {  VfeiName="LL1_Slot02"                          VfeiType="I2"                                               }  4102 > * Slot 1 of loadlock  1 Values: -1=unknown; 0=not detected; 1=detected
+                <V  SVID    {  VfeiName="LL1_Slot03"                          VfeiType="I2"                                               }  4103 > * Slot 1 of loadlock  1 Values: -1=unknown; 0=not detected; 1=detected
+                <V  SVID    {  VfeiName="LL1_Slot04"                          VfeiType="I2"                                               }  4104 > * Slot 1 of loadlock  1 Values: -1=unknown; 0=not detected; 1=detected
+                <V  SVID    {  VfeiName="LL1_Slot05"                          VfeiType="I2"                                               }  4105 > * Slot 1 of loadlock  1 Values: -1=unknown; 0=not detected; 1=detected
+                <V  SVID    {  VfeiName="LL1_Slot06"                          VfeiType="I2"                                               }  4106 > * Slot 1 of loadlock  1 Values: -1=unknown; 0=not detected; 1=detected
+                <V  SVID    {  VfeiName="LL1_Slot07"                          VfeiType="I2"                                               }  4107 > * Slot 1 of loadlock  1 Values: -1=unknown; 0=not detected; 1=detected
+                <V  SVID    {  VfeiName="LL1_Slot08"                          VfeiType="I2"                                               }  4108 > * Slot 1 of loadlock  1 Values: -1=unknown; 0=not detected; 1=detected
+                <V  SVID    {  VfeiName="LL1_Slot09"                          VfeiType="I2"                                               }  4109 > * Slot 1 of loadlock  1 Values: -1=unknown; 0=not detected; 1=detected
+                <V  SVID    {  VfeiName="LL1_Slot10"                          VfeiType="I2"                                               }  4110 > * Slot 1 of loadlock  1 Values: -1=unknown; 0=not detected; 1=detected
+                <V  SVID    {  VfeiName="LL1_Slot11"                          VfeiType="I2"                                               }  4111 > * Slot 1 of loadlock  1 Values: -1=unknown; 0=not detected; 1=detected
+                <V  SVID    {  VfeiName="LL1_Slot12"                          VfeiType="I2"                                               }  4112 > * Slot 1 of loadlock  1 Values: -1=unknown; 0=not detected; 1=detected
+                <V  SVID    {  VfeiName="LL1_Slot13"                          VfeiType="I2"                                               }  4113 > * Slot 1 of loadlock  1 Values: -1=unknown; 0=not detected; 1=detected
+                <V  SVID    {  VfeiName="LL1_Slot14"                          VfeiType="I2"                                               }  4114 > * Slot 1 of loadlock  1 Values: -1=unknown; 0=not detected; 1=detected
+                <V  SVID    {  VfeiName="LL1_Slot15"                          VfeiType="I2"                                               }  4115 > * Slot 1 of loadlock  1 Values: -1=unknown; 0=not detected; 1=detected
+                <V  SVID    {  VfeiName="LL1_Slot16"                          VfeiType="I2"                                               }  4116 > * Slot 1 of loadlock  1 Values: -1=unknown; 0=not detected; 1=detected
+                <V  SVID    {  VfeiName="LL1_Slot17"                          VfeiType="I2"                                               }  4117 > * Slot 1 of loadlock  1 Values: -1=unknown; 0=not detected; 1=detected
+                <V  SVID    {  VfeiName="LL1_Slot18"                          VfeiType="I2"                                               }  4118 > * Slot 1 of loadlock  1 Values: -1=unknown; 0=not detected; 1=detected
+                <V  SVID    {  VfeiName="LL1_Slot19"                          VfeiType="I2"                                               }  4119 > * Slot 1 of loadlock  1 Values: -1=unknown; 0=not detected; 1=detected
+                <V  SVID    {  VfeiName="LL1_Slot20"                          VfeiType="I2"                                               }  4120 > * Slot 1 of loadlock  1 Values: -1=unknown; 0=not detected; 1=detected
+                <V  SVID    {  VfeiName="LL1_Slot21"                          VfeiType="I2"                                               }  4121 > * Slot 1 of loadlock  1 Values: -1=unknown; 0=not detected; 1=detected
+                <V  SVID    {  VfeiName="LL1_Slot22"                          VfeiType="I2"                                               }  4122 > * Slot 1 of loadlock  1 Values: -1=unknown; 0=not detected; 1=detected
+                <V  SVID    {  VfeiName="LL1_Slot23"                          VfeiType="I2"                                               }  4123 > * Slot 1 of loadlock  1 Values: -1=unknown; 0=not detected; 1=detected
+                <V  SVID    {  VfeiName="LL1_Slot24"                          VfeiType="I2"                                               }  4124 > * Slot 1 of loadlock  1 Values: -1=unknown; 0=not detected; 1=detected
+                <V  SVID    {  VfeiName="LL1_Slot25"                          VfeiType="I2"                                               }  4125 > * Slot 1 of loadlock  1 Values: -1=unknown; 0=not detected; 1=detected
+                <V  SVID    {  VfeiName="LL1_Set_LotID"                      VfeiType="A"                                                }  4126 > * LotID, which was set for loadlock 1
+                <V  SVID    {  VfeiName="TM_StateCover"                      VfeiType="B"                                                }  5002 > * State of the cover of the transfer chamber Values: 0=opened; 1=closed
+                <V  SVID    {  VfeiName="TM_WaferOnPaddle"                   VfeiType="I2"                                               }  5130 > * Actual wafer presence on the robot  arm paddle
+                <V  SVID    {  VfeiName="PM1_StateGate"                      VfeiType="I2"                                               }  5501 > * Position of the gate between transfer chamber and process module 1 Values: -2=error; -1=switching; 0=closed; 1=opened
+                <V  SVID    {  VfeiName="PM1_StateDoorChamber"               VfeiType="B"                                                }  5502 > * State of the door of process module1 Values: 0=opened; 1=closed
+                <V  SVID    {  VfeiName="PM1_StateCoverIBS"                  VfeiType="B"                                                }  5504 > * State of the cover to the ion beam source of PM1 Values: 0=opened; 1=closed
+                <V  SVID    {  VfeiName="PM1_Pressure_Atm"                   VfeiType="B"                                                }  5507 > * Atmosphere in process module 1 Values: 0=off; 1=on
+                <V  SVID    {  VfeiName="PM1_WaferOnChuck"                   VfeiType="B"                                                }  5510 > * Wafer is on chuck or not in process module 1 Values: -1=unknown; 0=not existing; 1=existing
+                <V  SVID    {  VfeiName="PM1_SourceLoadlock"                 VfeiType="I2"                                               }  5511 > * Defines the loadlock where the actual wafer in process module 1 came from Values: 0=no wafer on the way; 1=loadlock 1; 2=loadlock 2
+                <V  SVID    {  VfeiName="PM1_SourceSlot"                     VfeiType="I2"                                               }  5512 > * Defines the slot of the loadlock where the actual wafer in process module 1 came from Values: 0=no wafer on the way; 1- 25=slot number
+                <V  SVID    {  VfeiName="PM1_WaferPresence"                  VfeiType="I2"                                               }  5630 > * Wafer is in on the chuck in process module 1  Values: -1=unknown; 0=not existing; 1=existing
+                <V  SVID    {  VfeiName="RecipeState"                        VfeiType="I2"                                               }  5801 > * Recipe state of process module 1 values: -2=error; 0=no recipe running; 1=recipe running
+                <V  SVID    {  VfeiName="LL2_StateGate"                      VfeiType="I2"                                               }  6001 > * Position of the gate between TM and LL2 Values: -2=error; -1=moving; 0=closed; 1=opened
+                <V  SVID    {  VfeiName="LL2_StateDoor"                      VfeiType="B"                                                }  6002 > * Loadlock 2 door position Values: 0=opened; 1=closed
+                <V  SVID    {  VfeiName="LL2_Pressure_Atm"                   VfeiType="B"                                                }  6007 > * Atmosphere in loadlock 2 Values: 0=off; 1=on
+                <V  SVID    {  VfeiName="LL2_Pressure_Vacuum"                VfeiType="B"                                                }  6008 > * High vacuum in loadlock 2 Values: 0=off; 1=on
+                <V  SVID    {  VfeiName="LL2_StateLoad"                      VfeiType="I2"                                               }  6010 > * Loading state of the loadlock 2 (mapping + vacuum) Values: -2=error; -1=loading; 0=not loaded; 1=loaded
+                <V  SVID    {  VfeiName="LL2_StateUnload"                    VfeiType="I2"                                               }  6013 > * Unloading state of the loadlock 2 (venting loadlock + moving to unload position) Values: -2=error; -1=unloading; 0=not unloaded; 1=unloaded
+                <V  SVID    {  VfeiName="LL2_StateMapped"                    VfeiType="I2"                                               }  6016 > * Mapping state of the loadlock 2 Values: -2=error; -1=mapping; 0=not mapped; 1=mapped
+                <V  SVID    {  VfeiName="LL2_StateLeakTest"                  VfeiType="I2"                                               }  6030 > * State of the leak test process of loadlock 2 Values: 0=off; 1=running
+                <V  SVID    {  VfeiName="CassettePosition"                   VfeiType="I2"                                               }  6100 > * Number of the cassette slot in front of the handler arm or other defined position in loadlock 2
+                <V  SVID    {  VfeiName="LL2_Slot01"                          VfeiType="I2"                                               }  6101 > * Slot 1 of loadlock   2   Values: -1=unknown; 0=not detected; 1=detected
+                <V  SVID    {  VfeiName="LL2_Slot02"                          VfeiType="I2"                                               }  6102 > * Slot 2 of loadlock   2   Values: -1=unknown; 0=not detected; 1=detected
+                <V  SVID    {  VfeiName="LL2_Slot03"                          VfeiType="I2"                                               }  6103 > * Slot 3 of loadlock   2   Values: -1=unknown; 0=not detected; 1=detected
+                <V  SVID    {  VfeiName="LL2_Slot04"                          VfeiType="I2"                                               }  6104 > * Slot 4 of loadlock   2   Values: -1=unknown; 0=not detected; 1=detected
+                <V  SVID    {  VfeiName="LL2_Slot05"                          VfeiType="I2"                                               }  6105 > * Slot 5 of loadlock   2   Values: -1=unknown; 0=not detected; 1=detected
+                <V  SVID    {  VfeiName="LL2_Slot06"                          VfeiType="I2"                                               }  6106 > * Slot 6 of loadlock   2   Values: -1=unknown; 0=not detected; 1=detected
+                <V  SVID    {  VfeiName="LL2_Slot07"                          VfeiType="I2"                                               }  6107 > * Slot 7 of loadlock   2   Values: -1=unknown; 0=not detected; 1=detected
+                <V  SVID    {  VfeiName="LL2_Slot08"                          VfeiType="I2"                                               }  6108 > * Slot 8 of loadlock   2   Values: -1=unknown; 0=not detected; 1=detected
+                <V  SVID    {  VfeiName="LL2_Slot09"                          VfeiType="I2"                                               }  6109 > * Slot 9 of loadlock   2   Values: -1=unknown; 0=not detected; 1=detected
+                <V  SVID    {  VfeiName="LL2_Slot10"                          VfeiType="I2"                                               }  6110 > * Slot 10 of loadlock  2   Values: -1=unknown; 0=not detected; 1=detected
+                <V  SVID    {  VfeiName="LL2_Slot11"                          VfeiType="I2"                                               }  6111 > * Slot 11 of loadlock  2   Values: -1=unknown; 0=not detected; 1=detected
+                <V  SVID    {  VfeiName="LL2_Slot12"                          VfeiType="I2"                                               }  6112 > * Slot 12 of loadlock  2   Values: -1=unknown; 0=not detected; 1=detected
+                <V  SVID    {  VfeiName="LL2_Slot13"                          VfeiType="I2"                                               }  6113 > * Slot 13 of loadlock  2   Values: -1=unknown; 0=not detected; 1=detected
+                <V  SVID    {  VfeiName="LL2_Slot14"                          VfeiType="I2"                                               }  6114 > * Slot 14 of loadlock  2   Values: -1=unknown; 0=not detected; 1=detected
+                <V  SVID    {  VfeiName="LL2_Slot15"                          VfeiType="I2"                                               }  6115 > * Slot 15 of loadlock  2   Values: -1=unknown; 0=not detected; 1=detected
+                <V  SVID    {  VfeiName="LL2_Slot16"                          VfeiType="I2"                                               }  6116 > * Slot 16 of loadlock  2   Values: -1=unknown; 0=not detected; 1=detected
+                <V  SVID    {  VfeiName="LL2_Slot17"                          VfeiType="I2"                                               }  6117 > * Slot 17 of loadlock  2   Values: -1=unknown; 0=not detected; 1=detected
+                <V  SVID    {  VfeiName="LL2_Slot18"                          VfeiType="I2"                                               }  6118 > * Slot 18 of loadlock  2   Values: -1=unknown; 0=not detected; 1=detected
+                <V  SVID    {  VfeiName="LL2_Slot19"                          VfeiType="I2"                                               }  6119 > * Slot 19 of loadlock  2   Values: -1=unknown; 0=not detected; 1=detected
+                <V  SVID    {  VfeiName="LL2_Slot20"                          VfeiType="I2"                                               }  6120 > * Slot 20 of loadlock  2   Values: -1=unknown; 0=not detected; 1=detected
+                <V  SVID    {  VfeiName="LL2_Slot21"                          VfeiType="I2"                                               }  6121 > * Slot 21 of loadlock  2   Values: -1=unknown; 0=not detected; 1=detected
+                <V  SVID    {  VfeiName="LL2_Slot22"                          VfeiType="I2"                                               }  6122 > * Slot 22 of loadlock  2   Values: -1=unknown; 0=not detected; 1=detected
+                <V  SVID    {  VfeiName="LL2_Slot23"                          VfeiType="I2"                                               }  6123 > * Slot 23 of loadlock  2   Values: -1=unknown; 0=not detected; 1=detected
+                <V  SVID    {  VfeiName="LL2_Slot24"                          VfeiType="I2"                                               }  6124 > * Slot 24 of loadlock  2   Values: -1=unknown; 0=not detected; 1=detected
+                <V  SVID    {  VfeiName="LL2_Slot25"                          VfeiType="I2"                                               }  6125 > * Slot 25 of loadlock  2   Values: -1=unknown; 0=not detected; 1=detected
+                <V  SVID    {  VfeiName="LL2_Set_LotID"                      VfeiType="A"                                                }  6126 > * LotID, which was set for loadlock 2
+                <V  SVID    {  VfeiName="PM2_StateGate"                      VfeiType="I2"                                               }  7501 > * Position of the gate between transfer chamber and process module 2 Values: -2=error; -1=switching; 0=closed; 1=opened
+                <V  SVID    {  VfeiName="PM2_StateDoorChamber"               VfeiType="B"                                                }  7502 > * State of the door of process module 2 Values: 0=opened; 1=closed
+                <V  SVID    {  VfeiName="PM2_StateCoverIBS"                  VfeiType="B"                                                }  7504 > * State of the cover to the ion beam source of process module 2 Values: 0=opened; 1=closed
+                <V  SVID    {  VfeiName="PM2_WaferOnChuck"                   VfeiType="B"                                                }  7510 > * Wafer is on chuck or not in process module 2 Values: -1=unknown; 0=not existing; 1=existing
+                <V  SVID    {  VfeiName="PM2_SourceLoadlock"                 VfeiType="I2"                                               }  7511 > * Defines the loadlock where the actual wafer in process module 2 came from Values: 0=no wafer on the way; 1=loadlock 1; 2=loadlock 2
+                <V  SVID    {  VfeiName="PM2_SourceSlot"                     VfeiType="I2"                                               }  7512 > * Defines the slot of the loadlock where the actual wafer in process module 2 came from Values: 0=no wafer on the way; 1- 25=slot number
+                <V  SVID    {  VfeiName="PM2_WaferPresence"                  VfeiType="I2"                                               }  7630 > * Wafer is in on the chuck in process module 2  Values: -1=unknown; 0=not existing; 1=existing
+                <V  SVID    {  VfeiName="RecipeState"                        VfeiType="I2"                                               }  7801 > * Recipe state of process module 2 values: -2=error; 0=no recipe running; 1=recipe running
+                < V SVID    {   VfeiName="LL1_PumpMode"                      VfeiType="I2"                                               }  4019 > * LL1_PumpMode Pumping mode of loadlock 1 Values: 0=pumps off; 2=evacuating;  3=venting; 4=standby
+                < V SVID    {   VfeiName="LL2_PumpMode"                      VfeiType="I2"                                               }  6019 > * LL1_PumpMode Pumping mode of loadlock 1 Values: 0=pumps off; 2=evacuating;  3=venting; 4=standby
+
+>.
+
+EQUIPMENTCONSTANTS:
+<L
+
+>.
+
+COLLECTIONEVENT_VARIABLES:
+<L
+
+  < V CEID   { VfeiName="Reset"                                             EventLevel8="Report"                                        }   99999 > * Reset wafer state
+  < V CEID   { VfeiName="ControlStateOFFLINE"                               EventLevel8="Report"                                        }   4000 > * Control State changed to OFF-LINE
+  < V CEID   { VfeiName="ControlStateLOCAL"                                 EventLevel8="Report"                                        }   4001 > * Control State changed to LOCAL
+  < V CEID   { VfeiName="ControlStateREMOTE"                                EventLevel8="Report"                                        }   4002 > * Control State changed to REMOTE
+  < V CEID   { VfeiName="MaterialReceived"                                  EventLevel8="Report"                                        }   4005 > * Wafer arrived on the chuck during process transport
+  < V CEID   { VfeiName="MaterialRemoved"                                   EventLevel8="Report"                                        }   4006 > * Wafer removed from chuck during process transport
+  < V CEID   { VfeiName="ProcessProgramChange"                              EventLevel8="Report"                                        }   4030 > * Process Program Change
+  < V CEID   { VfeiName="ProcessProgramInvalid"                             EventLevel8="Report"                                        }   4035 > * Process Program Invalid
+  < V CEID   { VfeiName="ProcessProgramSelected"                            EventLevel8="Report"                                        }   4040 > * Process Program Selected
+  < V CEID   { VfeiName="ProcessingStarted"                                 EventLevel8="Report"                                        }   4047 > * Process Program Selected
+  < V CEID   { VfeiName="ProcessingCompleted"                               EventLevel8="Report"                                        }   4048 > * Process Program Selected
+  < V CEID   { VfeiName="ProcessingStopped"                                 EventLevel8="Report"                                        }   4049 > * Process Program Selected
+  < V CEID   { VfeiName="ProcessStateUpdate"                                EventLevel8="Report"                                        }   4050 > * Process Program Selected
+  < V CEID   { VfeiName="ExecutionRecipeNew"                                EventLevel8="Report"                                        }   4091 > * Stream 15 Execution Recipe - New
+  < V CEID   { VfeiName="ExecutionRecipeChange"                             EventLevel8="Report"                                        }   4093 > * Stream 15 Execution Recipe - Change
+  < V CEID   { VfeiName="UploadFailure"                                     EventLevel8="Report"                                        }   4120 > * Upload of Process Program failed
+  < V CEID   { VfeiName="UploadSuccess"                                     EventLevel8="Report"                                        }   4125 > * Upload of Process Program succeeded
+  < V CEID   { VfeiName="UploadTimeout"                                     EventLevel8="Report"                                        }   4130 > * Conversation timeout during PP Upload
+  < V CEID   { VfeiName="Handler_ProcessStateChange"                        EventLevel8="Report"                                        }   6021 > * Process state of the handling system has changed
+  < V CEID   { VfeiName="Barcode1_ScanStateChange"                          EventLevel8="Report"                                        }   6050 > * State of the wafer ID reader changed
+  < V CEID   { VfeiName="Barcode1_ReadingFinished"                          EventLevel8="Report"                                        }   6051 > * Wafer ID reader finished successfully
+  < V CEID   { VfeiName="Barcode1_ReadingError"                             EventLevel8="Report"                                        }   6052 > * Wafer ID reader finished with error
+  < V CEID   { VfeiName="PM1_OnlineStateChange"                             EventLevel8="Report"     ReplaceItems="PM/A=\"1\""          }   6071 > * Online state of process module 1 changed
+  < V CEID   { VfeiName="PM2_OnlineStateChange"                             EventLevel8="Report"     ReplaceItems="PM/A=\"2\""          }   6072 > * Online state of process module 2 changed
+  < V CEID   { VfeiName="GateChange"                                       EventLevel8="Report"      ReplaceItems="PORT_ID/A=\"1\""     }   6101 > * Door of loadlock 1 has been opened
+  < V CEID   { VfeiName="DOOR_OPENED"                                       EventLevel8="Report"     ReplaceItems="PORT_ID/A=\"1\""     }   6102 > * Door of loadlock 1 has been opened
+  < V CEID   { VfeiName="DOOR_CLOSED"                                       EventLevel8="Report"     ReplaceItems="PORT_ID/A=\"1\""     }   6103 > * Door of loadlock 1 has been closed
+  < V CEID   { VfeiName="LoadStarted"                                       EventLevel8="Report"     ReplaceItems="PORT_ID/A=\"1\""     }   6110 > * Loading of loadlock 1 has been started
+  < V CEID   { VfeiName="LoadFinished"                                      EventLevel8="Report"     ReplaceItems="PORT_ID/A=\"1\""     }   6111 > * Loading of loadlock 1 has been finished
+  < V CEID   { VfeiName="UnloadStarted"                                     EventLevel8="Report"     ReplaceItems="PORT_ID/A=\"1\""     }   6113 > * Unloading of loadlock 1 started
+  < V CEID   { VfeiName="POD_REMOVED"                                       EventLevel8="Report"     ReplaceItems="PORT_ID/A=\"1\""     }   6114 > * Unloading of loadlock 1 finished
+  < V CEID   { VfeiName="MappingFinished"                                   EventLevel8="Report"     ReplaceItems="PORT_ID/A=\"1\""     }   6116 > * Mapping of loadlock 1 finished
+  < V CEID   { VfeiName="PROCESSING_STARTED"                                EventLevel8="Report"     ReplaceItems="PORT_ID/A=\"1\""     }   6147 > * Job state of loadlock 1 has changed to JOB-ACTIVE
+  < V CEID   { VfeiName="PROCESSING_COMPLETED"                              EventLevel8="Report"     ReplaceItems="PORT_ID/A=\"1\""     }   6148 > * Job of loadlock 1 completed successfully (JOB-READY)
+  < V CEID   { VfeiName="PROCESSING_ABORTED"                                EventLevel8="Report"     ReplaceItems="PORT_ID/A=\"1\""     }   6149 > * Job of loadlock 1 stopped by operator or because of an error (JOB-PAUSED, JOB- ABORT or ERROR)
+  < V CEID   { VfeiName="JobStateUpdate"                                    EventLevel8="Report"     ReplaceItems="PORT_ID/A=\"1\""     }   6150 > * Job state of loadlock 1 has changed
+  < V CEID   { VfeiName="WaferReceived"                                     EventLevel8="Report"     ReplaceItems="PORT_ID/A=\"1\""     }   6151 > * Wafer received in cassette in loadlock 1 from robot paddle
+  < V CEID   { VfeiName="WaferRemoved"                                      EventLevel8="Report"     ReplaceItems="PORT_ID/A=\"1\""     }   6152 > * Wafer removed from cassette in loadlock 1 to robot paddle
+  < V CEID   { VfeiName="LL1_LotIDChanged"                                  EventLevel8="Report"     ReplaceItems="PORT_ID/A=\"1\""     }   6153 > * Lot ID for load lock 1 was changed
+  < V CEID   { VfeiName="GateChange"                                        EventLevel8="Report"     ReplaceItems="PORT_ID/A=\"2\""     }   6201 > * Door of loadlock 2 has been opened
+  < V CEID   { VfeiName="DOOR_OPENED"                                       EventLevel8="Report"     ReplaceItems="PORT_ID/A=\"2\""     }   6202 > * Door of loadlock 2 has been opened
+  < V CEID   { VfeiName="DOOR_CLOSED"                                       EventLevel8="Report"     ReplaceItems="PORT_ID/A=\"2\""     }   6203 > * Door of loadlock 2 has been closed
+  < V CEID   { VfeiName="LoadStarted"                                       EventLevel8="Report"     ReplaceItems="PORT_ID/A=\"2\""     }   6210 > * Loading of loadlock 2 has been started
+  < V CEID   { VfeiName="LoadFinished"                                      EventLevel8="Report"     ReplaceItems="PORT_ID/A=\"2\""     }   6211 > * Loading of loadlock 2 has been finished
+  < V CEID   { VfeiName="UnloadStarted"                                     EventLevel8="Report"     ReplaceItems="PORT_ID/A=\"2\""     }   6213 > * Unloading of loadlock 2 started
+  < V CEID   { VfeiName="POD_REMOVED"                                       EventLevel8="Report"     ReplaceItems="PORT_ID/A=\"2\""     }   6214 > * Unloading of loadlock 2 finished
+  < V CEID   { VfeiName="MappingFinished"                                   EventLevel8="Report"     ReplaceItems="PORT_ID/A=\"2\""     }   6216 > * Mapping of loadlock 2 finished
+  < V CEID   { VfeiName="PROCESSING_STARTED"                                EventLevel8="Report"     ReplaceItems="PORT_ID/A=\"2\""     }   6247 > * Job state of loadlock 2 has changed to JOB-ACTIVE
+  < V CEID   { VfeiName="PROCESSING_COMPLETED"                              EventLevel8="Report"     ReplaceItems="PORT_ID/A=\"2\""     }   6248 > * Job of loadlock 2 completed successfully (JOB-READY)
+  < V CEID   { VfeiName="PROCESSING_ABORTED"                                EventLevel8="Report"     ReplaceItems="PORT_ID/A=\"2\""     }   6249 > * Job of loadlock 2 stopped by operator or because of an error (JOB-PAUSED, JOB- ABORT or ERROR)
+  < V CEID   { VfeiName="JobStateUpdate"                                    EventLevel8="Report"     ReplaceItems="PORT_ID/A=\"2\""     }   6250 > * Job state of loadlock 2 has changed
+  < V CEID   { VfeiName="WaferReceived"                                     EventLevel8="Report"     ReplaceItems="PORT_ID/A=\"2\""     }   6251 > * Wafer received in cassette in loadlock 2 from robot paddle
+  < V CEID   { VfeiName="WaferRemoved"                                      EventLevel8="Report"     ReplaceItems="PORT_ID/A=\"2\""     }   6252 > * Wafer removed from cassette in loadlock 2 to robot paddle
+  < V CEID   { VfeiName="LL2_LotIDChanged"                                  EventLevel8="Report"     ReplaceItems="PORT_ID/A=\"2\""     }   6253 > * Lot ID for loadlock 2 was changed
+  < V CEID   { VfeiName="RecipeStarted"                                     EventLevel8="Report"     ReplaceItems="PM/A=\"1\""          }   6321 > * Recipe in process module 1 started
+  < V CEID   { VfeiName="RecipeFinished"                                    EventLevel8="Report"     ReplaceItems="PM/A=\"1\""          }   6322 > * Recipe in process module 1 finished successfully
+  < V CEID   { VfeiName="RecipeError"                                       EventLevel8="Report"     ReplaceItems="PM/A=\"1\""          }   6323 > * Recipe in process module 1 stopped with error
+  < V CEID   { VfeiName="RecipeStateChange"                                 EventLevel8="Report"     ReplaceItems="PM/A=\"1\""          }   6354 > * Recipe state of process module 1 changed
+  < V CEID   { VfeiName="RecipeStarted"                                     EventLevel8="Report"     ReplaceItems="PM/A=\"2\""          }   6421 > * Recipe in process module 2 started
+  < V CEID   { VfeiName="RecipeFinished"                                    EventLevel8="Report"     ReplaceItems="PM/A=\"2\""          }   6422 > * Recipe in process module 2 finished successfully
+  < V CEID   { VfeiName="RecipeError"                                       EventLevel8="Report"     ReplaceItems="PM/A=\"2\""          }   6423 > * Recipe in process module 2 stopped with error
+  < V CEID   { VfeiName="RecipeStateChange"                                 EventLevel8="Report"     ReplaceItems="PM/A=\"2\""          }   6454 > * Recipe state of process module 2 changed
+  < V CEID   { VfeiName="SLOTMAP"                                           EventLevel8="Report"                                        }   6030 > * Wafer presence in loadlock, process module, aligner or paddle changed
+  < V CEID   { VfeiName="LL1_PumpModeChange"                                EventLevel8="Report"     ReplaceItems="PORT_ID/A=\"1\""     }   6119 > * Pump mode of loadlock 1 changed (0=pumps off; 2=evacuating; 3=venting; 4=standby)
+  < V CEID   { VfeiName="LL2_PumpModeChange"                                EventLevel8="Report"     ReplaceItems="PORT_ID/A=\"2\""     }   6219 > * Pump mode of loadlock 2 changed (0=pumps off; 2=evacuating; 3=venting; 4=standby)
+
+>.
+
+VFEI_SECS_SEQUENCES:
+<L
+  <L INITIALIZE
+    <A 'RONL : S1F17'  >  * Online request
+    <A      {   CheckAck="true"      SecsItemsToCheck="ERACK"       }       'ER_DISABLE : S2F37'       >          * Disable all Event Reports - DDER_ALL: S2F37
+    <A      {   CheckAck="true"      SecsItemsToCheck="ERACK"       }       'EAS_DISABLE: S5F3'        >          * Disable all Alarms
+    <A      {   CheckAck="true"      SecsItemsToCheck="LRACK"       }       'LER_CLEAR  : S2F35'       >          * Link event report
+    <A      {   CheckAck="true"      SecsItemsToCheck="DRACK"       }       'DR_CLEAR   : S2F33'       >          * Clear report
+    <A      {   CheckAck="true"      SecsItemsToCheck="DRACK"       }       'DR_INIT    : S2F33'       >          * Define report
+    <A      {   CheckAck="true"      SecsItemsToCheck="LRACK"       }       'LER_INIT   : S2F35'       >          * Link event report
+    <A      {   CheckAck="true"      SecsItemsToCheck="ERACK"       }       'ER_ENABLE  : S2F37'       >          * Enable all Event Reports
+ // <A      {   CheckAck="true"      SecsItemsToCheck="ERACK"       }       'ER_ENABLE_SEP  : S2F37'   >          * Enable separate Event Reports
+    <A      {   CheckAck="true"      SecsItemsToCheck="ACKC5"       }       'EAS_ENABLE : S5F3'        >          * Enables alarm send
+//  <A      {   CheckAck="true"      SecsItemsToCheck="EAC"         }       'ECS: S2F15'>                         * Send Eqp constants
+  >
+>.
+
+GET_EQP_CONSTANTS: S2F13
+<L
+>.
+
+VFEI_TO_NONGEM_MESSAGES:
+<L
+    <L START_JOB
+        <A REQUEST {CheckAck="true" SecsItemsToCheck="ACK"} 'HCS: S2F41 W * Host Command Send'> * start job
+    >
+>.
+
+SCRIPTS:
+<L
+>.
+
+HCS: S2F41 W * Host Command Send
+<L L3
+    <V RCMD { VfeiName="START_JOB" SxFy="S2F41"} 'START_JOB'>
+    <L Ln
+         <L
+           <V CPNAME    'LL'   >
+           <V CPVAL     {SecsType="U1" VfeiName="PORT_ID"}          >      *  Loadlock number (1 or 2)
+         >
+         <L
+           <V CPNAME    'LotID'   >
+           <V CPVAL     {SecsType="A" VfeiName="LOT_ID"}          >      *  Identifier for the cassette
+         >
+
+        <L {IsTemplate="true" VfeiNameTemplateNames="1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25"} * template list
+               <V CPNAME    {VfeiName="SLOT_"} 'SLOT_'   >
+               <L
+                   <B  {VfeiName="SELECTION_" }  > * Slot selection 1 = wafer processed
+                   <A  {VfeiName="RECIPE_"    }  > * Recipe Name
+                   <A {VfeiName="WAFER_ID_"   }  > *  if empty, reading with barcode reader
+                   <A {VfeiName="FILE_NAME_"  }  > * if empty, definition with wafer ID
+                   <U2 {VfeiName="MODULE_"    }  > * process module 1 or 2 as target possible
+               >
+        >
+
+    >
+>.
+
+REMOTE_COMMANDS:
+<L
+    <L
+      <V RCMD { VfeiName="STOP_JOB" SxFy="S2F41"} 'STOP_JOB'>
+      <L
+        <L
+          <V CPNAME    {VfeiName="PORT_ID"} 'LL'   >
+          <V CPVAL     {SecsType="U1"}          >      *  Loadlock number (1 or 2)
+        >
+      >
+    >
+    <L
+        <V RCMD { VfeiName="PAUSE_JOB" SxFy="S2F41"} 'PAUSE_JOB'>
+        <L
+            <L
+              <V CPNAME    {VfeiName="PORT_ID"} 'LL'   >
+              <V CPVAL     {SecsType="U1"}          >      *  Loadlock number (1 or 2)
+            >
+        >
+    >
+    <L
+        <V RCMD { VfeiName="RESUME_JOB" SxFy="S2F41"} 'RESUME_JOB'>
+        <L
+            <L
+              <V CPNAME    {VfeiName="PORT_ID"} 'LL'   >
+              <V CPVAL     {SecsType="U1"}          >      *  Loadlock number (1 or 2)
+            >
+        >
+    >
+    <L
+        <V RCMD { VfeiName="LOAD" SxFy="S2F41"} 'LOAD'>
+        <L
+            <L
+              <V CPNAME    {VfeiName="PORT_ID"} 'LL'   >
+              <V CPVAL     {SecsType="U1"}          >      *  Loadlock number (1 or 2)
+            >
+        >
+    >
+    <L
+        <V RCMD { VfeiName="UNLOAD" SxFy="S2F41"} 'UNLOAD'>
+        <L
+            <L
+              <V CPNAME    {VfeiName="PORT_ID"} 'LL'   >
+              <V CPVAL     {SecsType="U1"}          >      *  Loadlock number (1 or 2)
+            >
+        >
+    >
+>.
+
+
+
+SECSVALUE_TO_VFEITEXTVALUE_VARIABLES:
+<L
+     <L { VfeiName="PROCESS_STATE" }
+            <V {    VfeiValue="UNDEFINED"        }          1   >    * POWER-ON
+            <V {    VfeiValue="IDLE"             }          2   >    * IDLE
+            <V {    VfeiValue="READY"            }          3   >    * READY
+            <V {    VfeiValue="PROCESS"          }          4   >    * PROCESS
+            <V {    VfeiValue="PAUSE"            }          5   >    * PAUSE
+            <V {    VfeiValue="ERROR"            }          6   >    * ERROR
+    >
+
+     <L { VfeiName="JOB_STATE" }
+            <V {    VfeiValue="UNDEFINED"        }          1   >    * POWER-ON
+            <V {    VfeiValue="IDLE"             }          2   >    * IDLE
+            <V {    VfeiValue="READY"            }          3   >    * READY
+            <V {    VfeiValue="PROCESS"          }          4   >    * PROCESS
+            <V {    VfeiValue="PAUSE"            }          5   >    * PAUSE
+            <V {    VfeiValue="ERROR"            }          6   >    * ERROR
+    >
+//        <L { VfeiName="JOB_STATE_LP2" }
+//               <V {    VfeiValue="UNDEFINED"        }          1   >    * POWER-ON
+//               <V {    VfeiValue="IDLE"             }          2   >    * IDLE
+//               <V {    VfeiValue="READY"            }          3   >    * READY
+//               <V {    VfeiValue="PROCESS"          }          4   >    * PROCESS
+//               <V {    VfeiValue="PAUSE"            }          5   >    * PAUSE
+//               <V {    VfeiValue="ERROR"            }          6   >    * ERROR
+//       >
+
+
+     <L { VfeiName="PM1_MODE" }
+         <V {    VfeiValue="Disabled"        }        0   >   * OFFLINE
+         <V {    VfeiValue="Production"      }        1   >    * ONLINE
+     >
+
+      <L { VfeiName="PM2_MODE" }
+         <V {    VfeiValue="Disabled"        }        0   >   * OFFLINE
+         <V {    VfeiValue="Production"      }        1   >    * ONLINE
+      >
+
+    <L {VfeiName="CONTROL_STATE"}
+        <V {VfeiValue="OFFLINE"} '1'> * Equipment Off-Line
+        <V {VfeiValue="OFFLINE"} '2'> * Attempt On-Line
+        <V {VfeiValue="OFFLINE"} '3'> * Host Off-Line
+        <V {VfeiValue="LOCAL"}   '4'> * Online/Local
+        <V {VfeiValue="REMOTE"}  '5'> * Online/Remote
+    >
+>.
+
+SECSITEM_TYPES:
+<L
+    <A PPID > * Process program ID
+    <B PPBODY > * Process program body
+    <A RCMD> *
+    <A CPNAME > * Command parameter name
+    <A CPVAL > * Command parameter value
+    <B ALED >
+    <I2 ALID >
+    <U4 DATAID>
+    <U4 ECID>
+    <U4 CEID>
+    <Boolean ECV>
+    <A SVID> * Data Type for Status Variable IDs
+    <U4 DVID> * Data Type for Data Variable IDs
+	<U4 LENGTH>
+	<U4 RPTID>
+	<Boolean HCACK>
+>.
+
+OVERWRITTEN_SECS_STANDARD_MESSAGES:
+<L
+>.
+
+PREDEFINED_FORMATTED_STATUS_LISTS:
+<L
+>.
+
+PREDEFINED_UNIQUE_REPORT_ID_REPORTS:
+<L
+>.
+
+PREDEFINED_UNIQUE_CEID_REPORTS:
+<L
+>.
+
+POLLING_EVENT_DEFINITIONS:
+<L
+>.
+
+TRACE_DEFINITIONS:
+<L
+>.
+
+FORMATTED_RECIPES:
+<L
+>.

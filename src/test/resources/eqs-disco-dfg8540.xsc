@@ -1,0 +1,2040 @@
+//overwritten SECS standard
+D: S1F2 * On line data
+<L
+>
+.
+
+//overwritten SECS standard
+CR: S1F13 W * Establish Communication Request
+<L
+>
+.
+
+//overwritten SECS standard
+CRA: S1F14  * Establish Communication Request Acknowledge
+<L
+  <B[1] COMMACK 0>
+  <L
+  >
+>
+.
+
+
+DVS: S6F3 W  * Discrete variable data send
+<L L3
+	<V DATAID {VfeiQualifier="ITEM"} > * Data ID
+	<V CEID  > * Collection event ID
+	<L discretevariabledatas
+		<L  DiscreteVariableData
+			<V RPTID> * Data set ID
+			<L Lm
+				<L L2b
+                    <V DVNAME {VfeiQualifier="ITEM"}> * Data value name
+					<V DVVAL  > * Data value
+				>
+			>
+		>
+	>
+>.
+
+
+DATE_TIME_REQ: S2F17 W
+.
+
+
+CLEAR_REPORTS: S2F33 W * Clear all Reports
+<L BODY {VfeiName="BODY"}
+	<V DATAID {VfeiName="DATAID"} 1>  *  Data ID
+	<L
+	>
+>
+.
+
+CLEAR_DEFINED_REPORTS: S2F33 W * Delete dynamic defined reports
+<L[2] L2a
+  <V[1] DATAID 1 > * Data ID
+  <L[1] reportLists
+    <L[2] ReportList
+      <V[1] RPTID 1 > * Report ID
+      <L[0] VariableIdList
+      >
+    >
+
+    <L[2] ReportList
+      <V[1] RPTID 4 > * Report ID
+      <L[0] VariableIdList
+      >
+    >
+    <L[2] ReportList
+      <V[1] RPTID 5 > * Report ID
+      <L[0] VariableIdList
+      >
+    >
+	<L[2] ReportList
+      <V[1] RPTID 6 > * Report ID
+      <L[0] VariableIdList
+      >
+    >
+	<L[2] ReportList
+      <V[1] RPTID 19 > * Report ID
+      <L[0] VariableIdList
+      >
+    >
+    <L[2] ReportList
+      <V[1] RPTID 215 > * Report ID
+      <L[0] VariableIdList
+      >
+    >
+    <L[2] ReportList
+      <V[1] RPTID 216 > * Report ID
+      <L[0] VariableIdList
+      >
+    >
+    <L[2] ReportList
+      <V[1] RPTID 225 > * Report ID
+      <L[0] VariableIdList
+      >
+    >
+    <L[2] ReportList
+      <V[1] RPTID 226 > * Report ID
+      <L[0] VariableIdList
+      >
+    >
+    <L[2] ReportList
+      <V[1] RPTID 500 > * Report ID
+      <L[0] VariableIdList
+      >
+    >
+    <L[2] ReportList
+      <V[1] RPTID 510 > * Report ID
+      <L[0] VariableIdList
+      >
+    >
+	<L[2] ReportList
+      <V[1] RPTID 515 > * Report ID
+      <L[0] VariableIdList
+      >
+    >
+	<L[2] ReportList
+      <V[1] RPTID 525 > * Report ID
+      <L[0] VariableIdList
+      >
+    >
+  >
+>
+.
+
+
+// delete only defined reports
+LER_UNLINK_REPORTS: S2F35 W  * Link event report
+<L L2a
+  <U2 DATAID 6> * Data ID
+  <L linkedReportLists
+    <L LinkedReportList
+      <V CEID {   VfeiName="Z1_GRIND_END" } 231> * U4; D;
+      <L ReportIdList
+      >
+    >
+    <L LinkedReportList
+      <V CEID {   VfeiName="Z2_GRIND_END" } 233> * U4; D;
+      <L ReportIdList
+      >
+    >
+
+	<L LinkedReportList
+      <V CEID {   VfeiName="WAFER_DETECT_IN_ROBOT_PICK" } 19> * U4; D;
+      <L ReportIdList
+      >
+    >
+	<L LinkedReportList
+      <V CEID {   VfeiName="PROCESS_READY" } 43> * U4; D;
+      <L ReportIdList
+      >
+    >
+    <L LinkedReportList
+     // <V CEID { EventLevel8="PROCESSING_STARTED" VfeiName="CST_A_PROCESS_START" } 215> *  U4; E;
+      <V CEID {   VfeiName="CST_A_PROCESS_START" } 215> *  U4; E;
+	  <L ReportIdList
+      >
+    >
+    <L LinkedReportList
+      <V CEID {   VfeiName="CST_A_PROCESS_END" } 216> *  U4; E;
+      <L ReportIdList
+      >
+    >
+    <L LinkedReportList
+      <V CEID {   VfeiName="CST_B_PROCESS_START" } 225> *  U4; E;
+      <L ReportIdList
+      >
+    >
+    <L LinkedReportList
+      <V CEID {   VfeiName="CST_B_PROCESS_END" } 226> *  U4; E;
+      <L ReportIdList
+      >
+    >
+    <L[2] LinkedReportList
+	  <V CEID{  VfeiName="CST_A_ID_DATA"} 500 > * U4; E; (Option) CST-A ID Data
+      <L ReportIdList
+      >
+    >
+    <L LinkedReportList
+	  <V CEID{  VfeiName="CST_B_ID_DATA"} 510 > * U4; E; (Option) CST-B ID Data
+      <L ReportIdList
+      >
+    >
+  >
+>
+.
+DR_INIT: S2F33 W * create event reports
+<L[2] L2a
+  <V[1] DATAID 2 > * Data ID
+  	<L[1] reportLists
+        <L[2] ReportList
+			<V RPTID 1 > * Report Id
+            <L[1] * VariableIdList
+                <V VID {VfeiName="ST_Z1_WAFER_ID" } > * DV, 21000
+            >
+        >
+        <L[2] ReportList
+			<V RPTID 4 > * Report Id
+			<L[4] * VariableIdList
+				<V VID {VfeiName="ST_Z1_WAFER_ID" } > * DV, 21000
+				<V VID {VfeiName="ST_Z1_SPDL_CUR" } > * DV, 21002
+				<V VID {VfeiName="ST_Z1_ORG_MAX" }  > * DV, 21004
+				<V VID {VfeiName="ST_Z1_FIN_THICK" }  > * DV, 21006
+			>
+		>
+        <L[2] ReportList
+			<V RPTID 5 > * Report Id
+			<L[4] * VariableIdList
+				<V VID {VfeiName="ST_Z2_WAFER_ID" } > * SV, 21001
+				<V VID {VfeiName="ST_Z2_SPDL_CUR" } > * SV, 21003
+				<V VID {VfeiName="ST_Z2_ORG_MAX" }  > * SV, 21005
+				<V VID {VfeiName="ST_Z2_FIN_THICK" }  > * SV, 21007
+			>
+		>
+		<L[2] ReportList
+			<V RPTID 6 > * Report Id
+			<L[1] * VariableIdList
+				<V VID {VfeiName="ST_Z2_WAFER_ID" } > * SV, 21001
+			>
+		>
+		<L[2] ReportList
+			<V RPTID 19 > * Report Id // Wafer Detect in robot-pick
+			<L[1] * VariableIdList
+				<V SVID {VfeiName="ST_WAFER_ID_1" } >
+				<V SVID {VfeiName="ST_WAFER_ID_2" } >
+			>
+		>
+        <L[2] ReportList
+			<V RPTID 215 > * Report Id //PSTT1  Cassette-A process start data
+			<L[3] * VariableIdList
+				<V SVID {VfeiName="TIME"} > * SV, 801 Date & Time
+				<V SVID {VfeiName="LOTID_A"} > * SV, 903
+				<V SVID {VfeiName="PPID_A"} > * SV, 904
+			>
+		>
+        <L[2] ReportList
+			<V RPTID 216 > * Report Id // PEND1  Cassette-A process end data
+			<L[5] * VariableIdList
+				<V SVID {VfeiName="TIME"}  > * SV, 801 Date & Time
+				<V SVID {VfeiName="LOTID_A"}  > * SV, 903
+				<V SVID {VfeiName="PPID_A"} > * SV, 904
+				<V SVID {VfeiName="LOADED_WAFER_A"}  > * SV, 905
+				<V SVID {VfeiName="UNLOADED_WAFER_A"} > * SV, 906
+			>
+		>
+        <L[2] ReportList
+			<V RPTID 225 > * Report Id // PSTT2  Cassette-B process start data  predefined
+			<L[3] * VariableIdList
+				<V SVID {VfeiName="TIME"} > * SV, 801 Date & Time
+				<V SVID {VfeiName="LOTID_B"}  > * SV, 953
+				<V SVID {VfeiName="PPID_B"} > * SV, 954
+			>
+		>
+        <L[2] ReportList
+			<V RPTID 226 > * Report Id // PEND2  Cassette-B process end data
+			<L[4] * VariableIdList
+				<V SVID {VfeiName="TIME"} > * SV, 801 Date & Time
+				<V SVID {VfeiName="LOTID_B"}  > * SV, 953
+				<V SVID {VfeiName="PPID_B"}  > * SV, 954
+				<V SVID {VfeiName="LOADED_WAFER_B"} > * SV, 955
+				<V SVID {VfeiName="UNLOADED_WAFER_B"} > * SV, 956
+			>
+		>
+        <L[2] ReportList
+			<V RPTID 500 > * Report Id  // CST-A ID Data  (Option) Cassette -A ID Data
+			<L[2] * VariableIdList
+				<V SVID {VfeiName="TIME"} > * SV, 801 Date & Time
+				<V VID {VfeiName="BARCODE_A"} > * SV, 20101
+			>
+		>
+        <L[2] ReportList
+			<V RPTID 510 > * Report Id // CST-B ID Data  (Option) Cassette -B ID Data
+			<L[2] * VariableIdList
+				<V SVID {VfeiName="TIME"}  > * SV, 801 Date & Time
+				<V VID {VfeiName="BARCODE_B"} > * SV, 20102
+			>
+		>
+		<L ReportList
+			<V RPTID 515 > * Report Id // Cassette-A process start data  datacollection
+			<L * VariableIdList
+				<V SVID {VfeiName="ST_Z1_SPDL_RPM"}  > * SV, 2002 I2; 2 rpm N/A -7000 7000 Z1 Spindle RPM
+				<V SVID {VfeiName="ST_Z2_SPDL_RPM"}  > * SV, 2003 I2; 2 rpm N/A -7000 7000 Z2 Spindle RPM
+				<V SVID {VfeiName="TEMPERATURE_DI_WATER_LINE"} '13023'> * U2; Temperature of DI Water Line
+				<V SVID {VfeiName="ST_Z1_NOZZLE_QTY"} > * SV, 2025  U4; 4 L/ms N/A N/A N/A (8540:Option) Z1 Inner Nozzle
+				<V SVID {VfeiName="ST_Z2_NOZZLE_QTY"} > * SV, 2026  U4; 4 L/ms N/A N/A N/A (8540:Option) Z2 Inner Nozzle
+				<V SVID {VfeiName="MAIN_VACUUM_PRESSURE"} > * SV, 2110  I2; 2 kPa N/A -100 999 Main Vac. sensor
+				<V SVID {VfeiName="MAIN_WATER_PRESSURE"} > * SV, 2109  I2; 2 kPa N/A -100 999 Main water pressure
+				<V SVID {VfeiName="MAIN_AIR_PRESSURE"} '2108'> * I2; 2 kPa N/A -100 999 Main air pressure
+				<V SVID {VfeiName="ST_Z1_TOTAL_WEAR"} > * SV 2021	U4; 4 nm N/A 0 10000000 Z1 Wheel Total Wear
+				<V SVID {VfeiName="ST_Z2_TOTAL_WEAR"} > * SV 2022	U4; 4 nm N/A 0 10000000 Z2 Wheel Total Wear
+				<V SVID {VfeiName="ST_Z1_GROUND_WAFERS"} > * SV 2012 U4; 4 pcs N/A 0 999999 Z1 Ground Wafers
+				<V SVID {VfeiName="ST_Z2_GROUND_WAFERS"} > * SV 2013 U4; 4 pcs N/A 0 999999 Z2 Ground Wafers
+			>
+		>
+		<L ReportList
+			<V RPTID 525 > * Report Id // Cassette-B process start data  datacollection
+			<L * VariableIdList
+				<V SVID {VfeiName="ST_Z1_SPDL_RPM"}  > * SV, 2002 I2; 2 rpm N/A -7000 7000 Z1 Spindle RPM
+				<V SVID {VfeiName="ST_Z2_SPDL_RPM"}  > * SV, 2003 I2; 2 rpm N/A -7000 7000 Z2 Spindle RPM
+				<V SVID {VfeiName="TEMPERATURE_DI_WATER_LINE"} '13023'> * U2; Temperature of DI Water Line
+				<V SVID {VfeiName="ST_Z1_NOZZLE_QTY"} > * SV, 2025  U4; 4 L/ms N/A N/A N/A (8540:Option) Z1 Inner Nozzle
+				<V SVID {VfeiName="ST_Z2_NOZZLE_QTY"} > * SV, 2026  U4; 4 L/ms N/A N/A N/A (8540:Option) Z2 Inner Nozzle
+				<V SVID {VfeiName="MAIN_VACUUM_PRESSURE"} > * SV, 2110  I2; 2 kPa N/A -100 999 Main Vac. sensor
+				<V SVID {VfeiName="MAIN_WATER_PRESSURE"} > * SV, 2109  I2; 2 kPa N/A -100 999 Main water pressure
+				<V SVID {VfeiName="MAIN_AIR_PRESSURE"} '2108'> * I2; 2 kPa N/A -100 999 Main air pressure
+				<V SVID {VfeiName="ST_Z1_TOTAL_WEAR"} > * SV 2021	U4; 4 nm N/A 0 10000000 Z1 Wheel Total Wear
+				<V SVID {VfeiName="ST_Z2_TOTAL_WEAR"} > * SV 2022	U4; 4 nm N/A 0 10000000 Z2 Wheel Total Wear
+				<V SVID {VfeiName="ST_Z1_GROUND_WAFERS"} > * SV 2012 U4; 4 pcs N/A 0 999999 Z1 Ground Wafers
+				<V SVID {VfeiName="ST_Z2_GROUND_WAFERS"} > * SV 2013 U4; 4 pcs N/A 0 999999 Z2 Ground Wafers
+			>
+		>
+	>
+>
+.
+
+LER_INIT: S2F35 W
+<L L2a
+  <V DATAID 3 > * Data ID
+  <L linkedReportLists
+    <L LinkedReportList
+      <V CEID {VfeiName="Z1_GRIND_END" } > * Collection event ID
+      <L ReportIdList
+        <V RPTID '1'> * Report ID
+        <V RPTID '4'> * Report ID
+      >
+    >
+    <L LinkedReportList
+      <V CEID {VfeiName="Z2_GRIND_END" } > * Collection event ID
+      <L ReportIdList
+        <V RPTID '5'> * Report ID
+        <V RPTID '6'> * Report ID
+      >
+    >
+	<L LinkedReportList
+      <V CEID {VfeiName="WAFER_DETECT_IN_ROBOT_PICK" } > * Collection event ID
+      <L ReportIdList
+        <V RPTID '19'> * Report ID
+
+      >
+    >
+    <L LinkedReportList
+      <V CEID {VfeiName="PROCESS_READY" } > * Collection event ID
+      <L ReportIdList
+        <V RPTID '3'> * Report ID
+      >
+    >
+    <L LinkedReportList
+      <V CEID {VfeiName="CST_A_PROCESS_START" } > * Collection event ID
+      <L ReportIdList
+        <V RPTID '215'> * Report ID
+		<V RPTID '515'> * Report ID
+      >
+    >
+    <L LinkedReportList
+      <V CEID {VfeiName="CST_A_PROCESS_END" } > * Collection event ID
+      <L ReportIdList
+        <V RPTID '216'> * Report ID
+      >
+    >
+    <L LinkedReportList
+      <V CEID {VfeiName="CST_B_PROCESS_START" } > * Collection event ID
+      <L ReportIdList
+        <V RPTID '225'> * Report ID
+		<V RPTID '525'> * Report ID
+      >
+    >
+    <L LinkedReportList
+      <V CEID {VfeiName="CST_B_PROCESS_END" } > * Collection event ID
+      <L ReportIdList
+        <V RPTID '226'> * Report ID
+      >
+    >
+    <L LinkedReportList
+      <V CEID {VfeiName="CST_A_ID_DATA" } > * Collection event ID
+      <L ReportIdList
+        <V RPTID '500'> * Report ID
+      >
+    >
+    <L LinkedReportList
+      <V CEID {VfeiName="CST_B_ID_DATA" } > * Collection event ID
+      <L ReportIdList
+        <V RPTID '510'> * Report ID
+      >
+    >
+  >
+>
+.
+DISABLE_ALL_EVENTS: S2F37 W * Disable all Event Reports
+<L BODY {VfeiName="BODY"}
+	<BOOLEAN CEED {VfeiName="CEED"} false>  *  Collection event enable-disable code
+	<L CEIDS {VfeiName="CEIDS"}
+	>
+>
+.
+
+ENABLE_ALL_EVENTS: S2F37 W * Enable/Disable Event Report
+<L L1 {VfeiName="L1"}
+	<BOOLEAN CEED {VfeiName="CEED"} true>  *  Collection event enable-disable code
+	<L L1_2 {VfeiName="L1_2"}
+	>
+>
+.
+
+DISABLE_SPOOLING: S2F43 W
+<L
+>
+.
+
+
+
+DISABLE_ALL_ALARMS: S5F3 W * disable specific alarm send
+<L
+	<B ALED {VfeiName="ALED"} 0>  *  Alarm enable-disable code
+	<V ALID {VfeiName="ALID"}>  *  Alarm identification
+>
+.
+
+ENABLE_ALL_ALARMS: S5F3 W * enable alarm send for all
+<L
+	<B ALED {VfeiName="ALED"} 128>  *  Alarm enable-disable code
+	<V ALID {VfeiName="ALID"}>  *  Alarm identification
+>
+.
+
+PURGE_SPOOL_DATA: S6F23 W * Request Spooled Data
+<V RSDC {VfeiName="RSDC"} 1>  *  Data ID 0 will retrieve spooled messages, 1 will purge spooled messages
+.
+
+
+
+OVERWRITTEN_SECS_STANDARD_MESSAGES:
+<L
+	<A 'D: S1F2 * On line data'>
+	<A 'CR: S1F13 W * '>
+	<A 'CRA: S1F14  * Establish Communication Request Acknowledge'>
+	<A 'DVS: S6F3 W * Discrete variable data send' >
+>
+.
+
+
+
+//
+// SCENARIOS
+VFEI_SECS_SEQUENCES:
+<L
+  <L INITIALIZE
+    <A INIT_0 'CR: S1F13'>
+    <A INIT_1 {CheckAck="true" SecsItemsToCheck="ERACK"} 'DISABLE_ALL_EVENTS: S2F37 W * Disable all Event Reports'>
+  	//<A INIT_2 {CheckAck="true" SecsItemsToCheck="DRACK"} 'CLEAR_REPORTS: S2F33 W * Clear all Reports'>
+	<A INIT_2 {CheckAck="true" SecsItemsToCheck="DRACK"} 'CLEAR_DEFINED_REPORTS: S2F33 W * Delete dynamic defined reports'>
+	<A INIT_3 {CheckAck="true" SecsItemsToCheck="LRACK"} 'LER_UNLINK_REPORTS: S2F35 W  * Link event report'>
+    <A INIT_4 'DISABLE_ALL_ALARMS: S5F3 W * disable specific alarm send'>
+  	<A INIT_5 'DISABLE_SPOOLING: S2F43 W'>
+  	// undefined, must be added specifically
+    <A INIT_6 {CheckAck="true" SecsItemsToCheck="DRACK"} 'DR_INIT: S2F33 W * create event reports' >
+  	// undefined, must be added specifically
+    <A INIT_7 {CheckAck="true" SecsItemsToCheck="LRACK"} 'LER_INIT: S2F35 W'>
+    <A INIT_9 'ENABLE_ALL_ALARMS: S5F3 W * enable alarm send for all'>
+    <A INIT_10 {CheckAck="true" SecsItemsToCheck="ERACK"} 'ENABLE_ALL_EVENTS: S2F37 W * Enable/Disable Event Report'>
+    // undefined, must be added specifically
+    //<A INIT_11 {CheckAck="true" SecsItemsToCheck="ACKC5"} 'ECS: S2F15 W * New Equipment Constant Send'>
+  >
+>
+.
+
+// Example
+// <A {CheckAck="true" SecsItemsToCheck="ACKC5"} 'EAS: S5F3 W * Enable-disable alarm send'  > * manipulated SECS standard
+VFEI_TO_NONGEM_MESSAGES:
+<L
+    //<L MACH_CMD-CMD_TYPE
+    //    <A REQUEST {[PutSecsReplyToVfeiReply="<false|default:true>"][CheckAck="<false|default:true>"] [SecsItemsToCheck="<SecsItemName1, SecsItemName2, ...>"]} 'SECS-transaction-definition-header-pointer'> [* Description]
+    //>
+    // Example
+    //<L LOT_INFO_DOWNLOAD
+    //	<A REQUEST {CheckAck="true" SecsItemsToCheck="LIACK" PutSecsReplyToVfeiReply="true"} 'LID: S2F103 W'>
+    //>
+>
+.
+
+///////////////
+TRACE_DEFINITIONS:
+<L
+>
+.
+
+///////////////
+POLLING_EVENT_DEFINITIONS:
+<L
+>
+.
+
+///////////////
+SECSVALUE_TO_VFEITEXTVALUE_VARIABLES:
+<L
+
+	<L {VfeiName="PREVIOUS_PROCESS_STATE"}
+		<V {VfeiValue="INIT"} '0'>
+		<V {VfeiValue="IDLE"} '1'>
+		<V {VfeiValue="SETUP"} '2'>
+		<V {VfeiValue="READY"} '3'>
+		<V {VfeiValue="EXECUTING"} '4'>
+		<V {VfeiValue="PAUSE"} '5'>
+		<V {VfeiValue="ABORT"} '6'>
+		<V {VfeiValue="ALARM_PAUSE"} '7'>
+		<V {VfeiValue="ALARM_RECOVERY"} '8'>
+		<V {VfeiValue="END"} '9'>
+		<V {VfeiValue="ADJUSTMENT"} '10'>
+	>
+	<L {VfeiName="PROCESS_STATE"}
+		<V {VfeiValue="INIT"} '0'>
+		<V {VfeiValue="IDLE"} '1'>
+		<V {VfeiValue="SETUP"} '2'>
+		<V {VfeiValue="READY"} '3'>
+		<V {VfeiValue="EXECUTING"} '4'>
+		<V {VfeiValue="PAUSE"} '5'>
+		<V {VfeiValue="ABORT"} '6'>
+		<V {VfeiValue="ALARM_PAUSE"} '7'>
+		<V {VfeiValue="ALARM_RECOVERY"} '8'>
+		<V {VfeiValue="END"} '9'>
+		<V {VfeiValue="ADJUSTMENT"} '10'>
+	>
+	<L {VfeiName="CONTROL_STATE"}
+		<V {VfeiValue="LOCAL"} '4'>
+		<V {VfeiValue="REMOTE"} '5'>
+	>
+
+	<L {VfeiName="SPOOLSTATUS"}
+		<V {VfeiValue="NOT_ACTIVE"} '0'>
+		<V {VfeiValue="ACTIVE"} '1'>
+	>
+	<L {VfeiName="SPOOLFULL"}
+		<V {VfeiValue="NOT_FULL"} '0'>
+		<V {VfeiValue="FULL"} '1'>
+	>
+	<L {VfeiName="READYSCREEN"}
+		<V {VfeiValue="NOT_READY_SCREEN"} '0'>
+		<V {VfeiValue="READY_SCREEN"} '1'>
+	>
+	<L {VfeiName="PPCHGSTAT"}
+		<V {VfeiValue="COPY_RENAME"} '1'>
+		<V {VfeiValue="EDIT"} '2'>
+		<V {VfeiValue="DELETE"} '3'>
+	>
+	<L {VfeiName="FLAG_INITIAL"}
+		<V {VfeiValue="BEFORE_INITIAL"} '0'>
+		<V {VfeiValue="INITIALING"} '1'>
+		<V {VfeiValue="INITIAL_END"} '2'>
+	>
+	<L {VfeiName="PSS_CST_A"}
+		<V {VfeiValue="NOT_EXIST"} '0'>
+		<V {VfeiValue="EXISTS"} '1'>
+		<V {VfeiValue="PROCESSING"} '2'>
+		<V {VfeiValue="UNLOADING"} '3'>
+		<V {VfeiValue="END"} '4'>
+		<V {VfeiValue="CASSETTE_MISSING"} '5'>
+	>
+	<L {VfeiName="PSS_CST_B"}
+		<V {VfeiValue="NOT_EXIST"} '0'>
+		<V {VfeiValue="EXISTS"} '1'>
+		<V {VfeiValue="PROCESSING"} '2'>
+		<V {VfeiValue="UNLOADING"} '3'>
+		<V {VfeiValue="END"} '4'>
+		<V {VfeiValue="CASSETTE_MISSING"} '5'>
+	>
+
+>
+.
+
+PREDEFINED_FORMATTED_STATUS_LISTS:
+<L
+>
+.
+
+DATAVARIABLES:
+<L
+	//<SecsType [SecsName] {VfeiName="<name>" [VfeiType="<type>"]|default:SecsType [SecsType="<type>"]|default:SecsType [SecsValueToVfeiText="<true|default:false>"] [SecsValueAlignment="<left|right|default:none>"] [SecsValueWidth="<value>"]} SecsValue> * description
+	// complex reply as list
+	//[<L
+	//	<SecsType [SecsName] {VfeiName="<name>" [VfeiType="<type>"]|default:SecsType [SecsType="<type>"]|default:SecsType [SecsValueToVfeiText="<true|default:false>"] [SecsValueAlignment="<left|right|default:none>"] [SecsValueWidth="<value>"]} > * description
+	//>]
+	//60 2.Variables/Constant List 2.3. DFG8540 / DFG8560 Discrete Variable (DV) List DVID DVVAL Data Definition Host Access Accepted DVID DVNAME Format Bytes Unit Default Min Max Values Comment In Pro cess Re mote Local
+	<V DVID {VfeiName="EVENTLIMIT"} '20002'> * U4; 4 N/A N/A N/A N/A <Limit monitoring>
+	<V DVID {VfeiName="LIMITVARIABLE"} '20003'> * U4; 4 N/A N/A N/A N/A <Limit monitoring>
+	<V DVID {VfeiName="TRANSITIONTYPE"} '20004'> * B; 1 N/A 0 0 1 <Limit width transit direction> 1=Downward 0=Upward
+	<L
+		<V DVID {VfeiName="ALARMSSET"} '20005' > * U4; N/A N/A N/A N/A N/A
+		<L
+			<V {VfeiName="ALID"} > * Alarm ID
+		>
+	>
+	<V DVID {VfeiName="ALARMID"} '20006'> * U4; 4 N/A N/A N/A N/A Alarm ID
+	<V DVID {VfeiName="ALID"} '20007'> * U4; 4 N/A N/A N/A N/A Alarm ID
+	<V DVID {VfeiName="ALCD"} '20008'> * B; 1 N/A N/A N/A N/A Alarm code
+	<V DVID {VfeiName="ALTX"} '20009'> * A; n N/A N/A N/A N/A Alarm text
+	//61 2.Variables/Constant List DVVAL Data Definition Host Access Accepted DVID DVNAME Format Bytes Unit Default Min Max Values Comment In Pro cess Re mote Local
+	<V DVID {VfeiName="ST_WIR_CURR_CODE"} '20100'> * A; n N/A N/A N/A N/A (Option Wafer ID Reader) Wafer ID data (Read Complete)(Postbl)
+	<V DVID {VfeiName="BARCODE_A" ReplaceVfeiName="SCAN_LOT_ID"} '20101'> * A; n N/A N/A N/A N/A (Option)CST-A ID data
+	<V DVID {VfeiName="BARCODE_B" ReplaceVfeiName="SCAN_LOT_ID"} '20102'> * A; n N/A N/A N/A N/A (Option)CST-B ID data
+	<V DVID {VfeiName="ST_FTHKMEAS"} '20103'> * U4; 4 N/A N/A N/A N/A (Option)External Measure AVG data
+	<V DVID {VfeiName="ST_FTHKMEAS_MIN"} '20104'> * U4; 4 N/A N/A N/A N/A (Option)External Measure MIN data
+	<V DVID {VfeiName="ST_FTHKMEAS_MAX"} '20105'> * U4; 4 N/A N/A N/A N/A (Option)External Measure MAX data
+	<V DVID {VfeiName="ST_WIR_CODE_60"} '20106'> * A; n N/A N/A N/A N/A (Option Wafer ID Reader) Wafer ID data (Unloader)
+	<V DVID {VfeiName="ST_WIR_CODE_61"} '20107'> * A; n N/A N/A N/A N/A (Option Wafer ID Reader)Wafer ID data (External Measure)
+	<V DVID {VfeiName="WIR_RELIABILITY"} '20109'> * U4; 4 N/A N/A N/A N/A (Option Wafer ID Reader) (Lkx5 WID reliability check result (0 to 100%)) (Insight1701 WID Maximum score)
+	<V DVID {VfeiName="BARCODE_LOT_A"} '20110'> * A; 16 N/A N/A N/A N/A (Option)CST-A Lot ID data
+	<V DVID {VfeiName="BARCODE_CST_A"} '20111'> * A; 16 N/A N/A N/A N/A (Option) CST-A CST ID data
+	<V DVID {VfeiName="BARCODE_LOT_B"} '20112'> * A; 16 N/A N/A N/A N/A (Option)CST-B Lot ID data
+	<V DVID {VfeiName="BARCODE_CST_B"} '20113'> * A; 16 N/A N/A N/A N/A (Option)CST-B CST ID data
+	<V DVID {VfeiName="ST_FOUP_A_MAPINF"} '20114'> * A; 25 N/A N/A N/A N/A Example: 2 Wafers in the cassette. 11000 00000 00000 00000 00000 (Option) FOUP_A Mapping information
+	<V DVID {VfeiName="ST_FOUP_B_MAPINF"} '20115'> * A; 25 N/A N/A N/A N/A Example: 2 Wafers in the cassette. 11000 00000 00000 00000 00000 (Option) FOUP_B Mapping information
+	<V DVID {VfeiName="WIR_COMPTIME"} '20116'> * U4; 4 N/A N/A N/A N/A (Option Wafer ID Reader) WID reading time (msec)
+	//62 2.Variables/Constant List DVVAL Data Definition Host Access Accepted DVID DVNAME Format Bytes Unit Default Min Max Values Comment In Pro cess Re mote Local
+	<V DVID {VfeiName="ST_Z1_WAFER_ID" ReplaceVfeiName="WAFER_ID" VfeiType="A"} '21000'> * A; 4 N/A N/A N/A N/A Z1 Axis Wafer ID
+	<V DVID {VfeiName="ST_Z2_WAFER_ID" ReplaceVfeiName="WAFER_ID" VfeiType="A"} '21001'> * A; 4 N/A N/A N/A N/A Z2 Axis Wafer ID
+	<V DVID {VfeiName="ST_Z1_SPDL_CUR" ReplaceVfeiName="MAX_CURRENT"} '21002'> * U2; 2 mA N/A N/A N/A Z1 Axis Max Current
+	<V DVID {VfeiName="ST_Z2_SPDL_CUR" ReplaceVfeiName="MAX_CURRENT"} '21003'> * U2; 2 mA N/A N/A N/A Z2 Axis Max Current
+	<V DVID {VfeiName="ST_Z1_ORG_MAX" ReplaceVfeiName="ORIG_THICKNESS"} '21004'> * U4; 4 nm N/A N/A N/A Z1 Axis Org Max Thickness
+	<V DVID {VfeiName="ST_Z2_ORG_MAX" ReplaceVfeiName="ORIG_THICKNESS"} '21005'> * U4; 4 nm N/A N/A N/A Z2 Axis Org Max Thickness
+	<V DVID {VfeiName="ST_Z1_FIN_THICK" ReplaceVfeiName="FIN_THICKNESS" VfeiType="U4"} '21006'> * U4; 4 nm N/A N/A N/A Z1 Axis Finish Thickness
+	<V DVID {VfeiName="ST_Z2_FIN_THICK" ReplaceVfeiName="FIN_THICKNESS" VfeiType="U4"} '21007'> * U4; 4 nm N/A N/A N/A Z2 Axis Finish Thickness
+	<V DVID {VfeiName="ST_TT_CTNAME_Z1"} '21019'> * A; N N/A N/A N/A N/A "A","B","C" Z1 Axis Chuck Table
+	<V DVID {VfeiName="ST_TT_CTNAME_Z2"} '21020'> * A; N N/A N/A N/A N/A "A","B","C" Z2 Axis Chuck Table
+>
+.
+
+
+//section statusvariables of the equipment
+STATUSVARIABLES:
+<L
+    //<SecsType [SecsName] {VfeiName="<name>" [VfeiType="<type>"]|default:SecsType [SecsType="<type>"]|default:SecsType [SecsValueToVfeiText="<true|default:false>"] [SecsValueAlignment="<left|right|default:none>"] [SecsValueWidth="<value>"]} SecsValue> * description
+	// complex reply as list
+	//[<L
+	//	<SecsType [SecsName] {VfeiName="<name>" [VfeiType="<type>"]|default:SecsType [SecsType="<type>"]|default:SecsType [SecsValueToVfeiText="<true|default:false>"] [SecsValueAlignment="<left|right|default:none>"] [SecsValueWidth="<value>"]} > * description
+	//>]
+	//used internal for EQC compatibility
+	<V SVID {VfeiName="VfeiControlState"} '0'> * used for compatibility reasons
+	//equipment status variables
+	//P5. SVVAL Data Definition Host Access Accepted SVID SVNAME Format Bytes Unit Default Min Max Values Comment In Pro cess Re mote Local
+	<L
+		<V SVID {VfeiName="ALARMSENABLED"} '1'> * U4; N N/A N/A N/A N/A
+		<L
+			<V {VfeiName="ALID"} > * Alarm ID
+		>
+	>
+	<V SVID {VfeiName="CLOCK"} '2'> * A; 16/12 N/A N/A N/A N/A Current Date&Time Format Control : TimeFormat(ECID:4010) 0: 12Byte YYMMDDHHmmss 1: 16Byte YYYYMMDDHHmmsscc
+	<V SVID {VfeiName="CONTROL_STATE" VfeiType="A" SecsValueToVfeiText="true"} '3' > * B; 1 N/A N/A N/A N/A 0x04 = Local 0x05 = Remote Online State
+	<L
+		<V SVID {VfeiName="EVENTSENABLED"} '4'> * U4; N N/A N/A N/A N/A Enabled event list
+		<L
+			<V {VfeiName="CEID"}> * Collection ID
+		>
+
+	>
+	<V SVID {VfeiName="PPEXECNAME"} '5'> * A; N N/A N/A N/A N/A PPID(s) of the currently selected Process Program(s)
+	//P6 2.Variables/Constant List SVVAL Data Definition Host Access Accepted SVID SVNAME Format Bytes Unit Default Min Max Values Comment In Pro cess Re mote Local
+	<V SVID {VfeiName="PREVIOUS_PROCESS_STATE" VfeiType="A" SecsValueToVfeiText="true"} '6' > * U1; 1 N/A N/A N/A N/A 0 = INIT 1 = IDLE 2 = SETUP 3 = READY 4 = EXECUTING 5 = PAUSE 6 = ABORT 7 = ALARM_PAUSE 8 = ALARM_RECOVERY 9 = END 10= ADJUSTMENT
+	<V SVID {VfeiName="PROCESS_STATE" VfeiType="A" SecsValueToVfeiText="true"} '7' > * U1; 1 N/A N/A N/A N/A :
+	//Spool Data
+	<V SVID {VfeiName="SPOOLCOUNTACTUAL"} '8'> * U4; 4 N/A N/A N/A N/A Count of the messages actually in spool area
+	<V SVID {VfeiName="SPOOLCOUNTTOTAL"} '9'> * U4; 4 N/A N/A N/A N/A Total count of primary message in spool area
+	<V SVID {VfeiName="SPOOLFULLTIME"} '10'> * A; 16 N/A N/A N/A N/A Timestamp when the spool last became full.
+	<V SVID {VfeiName="SPOOLSTARTTIME"} '11'> * A; 16 N/A N/A N/A N/A Timestamp when spooling was last activated.
+	<V SVID {VfeiName="SPOOLSTATUS" VfeiType="A" SecsValueToVfeiText="true"} '12'> * U1; 1 N/A N/A N/A N/A 0=Not Active 1=Active Current spool state
+	<V SVID {VfeiName="SPOOLFULL" VfeiType="A" SecsValueToVfeiText="true"} '13'> * U1; 1 N/A N/A N/A N/A 0=Not Full 1=Full Whether the current spool area is full or not full.
+	<V SVID {VfeiName="READYSCREEN" VfeiType="A" SecsValueToVfeiText="true"} '20'> * U4; 4 N/A N/A N/A N/A 0=Not Ready Screen 1=Ready Screen Full Auto ready screen state
+	//P7 2.Variables/Constant List SVVAL Data Definition Host Access Accepted SVID SVNAME Format Bytes Unit Default Min Max Values Comment In Pro cess Re mote Local
+	<V SVID {VfeiName="ST_WAFER_ID_1" ReplaceVfeiName="WAFER_ID" } '701'> * A; 4 N/A N/A N/A N/A WAFER DETECT:Wafer No WAFER NONE:@-00 Robot Load Wafer No
+	<V SVID {VfeiName="ST_WAFER_ID_2"} '702'> * A; 4 N/A N/A N/A N/A WAFER DETECT:Wafer No WAFER NONE:@-00 Positioning Table Wafer No
+	<V SVID {VfeiName="ST_WAFER_ID_3"} '703'> * A; 4 N/A N/A N/A N/A WAFER DETECT:Wafer No WAFER NONE:@-00 Transfer Arm 1 Wafer No
+	<V SVID {VfeiName="ST_WAFER_ID_4"} '704'> * A; 4 N/A N/A N/A N/A WAFER DETECT:Wafer No WAFER NONE:@-00 Front C.Table Wafer No (Before Processing)
+	<V SVID {VfeiName="ST_WAFER_ID_5"} '705'> * A; 4 N/A N/A N/A N/A WAFER DETECT:Wafer No WAFER NONE:@-00 Z1 C.Table Wafer No
+	<V SVID {VfeiName="ST_WAFER_ID_6"} '706'> * A; 4 N/A N/A N/A N/A WAFER DETECT:Wafer No WAFER NONE:@-00 Z2 C.Table Wafer No
+	<V SVID {VfeiName="ST_WAFER_ID_7"} '707'> * A; 4 N/A N/A N/A N/A WAFER DETECT:Wafer No WAFER NONE:@-00 Front C.Table Wafer No (After Processing)
+	<V SVID {VfeiName="ST_WAFER_ID_8"} '708'> * A; 4 N/A N/A N/A N/A WAFER DETECT:Wafer No WAFER NONE:@-00 Transfer Arm 2 Wafer No
+	<V SVID {VfeiName="ST_WAFER_ID_9"} '709'> * A; 4 N/A N/A N/A N/A WAFER DETECT:Wafer No WAFER NONE:@-00 Spinner Table Wafer No
+	<V SVID {VfeiName="ST_WAFER_ID_10"} '710'> * A; 4 N/A N/A N/A N/A WAFER DETECT:Wafer No WAFER NONE:@-00 Robot Unload Wafer No
+	<V SVID {VfeiName="ST_WAFER_ID_12"} '712'> * A; 4 N/A N/A N/A N/A WAFER DETECT:Wafer No WAFER NONE:@-00 (Option)Unloader Unit Wafer No
+	//P8 2.Variables/Constant List SVVAL Data Definition Host Access Accepted SVID SVNAME Format Bytes Unit Default Min Max Values Comment In Pro cess Re mote Local
+	<V SVID {VfeiName="TIME"} '801'> * A; 16/12 N/A N/A N/A N/A Current Date&Time Format Control : TimeFormat(ECID:4010) 0: 12Byte YYMMDDHHmmss 1: 16Byte YYYYMMDDHHmmsscc
+	<V SVID {VfeiName="CURALMID"} '810'> * U4; 4 N/A N/A N/A N/A Set / Release ALID
+	<V SVID {VfeiName="PPCHGNAME"} '813'> * A; N N/A N/A N/A N/A PPID operated by an operator.
+	<V SVID {VfeiName="PPCHGSTAT" VfeiType="A" SecsValueToVfeiText="true"} '814'> * U1; 1 N/A N/A N/A N/A 1 = Copy,Rename 2 = Edit 3 = Delete Operator operation for a process program.
+	<V SVID {VfeiName="LOTID_T"} '853'> * A; 16 N/A N/A N/A N/A LOTID T
+	<V SVID {VfeiName="PPID_T"} '854'> * A; 8 N/A N/A N/A N/A PPID T
+	<V SVID {VfeiName="LOTID_A"} '903'> * A; 16 N/A N/A N/A N/A LOTID A
+	<V SVID {VfeiName="PPID_A"} '904'> * A; 8 N/A N/A N/A N/A PPID A
+	<V SVID {VfeiName="LOADED_WAFER_A"} '905'> * U1; 1 N/A N/A N/A N/A Load Wafer Cassette A
+	<V SVID {VfeiName="UNLOADED_WAFER_A"} '906'> * U1; 1 N/A N/A N/A N/A Unload Wafer Cassette A
+	<V SVID {VfeiName="LOTID_B"} '953'> * A; 16 N/A N/A N/A N/A LOTID B
+	<V SVID {VfeiName="PPID_B"} '954'> * A; 8 N/A N/A N/A N/A PPID B
+	<V SVID {VfeiName="LOADED_WAFER_B"} '955'> * U1; 1 N/A N/A N/A N/A Load Wafer Cassette B
+	<V SVID {VfeiName="UNLOADED_WAFER_B"} '956'> * U1; 1 N/A N/A N/A N/A Unload Wafer Cassette B
+	//P9 2.Variables/Constant List SVVAL Data Definition Host Access Accepted SVID SVNAME Format Bytes Unit Default Min Max Values Comment In Pro cess Re mote Local
+	<V SVID {VfeiName="FLAG_INITIAL" VfeiType="A" SecsValueToVfeiText="true"} '1003'> * U1; 1 N/A N/A N/A N/A 0 = Before initial 1 = Initialing 2 = Initial end Init status
+	<V SVID {VfeiName="PSS_CST_A" VfeiType="A" SecsValueToVfeiText="true"} '1004'> * U1; 1 N/A N/A N/A N/A 0 = Not exist 1 = Exists 2 = Processing 3 = Unloading 4 = End 5 = Cassette missing Port A state
+	<V SVID {VfeiName="PSS_CST_B" VfeiType="A" SecsValueToVfeiText="true"} '1005'> * U1; 1 N/A N/A N/A N/A 0 = Not exist 1 = Exists 2 = Processing 3 = Unloading 4 = End 5 = Cassette missing Port B state
+	//P10 2.Variables/Constant List SVVAL Data Definition Host Access Accepted SVID SVNAME Format Bytes Unit Default Min Max Values Comment In Pro cess Re mote Local
+	<V SVID {VfeiName="ST_Z1_ELECUR"} '2000'> * U2; 2 mA N/A 0 25000 Z1 Spindle Current
+	<V SVID {VfeiName="ST_Z2_ELECUR"} '2001'> * U2; 2 mA N/A 0 25000 Z2 Spindle Current
+	<V SVID {VfeiName="ST_Z1_SPDL_RPM"} '2002'> * I2; 2 rpm N/A -7000 7000 Z1 Spindle RPM
+	<V SVID {VfeiName="ST_Z2_SPDL_RPM"} '2003'> * I2; 2 rpm N/A 7000 7000 Z2 Spindle RPM
+	<V SVID {VfeiName="ST_Z1_WHL_WEAR"} '2004'> * U2; 2 nm N/A 0 2000 Z1 Wheel Wear
+	<V SVID {VfeiName="ST_Z2_WHL_WEAR"} '2005'> * U2; 2 nm N/A 0 2000 Z2 Wheel Wear
+	<V SVID {VfeiName="ST_Z1_USABLE_TOOTH"} '2006'> * U4; 4 nm 4000000 0 10000000 Z1 Usable Tooth
+	<V SVID {VfeiName="ST_Z2_USABLE_TOOTH"} '2007'> * U4; 4 nm 4000000 0 10000000 Z2 Usable Tooth
+	<V SVID {VfeiName="ST_Z1_WHL_WEAR_RATIO"} '2008'> * U4; 4 nm/p N/A 0 1000000 Z1 Wheel Wear Ratio
+	<V SVID {VfeiName="ST_Z2_WHL_WEAR_RATIO"} '2009'> * U4; 4 nm/p N/A 0 1000000 Z2 Wheel Wear Ratio
+	<V SVID {VfeiName="ST_Z1_ESTIMATED_WAFERS"} '2010'> * U4; 4 pcs N/A 0 999999 Z1 Estimated Wafers
+	<V SVID {VfeiName="ST_Z2_ESTIMATED_WAFERS"} '2011'> * U4; 4 pcs N/A 0 999999 Z2 Estimated Wafers
+	<V SVID {VfeiName="ST_Z1_GROUND_WAFERS"} '2012'> * U4; 4 pcs N/A 0 999999 Z1 Ground Wafers
+	<V SVID {VfeiName="ST_Z2_GROUND_WAFERS"} '2013'> * U4; 4 pcs N/A 0 999999 Z2 Ground Wafers
+	<V SVID {VfeiName="ST_TOTAL_WAFERS"} '2014'> * U4; 4 pcs N/A 0 999999 Total Wafers
+	<V SVID {VfeiName="ST_TOTAL_TIME"} '2015'> * U4; 4 min N/A 0 999999 Total Grinding Time
+	<V SVID {VfeiName="ST_WARMUP_TIME"} '2016'> * U4; 4 min 30 0 999999 Warm up Time
+	<V SVID {VfeiName="ST_Z1_COOLANT_WATER"} '2017'> * A; m N/A N/A N/A N/A Coolant Water
+	<V SVID {VfeiName="ST_Z2_COOLANT_WATER"} '2018'> * A; m N/A N/A N/A N/A Coolant Water
+	<V SVID {VfeiName="ST_Z1_COOLING_WATER"} '2019'> * A; m N/A N/A N/A N/A Cooling Water
+	<V SVID {VfeiName="ST_Z2_COOLING_WATER"} '2020'> * A; m N/A N/A N/A N/A Cooling Water
+	<V SVID {VfeiName="ST_Z1_TOTAL_WEAR"} '2021'> * U4; 4 nm N/A 0 10000000 Z1 Wheel Total Wear
+	<V SVID {VfeiName="ST_Z2_TOTAL_WEAR"} '2022'> * U4; 4 nm N/A 0 10000000 Z2 Wheel Total Wear
+	//P11 2.Variables/Constant List SVVAL Data Definition Host Access Accepted SVID SVNAME Format Bytes Unit Default Min Max Values Comment In Pro cess Re mote Local
+	<V SVID {VfeiName="ST_Z1_COOLANT_QTY"} '2023'> * U4; 4 L/ms N/A N/A N/A (8540:Optiion) Z1 Cooling Water
+	<V SVID {VfeiName="ST_Z2_COOLANT_QTY"} '2024'> * U4; 4 L/ms N/A N/A N/A (8540:Option) Z2 Cooling Water
+	<V SVID {VfeiName="ST_Z1_NOZZLE_QTY"} '2025'> * U4; 4 L/ms N/A N/A N/A (8540:Option) Z1 Inner Nozzle
+	<V SVID {VfeiName="ST_Z2_NOZZLE_QTY"} '2026'> * U4; 4 L/ms N/A N/A N/A (8540:Option) Z2 Inner Nozzle
+	<V SVID {VfeiName="ST_TEMP_VAL"} '2027'> * U4; 4 N/A N/A N/A N/A (Option) Z1 Grinding Department
+	<V SVID {VfeiName="ST_TEMP_VAL_1"} '2028'> * U4; 4 N/A N/A N/A N/A (Option) Z2 Grinding Department
+	//P12 2.Variables/Constant List SVVAL Data Definition Host Access Accepted SVID SVNAME Format Bytes Unit Default Min Max Values Comment In Pro cess Re mote Local
+	<V SVID {VfeiName="ST_PRESS_VAL_0"} '2100'> * I2; 2 kPa N/A -100 999 T_arm1 Vac. sensor
+	<V SVID {VfeiName="ST_PRESS_VAL_1"} '2101'> * I2; 2 kPa N/A -100 999 T_arm2 Vac. sensor
+	<V SVID {VfeiName="ST_PRESS_VAL_2"} '2102'> * I2; 2 kPa N/A -100 999 S/T Vac. sensor
+	<V SVID {VfeiName="ST_PRESS_VAL_3"} '2103'> * I2; 2 kPa N/A -100 999 Robot pick Vac. sensor
+	<V SVID {VfeiName="ST_PRESS_VAL_4"} '2104'> * I2; 2 kPa N/A -100 999 C/T A Vac. sensor
+	<V SVID {VfeiName="ST_PRESS_VAL_5"} '2105'> * I2; 2 kPa N/A -100 999 C/T B Vac. sensor
+	<V SVID {VfeiName="ST_PRESS_VAL_6"} '2106'> * I2; 2 kPa N/A -100 999 C/T C Vac. sensor
+	<V SVID {VfeiName="ST_PRESS_VAL_7"} '2107'> * I2; 2 kPa N/A -100 999 T/T placement Vac. sensor
+	//<V SVID {VfeiName="ST_PRESS_VAL_8" ReplaceVfeiName="Air_Pressure_Main"} '2108'> * I2; 2 kPa N/A -100 999 Main air pressure
+	<V SVID {VfeiName="MAIN_AIR_PRESSURE"} '2108'> * I2; 2 kPa N/A -100 999 Main air pressure
+	//<V SVID {VfeiName="ST_PRESS_VAL_9"} '2109'> * I2; 2 kPa N/A -100 999 Main water pressure
+	<V SVID {VfeiName="MAIN_WATER_PRESSURE"} '2109'> * I2; 2 kPa N/A -100 999 Main water pressure
+	<V SVID {VfeiName="MAIN_VACUUM_PRESSURE"} '2110'> * I2; 2 kPa N/A -100 999 Main Vac. sensor
+	//<V SVID {VfeiName="ST_PRESS_VAL_10"} '2110'> * I2; 2 kPa N/A -100 999 Main Vac. sensor
+	<V SVID {VfeiName="ST_PRESS_VAL_11"} '2111'> * I2; 2 kPa N/A -100 999 Spare air pressure SW. (main)
+	<V SVID {VfeiName="ST_PRESS_VAL_12"} '2112'> * I2; 2 kPa N/A -100 999 Spare air pressure SW. (spare tank)
+	<V SVID {VfeiName="ST_PRESS_VAL_13"} '2113'> * I2; 2 kPa N/A -100 999 (Option)Unloader Mid table Vac. sensor
+	<V SVID {VfeiName="ST_PRESS_VAL_14"} '2114'> * I2; 2 kPa N/A -100 999 (Option)Unloader Vac. sensor
+	<V SVID {VfeiName="ST_PRESS_VAL_15"} '2115'> * I2; 2 kPa N/A -100 999 (Option)Pos table Vac. sensor
+	//P13 2.Variables/Constant List SVVAL Data Definition Host Access Accepted SVID SVNAME Format Bytes Unit Default Min Max Values Comment In Pro cess Re mote Local
+	//GEM
+	<V SVID {VfeiName="INITCOMMSTATE"} '10000'> * A; 2 N/A 0 0 2 Host Communicate Function
+	<V SVID {VfeiName="ESTCOMMTIMEOUT"} '10001'> * U2; 2 Sec 30 10 240 Establish Communication Timeout Defines the delay timer in second between attempts to send S1F13.
+	<V SVID {VfeiName="OPENTRANSNDMAX"} '10038'> * U2; 2 N/A 0 0 100 Send Open Max
+	<V SVID {VfeiName="OPENTRANRCVMAX"} '10039'> * U2; 2 N/A 0 0 100 Receive Open Max
+	<V SVID {VfeiName="INITCONTROLSTATE"} '10031'> * B; 1 N/A 2 1 2 1(OnLine)/2(OffLine) Initial State
+	<V SVID {VfeiName="ONLINESUBSTATE"} '10032'> * B; 1 N/A 4 4 5 4: Online / Local 5: Online / Remote Online SubState
+	<V SVID {VfeiName="OFFLINESUBSTATE"} '10033'> * B; 1 N/A 2 1 3 1:Equipment Offline (Equipment Offline) 2:Attempt Online (Attempt Online) 3:Host Offline(HOST Offline) Offline SubState
+	<V SVID {VfeiName="ONLINEFAILED"} '10034'> * B; 1 N/A 1 1 3 1:Equipment Offline (Equipment Offline) 3:HOST Offline(HOST Offline) Online Failure
+	<V SVID {VfeiName="CONVERSATIONTIMEOUT"} '10002'> * U2; 2 sec 120 1 120 Conversation Defines the conversation timer for S7F3.
+	<V SVID {VfeiName="PROTOCOL"} '10035'> * A; n N/A HSMS-SS N/A N/A HSMS-SS / SECS-1 Protocol Type
+	<V SVID {VfeiName="COMM_SCENARIO"} '10036'> * A; n N/A USE N/A N/A USE / PASS S1F13/S1F14 Scenario
+	<V SVID {VfeiName="TIMEFORMAT"} '10022'> * B; 1 N/A 1 0 1 0: 12 Byote YYMMDDhhmmss 1: 16 Byote YYYYMMDDhhmmssc Time Format
+	<V SVID {VfeiName="TIMESET"} '10037'> * A; n N/A ENABLE N/A N/A ENABLE / DISABLE Time Set(S2F17)
+	//P14 2.Variables/Constant List SVVAL Data Definition Host Access Accepted SVID SVNAME Format Bytes Unit Default Min Max Values Comment In Pro cess Re mote Local
+	<V SVID {VfeiName="AUTOPAUSE"} '10043'> * A; n N/A DISABLE N/A N/A ENABLE / DISABLE / COM_DISABLE Auto PAUSE in case of Comm-Error
+	<V SVID {VfeiName="FATIMEADJUST"} '10044'> * A; n N/A DISABLE N/A N/A ENABLE / DISABLE Time Set (S2F17) for EXECUTING
+	<V SVID {VfeiName="RECIIDFIXEDLEN"} '10045'> * U4; 4 N/A 0 0 25 Recipe ID Fixed Length Format
+	<V SVID {VfeiName="NULLCONVERTMODE"} '10046'> * A; n N/A DISABLE N/A N/A ENABLE / DISABLE Null Conveter Mode
+	//P15 2.Variables/Constant List SVVAL Data Definition Host Access Accepted SVID SVNAME Format Bytes Unit Default Min Max Values Comment In Pro cess Re mote Local
+	//SECS-1
+	<V SVID {VfeiName="DEVID"} '10005'> * U2 2 N/A 0 0 32767 Device ID Identifier assigned to the equipment.
+	<V SVID {VfeiName="GEM_BRATE"} '10004'> * U2; 2 bps 9600 300 9600 300/1200/2400/4800/9600/19200 Baud Rate Set serial line speed.
+	<V SVID {VfeiName="COMPORT"} '10040'> * U2; 2 N/A 3 N/A N/A 3:COM3 4:COM4 Port Number
+	<V SVID {VfeiName="CONTENTION"} '10041'> * A; N N/A MASTER N/A N/A MASTER / SLAVE Contention
+	<V SVID {VfeiName="DUP"} '10042'> * A; N N/A YES N/A N/A YES / NO Duplication Check
+	<V SVID {VfeiName="T1"} '10006'> * U2; 2 ms 500 100 10000 T1 Character Character timeout value
+	<V SVID {VfeiName="T2"} '10007'> * U2; 2 ms 10000 200 25000 T2 Protocl Protocol timeout value
+	<V SVID {VfeiName="T3"} '10008'> * U4; 4 ms 45000 1000 120000 T3 Reply Reply timeout value
+	<V SVID {VfeiName="T4"} '10009'> * U4; 4 ms 45000 1000 120000 T4 Block Multi-block messages timeout value
+	<V SVID {VfeiName="RTY"} '10026'> * U1; 1 times 3 0 31 Retry The maximum number of send retries allowed.
+	<V SVID {VfeiName="INIT"} '10003'> * U2; 2 N/A 0 0 65535 Initial Value Initial value to set transaction Id in system byte to be unique.
+	//P16 2.Variables/Constant List SVVAL Data Definition Host Access Accepted SVID SVNAME Format Bytes Unit Default Min Max Values Comment In Pro cess Re mote Local
+	//HSMS-SS
+	<V SVID {VfeiName="HOSTNAME"} '10015'> * A; n N/A N/A N/A N/A Remote Host Remote Node IP Address.
+	<V SVID {VfeiName="HSMS_PORTNO"} '10016'> * U2; 2 N/A 32000 0 65535 Port Number
+	<V SVID {VfeiName="MODE"} '10014'> * A; n N/A ACTIVE N/A N/A PASSIVE / ACTIVE Control Mode
+	<V SVID {VfeiName="REMOTECONFIRM"} '10017'> * A; n N/A YES N/A N/A YES / NO Remote Confirm
+	<V SVID {VfeiName="T5"} '10010'> * U4; 4 ms 10000 1000 240000 T5 Separate HSMS: Separation Timeout
+	<V SVID {VfeiName="T6"} '10011' > * U4; 4 ms 5000 1000 240000 T6 Transaction HSMS: Control Transaction Timeout
+	<V SVID {VfeiName="T7"} '10012' > * U4; 4 ms 10000 1000 240000 T7 Select HSMS: Selected Timeout
+	<V SVID {VfeiName="T8"} '10013' > * U4; 4 ms 5000 1000 120000 T8 Character HSMS: an interruption between characters on network.
+	//P17 2.Variables/Constant List SVVAL Data Definition Host Access Accepted SVID SVNAME Format Bytes Unit Default Min Max Values Comment In Pro cess Re mote Local
+	//Spooling
+	<V SVID {VfeiName="SPOOL"} '10021' > * B; 1 N/A 0 0 1 0= PASS 1= USE Spool Function Whether the spool is used or not.
+	<V SVID {VfeiName="MAXSPOOLTRANSMIT"} '10018' > * U4; 4 N/A 1 0 999 0=Spooling ALL Max Spool Transmit Maximum number of messages for transmitting from the spool in response to an S6F23
+	<V SVID {VfeiName="OWSPOOL"} '10019' > * Boolean; 1 N/A 0 0 1 0=FALSE 1=TRUE Over Write Spool Indicate either to overwrite data in the spool area or to stop spooling whenever the spool area limits are exceeded
+	<V SVID {VfeiName="SPOOLMAX"} '10020' > * U4; 4 KB 100 100 99999 Spool Max Storage Spool file maximum size
+	//P18 2.Variables/Constant List SVVAL Data Definition Host Access Accepted SVID SVNAME Format Bytes Unit Default Min Max Values Comment In Pro cess Re mote Local
+	//Software Information
+	<V SVID {VfeiName="MAC_NO"} '10023'>  * A; 20 6 N/A N/A N/A N/A S1F1/F2,S1F13/F14 Equipment Model Name
+	<V SVID {VfeiName="HOST_XXXX"} '10024'> * A; 6 N/A N/A N/A N/A S1F1/F2,S1F13/F14 Software Revision of Communication Software.
+	<V SVID {VfeiName="SOFTREV"} '10025'> * A; 6 N/A N/A N/A N/A Software Revision of Machine Control Software.
+	//P19 2.Variables/Constant List SVVAL Data Definition Host Access Accepted SVID SVNAME Format Bytes Unit Default Min Max Values Comment In Pro cess Re mote Local
+	//WARM-UP
+	<V SVID {VfeiName="WRM_TTBL"} '11000'> * A; 7 N/A N/A N/A N/A Turntable Index (Moving)
+	<V SVID {VfeiName="WRM_TTBL_TIME"} '11001'> * U4; 4 ms N/A 0 500000 Turntable Index (Interval)
+	<V SVID {VfeiName="WRM_SPN"} '11002'> * A; 7 N/A N/A N/A N/A Spinner Table Clean (Moving)
+	<V SVID {VfeiName="WRM_SPN_TIME"} '11003'> * U4; 4 ms N/A 0 500000 Spinner Table Clean (Interval)
+	<V SVID {VfeiName="WRM_CHUCK_WASH"} '11004'> * A; 7 N/A N/A N/A N/A Chuck Table Clean
+	<V SVID {VfeiName="WRM_UP_AFTER_AUTO"} '11005'> * A; 7 N/A N/A N/A N/A Warm-up After Auto
+	<V SVID {VfeiName="WRM_UP_TIME"} '11006'> * U2; 2 min N/A 1 999 Warm -up Time
+	<V SVID {VfeiName="WRM_SPDL_COOLANT"} '11007'> * A; 7 N/A N/A N/A N/A Spindle 1 (Coolant )
+	<V SVID {VfeiName="WRM_SPDL_RPM"} '11008'> * U2; 2 rpm N/A N/A N/A Spindle 1 (Rotate)
+	<V SVID {VfeiName="WRM_SPDL_COOLANT_1"} '11009'> * A; 7 N/A N/A N/A N/A Spindle 2 (Coolant)
+	<V SVID {VfeiName="WRM_SPDL_RPM_1"} '11010'> * U2; 2 rpm N/A N/A N/A Spindle 2 (Rotate)
+	<V SVID {VfeiName="WRM_CHUCK_AIRBLOW"} '11011'> * A; 7 N/A N/A N/A N/A Chuck Table A (Air Blow)
+	<V SVID {VfeiName="WRM_CHUCK_RPM"} '11012'> * I2; 2 rpm N/A N/A N/A Chuck Table A (Rotate)
+	<V SVID {VfeiName="WRM_CHUCK_AIRBLOW_1"} '11013'> * A; 7 N/A N/A N/A N/A Chuck Table B (Air blow)
+	<V SVID {VfeiName="WRM_CHUCK_RPM_1"} '11014'> * I2; 2 rpm N/A N/A N/A Chuck Table B (Rotate)
+	<V SVID {VfeiName="WRM_CHUCK_AIRBLOW_2"} '11015'> * A; 7 N/A N/A N/A N/A Chuck Table C (Air blow)
+	<V SVID {VfeiName="WRM_CHUCK_RPM_2"} '11016'> * I2; 2 rpm N/A N/A N/A Chuck Table C (Rotate)
+	<V SVID {VfeiName="WRM_SPDL_CLNTSAVE"} '11017'> * A; 7 N/A N/A N/A N/A Wheel Coolant (Save Mode)
+	<V SVID {VfeiName="WRM_CHUCK_WATSAVE"} '11018'> * A; 7 N/A N/A N/A N/A Chuck Table Blow (Save Mode)
+	<V SVID {VfeiName="WRM_COOLANT_CTRL"} '11019'> * A; N N/A N/A N/A N/A (Option)Spindle 1 Coolant Select
+	<V SVID {VfeiName="WRM_COOLANT_CTRL_1"} '11020'> * A; N N/A N/A N/A N/A (Option)Spindle 2 Coolant Select
+	//P20 2.Variables/Constant List SVVAL Data Definition Host Access Accepted SVID SVNAME Format Bytes Unit Default Min Max Values Comment In Pro cess Re mote Local
+	<V SVID {VfeiName="PPH_DRESS_ID"} '12000'> * A; N N/A N/A N/A N/A ID
+	<V SVID {VfeiName="PPH_DRESS_CMNT"} '12001'> * A; N N/A N/A N/A N/A Comment
+	<V SVID {VfeiName="PPD_DRESS_AXIS"} '12002'> * A; 2 N/A N/A N/A N/A Z1, Z2 Dress Axis
+	<V SVID {VfeiName="PPD_DRESSER_THICK"} '12003'> * U4; 4 nm N/A 0 2500000 Dresser Thickness
+	<V SVID {VfeiName="PPD_DRESS_SPDL_RPM"} '12004'> * U4; 4 rpm N/A 1000 7000 Spindle RPM
+	<V SVID {VfeiName="PPD_DRESS_AIR_CUT"} '12005'> * U4; 4 nm N/A 0 1000000 Air cut
+	<V SVID {VfeiName="PPD_DRESSING_AMT"} '12006'> * U4; 4 nm N/A 0 2500000 Dressing amount
+	<V SVID {VfeiName="PPD_DRESS_SPEED"} '12007'> * U4; 4 nm/s N/A 0 80000 Feed Rate
+	<V SVID {VfeiName="PPD_DRESS_CT_RPM"} '12008'> * I2; 2 rpm N/A -300 300 Chuck Table RPM
+	<V SVID {VfeiName="PPD_DRESS_PROCS_TIME"} '12009'> * U2; 2 sec N/A 1 300 Process time
+	//P21 2.Variables/Constant List SVVAL Data Definition Host Access Accepted SVID SVNAME Format Bytes Unit Default Min Max Values Comment In Pro cess Re mote Local
+	//SELF GRIND
+	<V SVID {VfeiName="PPH_SELF_ID"} '13000'> * A; n N/A N/A N/A N/A ID
+	<V SVID {VfeiName="PPH_CMNT"} '13001'> * A; n N/A N/A N/A N/A Comment
+	<V SVID {VfeiName="PPD_SELF_AXIS"} '13002'> * A; 2 N/A N/A N/A N/A Z1 / Z2 Self Grind Axis
+	<V SVID {VfeiName="PPD_SELF_SPDL_RPM"} '13003'> * U2; 2 rpm N/A 1000 7000 Spindle RPM
+	<V SVID {VfeiName="PPD_SELF_GRIND_AMT"} '13004'> * U4; 4 nm N/A 0 2500000 Self Grind Amount
+	<V SVID {VfeiName="PPD_SELF_P1P2_AMT"} '13005'> * U4; 4 nm N/A 0 2500000 P1 -> P2 Amount
+	<V SVID {VfeiName="PPD_SELF_P2P3_AMT"} '13006'> * U4; 4 nm N/A 0 2500000 P2 -> P3 Amount
+	<V SVID {VfeiName="PPD_SELF_AIR_CUT"} '13007'> * U4; 4 nm N/A 0 1000000 Air cut
+	<V SVID {VfeiName="PPD_SELF_P1_THICK"} '13008'> * I4; 4 nm N/A N/A N/A P1 Thick
+	<V SVID {VfeiName="PPD_SELF_P1_SPEED"} '13009'> * U4; 4 nm/s N/A 0 80000 P1 Speed
+	<V SVID {VfeiName="PPD_SELF_P1_RPM"} '13010'> * I2; 2 rpm N/A -300 300 P1 Chuck Table RPM
+	<V SVID {VfeiName="PPD_SELF_P2_THICK"} '13011'> * I4; 4 nm N/A N/A N/A P2 Thick
+	<V SVID {VfeiName="PPD_SELF_P2_SPEED"} '13012'> * U4; 4 nm/s N/A 0 80000 P2 Speed
+	<V SVID {VfeiName="PPD_SELF_P2_RPM"} '13013' > * I2; 2 rpm N/A -300 300 P2 Chuck Table RPM
+	<V SVID {VfeiName="PPD_SELF_P3_THICK"} '13014' > * I4; 4 nm N/A N/A N/A P3 Thick
+	<V SVID {VfeiName="PPD_SELF_P3_SPEED"} '13015' > * U4; 4 nm/s N/A 0 80000 P3 Speed
+	<V SVID {VfeiName="PPD_SELF_P3_RPM"} '13016'> * I2; 2 rpm N/A -300 300 P3 Chuck Table RPM
+	<V SVID {VfeiName="PPD_SELF_SPARK_REV"} '13017'> * U2; 2 rev N/A 0 999 Spark Out Revolution
+	<V SVID {VfeiName="PPD_SELF_SPARK_RPM"} '13018'> * I2; 2 rpm N/A -300 300 Spark Out Chuck Table RPM
+	<V SVID {VfeiName="PPD_SELF_ESC_THICK"} '13019'> * U4; 4 nm N/A 0 100000 Escape Thick
+	<V SVID {VfeiName="PPD_SELF_ESC_SPEED"} '13020'> * U4; 4 nm/s N/A 0 80000 Escape Thick Speed
+	<V SVID {VfeiName="PPD_SELF_ESC_RPM"} '13021'> * I2; 2 rpm N/A -300 300 Escape Thick Chuck Table RPM
+	<V SVID {VfeiName="PPD_SELF_GRIND_TIME"} '13022'> * U2; 2 sec N/A N/A N/A Process Time
+	<V SVID {VfeiName="TEMPERATURE_DI_WATER_LINE"} '13023'> * U2; Temperature of DI Water Line
+>
+.
+
+
+EQUIPMENTCONSTANTS:
+<L
+	//<SecsType [SecsName] {VfeiName="<name>" [VfeiType="<type>"]|default:SecsType [SecsType="<type>"]|default:SecsType [MinSecsValue="<min>"] [MaxSecsValue="<max>"] [DefaultSecsValue="<default>"]} SecsValue> [* description]
+	<V ECID {VfeiName="TIME_FORMAT"} '4010'> * U2; 0: 12Byte YYMMDDHHmmss 1: 16Byte YYYYMMDDHHmmsscc
+	//P22 2.Variables/Constant List 2.2. DFG8540 / DFG8560 Constant List ECID ECVAL Data Definition Host Access Accepted ECID ECNAME Format Bytes Unit Default Min Max Values Comment In Pro cess Re mote Local
+	//PARAMETER POSITIONING TABLE
+	<V ECID {VfeiName="PTBL_ALIGN"} '14000'> * A; n N/A Invalid N/A N/A Valid / Invalid (Option)Angle Alignment
+	<V ECID {VfeiName="PTBL_ADJ_POS"} '14001'> * U4; 4 N/A 0 0 360000000 (Option)Adjustment Angle
+	<V ECID {VfeiName="PTBL_WAFER_TYPE"} '14002'> * A; n N/A O.F. N/A N/A O.F. / Notch (Option)Wafer Type
+	<V ECID {VfeiName="PTBL_ALIGN_ANGLE"} '14003'> * U4; 4 N/A 37000000 0 180000000 (Option)O.F. Angle
+	<V ECID {VfeiName="PTBL_ALIGN_ANGLE_1"} '14004'> * U4; 4 N/A 1800000 0 180000000 (Option)Notch Angle
+	<V ECID {VfeiName="PTBL_BLOW"} '14005'> * A; n N/A Valid N/A N/A Valid / Invalid (Option)Air Blow While Positioning
+	<V ECID {VfeiName="PTBL_BLOW_TIME"} '14006'> * U4; 4 ms 5000 0 999000 (Option) Air Blow Time After Positioning
+	<V ECID {VfeiName="PTBL_PROC_SIDE_CHK"} '14007'> * A; ‚Ž N/A Invalid N/A N/A Valid / Invalid (Option) P.Table Processing Side Check
+	<V ECID {VfeiName="PTBL_WID_HOST_CHK"} '14008'> * A; ‚Ž N/A Invalid N/A N/A Valid / Invalid (Option) Wafer ID Reader Grant/ Deny Setting
+	//P23 2.Variables/Constant List ECVAL Data Definition Host Access Accepted ECID ECNAME Format Bytes Unit Default Min Max Values Comment In Pro cess Re mote Local
+	//PARAMETER ROBOT 1/3
+	<V ECID {VfeiName="PTBL_X_CENTER_ADJ"} '14200'> * I4; 4 nm 0 -10000000 10000000 Position Table Pos. Adjust(X Pos.)
+	<V ECID {VfeiName="PTBL_THETA_STOP_ADJ"} '14201'> * I4; 4 N/A 0 -10000000 10000000 Position Table Pos. Adjust(Theta Pos.)
+	<V ECID {VfeiName="STBL_X_CENTER_ADJ"} '14202'> * I4; 4 nm 0 -10000000 10000000 Spinner Table Pos. Adjust(X Pos.)
+	<V ECID {VfeiName="STBL_X_CENTER_ADJ"} '14203'> * I4; 4 N/A 0 -10000000 10000000 Spinner Table Pos. Adjust(Theta Pos.)
+	<V ECID {VfeiName="CSA_X_CENTER_ADJ"} '14204'> * I4; 4 nm 0 -10000000 10000000 Cassette A Pos. Adjust(X Pos.)
+	<V ECID {VfeiName="CSA_THETA_STOP_ADJ"} '14205'> * I4; 4 N/A 0 -10000000 10000000 Cassette A Pos. Adjust (Theta Pos.)
+	<V ECID {VfeiName="CSB_X_CENTER_ADJ"} '14206'> * I4; 4 nm 0 -10000000 10000000 Cassette B Pos. Adjust(X Pos.)
+	<V ECID {VfeiName="CSB_THETA_STOP_ADJ"} '14207'> * I4; 4 N/A 0 -10000000 10000000 Cassette B Pos. Adjust(Theta Pos.)
+	<V ECID {VfeiName="TA_ORG_HPOS_ADJ"} '14208'> * I4; 4 N/A 0 -10000000 10000000 Pick Horizontal Pos. Adjust(Origin Pos.)
+	<V ECID {VfeiName="TA_TURN_HPOS_ADJ"} '14209'> * I4; 4 N/A 0 -10000000 10000000 Pick Horizontal Pos. Adjust(Reverse Pos.)
+	<V ECID {VfeiName="PTBL_Z_LOAD_ADJ"} '14210'> * U4; 4 nm 0 0 50000000 P.Table Penetration Pos.Adj.(Z Pos.)
+	//P24 2.Variables/Constant List ECVAL Data Definition Host Access Accepted ECID ECNAME Format Bytes Unit Default Min Max Values Comment In Pro cess Re mote Local
+	//PARAMETER ROBOT 2/3
+	<V ECID {VfeiName="RBX_LOAD_RATE"} '14211'> * A; n N/A 1:1 N/A N/A 1:1 / 2:1 / 4:1 / 10:1 X Axis Load Speed
+	<V ECID {VfeiName="RBX_UNLOAD_RATE"} '14212'> * A; n N/A N/A N/A N/A 1:1 / 2:1 / 4:1 / 10:1 X Axis Unload Speed
+	<V ECID {VfeiName="RB_PICK_UP_UPSIDE"} '14213'> * A; n N/A Invalid N/A N/A Valid / Invalid (Option)Wafer Pickup from Upside(Spinner)
+	<V ECID {VfeiName="RB_WFR_SUPPORT_SP"} '14214'> * A; n N/A Invalid N/A N/A Valid / Invalid (Option)Backside Support Upsiede Pickup (Spinner)
+	<V ECID {VfeiName="RB_PICK_UP_BLOW"} '14215'> * A; n N/A Low N/A N/A Low / High Spinner Air Blow Kind for Wafer Pickup
+	<V ECID {VfeiName="RB_PICK_UP_BLOW_TIM"} '14216'> * E; 54 4 ms 500 100 10000 Spinner Air Blow Time for Wafer Pickup
+	<V ECID {VfeiName="RB_PICK_UP_TIMEOUT"} '14217'> * U4; 4 ms 500 100 10000 Vac. Timeout for Wafer Pickup(Spinner)
+	<V ECID {VfeiName="RB_PICK_UP_UPPOS_TO"} '14233'> * U4; 4 ms 1000 0 10000 (Option)Wait Time Up Pos. in Upside Pickup (Spinner)
+	<V ECID {VfeiName="RB_WAFER_DETECT"} '14218'> * A; n N/A Vac/Wf Sens N/A N/A Vac/Wf Sens Vacuum/WSFC Vacuum Only Wafer Detection(Unload)
+	<V ECID {VfeiName="FRCV_OPEN_ALM_TIME"} '14219'> * U2; 2 min 0 0 60 (Option)Front Cover Continuous Open Alarmg Timeout
+	<V ECID {VfeiName="RB_PICK_KIND"} '14220'> * A; n N/A Vacuum N/A N/A Vacuum / Bernoulli (Option)Pick Kind
+	<V ECID {VfeiName="RB_CSC_FIRST_OBJ"} '14221'> * A; n N/A Wafer N/A N/A Wafer / Sheet (Option)First Loading Target (Coin-stack Carrier)
+	<V ECID {VfeiName="RB_CSC_FIRST_OBJ"} '14222'> * U4; 4 ms 1000 100 10000 (Option)Wf./Sht.Check Wait Time (Coin-stack Carrier)
+	<V ECID {VfeiName="RB_CSC_VAC_SHEET_LD"} '14234'> * A; n N/A High N/A N/A High /Low (Option) Sheet Loading Vacuum (Coinstack)
+	<V ECID {VfeiName="STBL_WF_PUSHER_OPE"} '14235'> * A; n N/A Invalid N/A N/A Valid / Invalid (Option) Wafer Pusher (Spinner)
+	//P25 2.Variables/Constant List ECVAL Data Definition Host Access Accepted ECID ECNAME Format Bytes Unit Default Min Max Values Comment In Pro cess Re mote Local
+	//PARAMETER ROBOT 3/3
+	<V ECID {VfeiName="CSA_OUTSIDE_INDEX"} '14223'> * A; n N/A Invalid N/A N/A Invalid / Valid Outside Index Action(Cass.A)
+	<V ECID {VfeiName="CSB_OUTSIDE_INDEX"} '14224'> * A; n N/A Invalid N/A N/A Invalid / Valid Outside Index Action(Cass.B)
+	<V ECID {VfeiName="CSA_MAPPING"} '14225'> * A; n N/A Invalid N/A N/A Invalid / Valid (Option) (8560)Mapping Use(Cass.A)
+	<V ECID {VfeiName="CSB_MAPPING"} '14226'> * A; n N/A Invalid N/A N/A Invalid / Valid (Option) (8560)Mapping Use(Cass.B)
+	<V ECID {VfeiName="CSA_WFR_THK_CLEARC"} '14227'> * U4; 4 nm 500000 0 5000000 (Option) (8560)Wafer Thickness Clearance(Cass.A)
+	<V ECID {VfeiName="CSB_WFR_THK_CLEARC"} '14228'> * U4; 4 nm 500000 0 5000000 (Option) (8560) Wafer Thickness Clearance(Cass.B)
+	<V ECID {VfeiName="CSA_WFR_POS_CLEARC"} '14229'> * U4; 4 nm 1000000 0 5000000 (Option) (8560)Wafer Position Clearance(Cass.A)
+	<V ECID {VfeiName="CSB_WFR_POS_CLEARC"} '14230'> * U4; 4 nm 1000000 0 5000000 (Option) (8560) Wafer Position Clearance(Cass.B)
+	<V ECID {VfeiName="CSA_MAP_STT_OFFSET"} '14231'> * U4; 4 nm 0 0 5000000 (Option) (8560)Mapping Start Position Offset(Cass.A)
+	<V ECID {VfeiName="CSB_MAP_STT_OFFSET"} '14232'> * U4; 4 nm 0 0 5000000 (Option) (8560)Mapping Start Position Offset(Cass.B)
+	//P26 2.Variables/Constant List ECVAL Data Definition Host Access Accepted ECID ECNAME Format Bytes Unit Default Min Max Values Comment In Pro cess Re mote Local
+	//PARAMETER CASSETTE A 1/4
+	<V ECID {VfeiName="CSA_CST_TYPE"} '14471'> * A; n N/A N/A N/A N/A (8560)12inch Cassette Type
+	<V ECID {VfeiName="INCH_WAFERS_A"} '14400'> * U2; 2 N/A N/A 1 30 (8540)4inch,(8560)12inch Process Wafers
+	<V ECID {VfeiName="CSA_FIRST_PITCH"} '14401'> * U4; 4 nm N/A 10000000 65000000 (8540)4inch,(8560)12inch First Pitch
+	<V ECID {VfeiName="CSA_INDEX_PITCH"} '14402'> * U4; 4 nm N/A 1000000 40000000 (8540)4inch,(8560)12inch Index Pitch
+	<V ECID {VfeiName="CSA_UNLOAD_ADJ"} '14403'> * I4; 4 nm N/A -10000000 10000000 (8540)4inch,(8560)12inch Correct Unload
+	<V ECID {VfeiName="CSA_CST_TYPE_1"} '14472'> * A; n N/A N/A N/A N/A (8560)12Linch Cassette Type
+	<V ECID {VfeiName="INCH_WAFERS_A_1"} '14404'> * U2; 2 N/A N/A 1 30 (8540)5inch,(8560)12Linch Process Wafers
+	<V ECID {VfeiName="CSA_FIRST_PITCH_1"} '14405'> * U4; 4 nm N/A 10000000 65000000 (8540)5inch,(8560)12Linch First Pitch
+	<V ECID {VfeiName="CSA_INDEX_PITCH_1"} '14406'> * U4; 4 nm N/A 1000000 40000000 (8540)5inch,(8560)12Linch Index Pitch
+	<V ECID {VfeiName="CSA_UNLOAD_ADJ_1"} '14407'> * I4; 4 nm N/A -10000000 10000000 (8540)5inch,(8560)12Linch Correct Unload
+	<V ECID {VfeiName="INCH_WAFERS_A_2"} '14408'> * U2; 2 N/A N/A 1 30 (8540)6inch Process Wafers
+	<V ECID {VfeiName="CSA_FIRST_PITCH_2"} '14409'> * U4; 4 nm N/A 10000000 65000000 (8540)6inch First Pitch
+	<V ECID {VfeiName="CSA_INDEX_PITCH_2"} '14410'> * U4; 4 nm N/A 1000000 40000000 (8540)6inch Index Pitch
+	<V ECID {VfeiName="CSA_UNLOAD_ADJ_2"} '14411'> * I4; 4 nm N/A -10000000 10000000 (8540)6inch Correct Unload
+	<V ECID {VfeiName="INCH_WAFERS_A_3"} '14412'> * U2; 2 N/A N/A 1 30 8inch Process Wafers
+	<V ECID {VfeiName="CSA_FIRST_PITCH_3"} '14413'> * U4; 4 nm N/A 10000000 65000000 8inch First Pitch
+	<V ECID {VfeiName="CSA_INDEX_PITCH_3"} '14414'> * U4; 4 nm N/A 1000000 40000000 8inch Index Pitch
+	<V ECID {VfeiName="CSA_UNLOAD_ADJ_3"} '14415'> * I4; 4 nm N/A -10000000 10000000 8inch Correct Unload
+	//P27 2.Variables/Constant List ECVAL Data Definition Host Access Accepted ECID ECNAME Format Bytes Unit Default Min Max Values Comment In Pro cess Re mote Local
+	<V ECID {VfeiName="CSA_CST_TYPE_4"} '14416'> * A; n N/A N/A N/A N/A Xinch Cassette Type
+	<V ECID {VfeiName="INCH_WAFERS_A_4"} '14417'> * U2; 2 N/A N/A 1 30 Xinch Process Wafers
+	<V ECID {VfeiName="CSA_FIRST_PITCH_4"} '14418'> * U4; 4 nm N/A 10000000 65000000 Xinch First Pitch
+	<V ECID {VfeiName="CSA_INDEX_PITCH_4"} '14419'> * U4; 4 nm N/A 1000000 40000000 Xinch Index Pitch
+	<V ECID {VfeiName="CSA_UNLOAD_ADJ_4"} '14420'> * I4; 4 nm N/A -10000000 10000000 Xinch Correct Unload
+	<V ECID {VfeiName="CSA_CST_TYPE_5"} '14421'> * A; n N/A N/A N/A N/A Yinch Cassette Type
+	<V ECID {VfeiName="INCH_WAFERS_A_5"} '14422'> * U2; 2 N/A N/A 1 30 Yinch Process Wafers
+	<V ECID {VfeiName="CSA_FIRST_PITCH_5"} '14423'> * U4; 4 nm N/A 10000000 65000000 Yinch First Pitch
+	<V ECID {VfeiName="CSA_INDEX_PITCH_5"} '14424'> * U4; 4 nm N/A 1000000 40000000 Yinch Index Pitch
+	<V ECID {VfeiName="CSA_UNLOAD_ADJ_5"} '14425'> * I4; 4 nm N/A -10000000 10000000 Yinch Correct Unload
+	<V ECID {VfeiName="CSA_CST_TYPE_6"} '14426'> * A; n N/A N/A N/A N/A Zinch Cassette Type
+	<V ECID {VfeiName="INCH_WAFERS_A_6"} '14427'> * U2; 2 N/A N/A 1 30 Zinch Process Wafers
+	<V ECID {VfeiName="CSA_FIRST_PITCH_6"} '14428'> * U4; 4 nm N/A 10000000 65000000 Zinch First Pitch
+	<V ECID {VfeiName="CSA_INDEX_PITCH_6"} '14429'> * U4; 4 nm N/A 1000000 40000000 Zinch Index Pitch
+	<V ECID {VfeiName="CSA_UNLOAD_ADJ_6"} '14430'> * I4; 4 nm N/A -10000000 10000000 Zinch Correct Unload
+	//P28 2.Variables/Constant List ECVAL Data Definition Host Access Accepted ECID ECNAME Format Bytes Unit Default Min Max Values Comment In Pro cess Re mote Local
+	//PARAMETER CASSETTE A 2/4
+	<V ECID {VfeiName="CSA_X_SHRINK_ADJ"} '14437'> * I4; 4 nm N/A -10000000 0 (8540)4inch,(8560)12inch X SHRINK
+	<V ECID {VfeiName="CSA_Z_LD_UP_ADJ"} '14438'> * I4; 4 nm N/A -10000000 10000000 (8540)4inch,(8560)12inch Up Dist(Load)
+	<V ECID {VfeiName="CSA_Z_UL_DW_ADJ"} '14439'> * I4; 4 nm N/A -10000000 10000000 (8540)4inch,(8560)12inch Down Dist(Unload)
+	<V ECID {VfeiName="CSA_FIRST_PITCH_ADJ"} '14440'> * I4; 4 nm N/A -1000000 5000000 (8540)4inch,(8560)12inch First Pitch Adj.
+	<V ECID {VfeiName="CSA_Z_UL_PULL_ADJ"} '14473'> * I4; 4 nm 0 -20000000 20000000 (8540)4inch,(8560)12inch Z Pull-out Pos. Adj.(Unload)
+	<V ECID {VfeiName="CSA_X_SHRINK_ADJ_1"} '14441'> * I4; 4 nm N/A -10000000 0 (8540)5inch,(8560)12Linch X SHRINK
+	<V ECID {VfeiName="CSA_Z_LD_UP_ADJ_1"} '14442'> * I4; 4 nm N/A -10000000 10000000 (8540)5inch,(8560)12Linch Up Dist(Load)
+	<V ECID {VfeiName="CSA_Z_UL_DW_ADJ_1"} '14443'> * I4; 4 nm N/A -10000000 10000000 (8540)5inch,(8560)12Linch Down Dist(Unload)
+	<V ECID {VfeiName="CSA_FIRST_PITCH_ADJ_1"} '14444'> * I4; 4 nm N/A -1000000 5000000 (8540)5inch,(8560)12Linch First Pitch Adj.
+	<V ECID {VfeiName="CSA_Z_UL_PULL_ADJ_1"} '14474'> * I4; 4 nm 0 -20000000 20000000 (8540)5inch,(8560)12Linch Z Pull-out Pos. Adj.(Unload)
+	<V ECID {VfeiName="CSA_X_SHRINK_ADJ_2"} '14445'> * I4; 4 nm N/A -10000000 0 (8540)6inch X SHRINK
+	<V ECID {VfeiName="CSA_Z_LD_UP_ADJ_2"} '14446'> * I4; 4 nm N/A -10000000 10000000 (8540)6inch Up Dist(Load)
+	<V ECID {VfeiName="CSA_Z_UL_DW_ADJ_2"} '14447'> * I4; 4 nm N/A -10000000 10000000 (8540)6inch Down Dist(Unload)
+	<V ECID {VfeiName="CSA_FIRST_PITCH_ADJ_2"} '14448'> * I4; 4 nm N/A -1000000 5000000 (8540)6inch First Pitch Adj.
+	<V ECID {VfeiName="CSA_Z_UL_PULL_ADJ_2"} '14475'> * I4; 4 nm 0 -20000000 20000000 (8540)6inch Z Pull-out Pos. Adj.(Unload)
+	//P29 2.Variables/Constant List ECVAL Data Definition Host Access Accepted ECID ECNAME Format Bytes Unit Default Min Max Values Comment In Pro cess Re mote Local
+	<V ECID {VfeiName="CSA_X_SHRINK_ADJ_3"} '14449'> * I4; 4 nm N/A -10000000 0 8inch X SHRINK
+	<V ECID {VfeiName="CSA_Z_LD_UP_ADJ_3"} '14450'> * I4; 4 nm N/A -10000000 10000000 8inch Up Dist(Load)
+	<V ECID {VfeiName="CSA_Z_UL_DW_ADJ_3"} '14451'> * I4; 4 nm N/A -10000000 10000000 8inch Down Dist(Unload)
+	<V ECID {VfeiName="CSA_FIRST_PITCH_ADJ_3"} '14452'> * I4; 4 nm N/A -1000000 5000000 8inch First Pitch Adj.
+	<V ECID {VfeiName="CSA_Z_UL_PULL_ADJ_3"} '14476'> * I4; 4 nm 0 -20000000 20000000 8inch Z Pull-out Pos. Adj.(Unload)
+	<V ECID {VfeiName="CSA_X_SHRINK_ADJ_4"} '14453'> * I4; 4 nm N/A -10000000 0 Xinch X SHRINK
+	<V ECID {VfeiName="CSA_Z_LD_UP_ADJ_4"} '14454'> * I4; 4 nm N/A -10000000 10000000 Xinch Up Dist(Load)
+	<V ECID {VfeiName="CSA_Z_UL_DW_ADJ_4"} '14455'> * I4; 4 nm N/A -10000000 10000000 Xinch Down Dist(Unload)
+	<V ECID {VfeiName="CSA_FIRST_PITCH_ADJ_4"} '14456'> * I4; 4 nm N/A -1000000 5000000 Xinch First Pitch Adj.
+	<V ECID {VfeiName="CSA_Z_UL_PULL_ADJ_4"} '14477'> * I4; 4 nm 0 -20000000 20000000 Xinch Z Pull-out Pos. Adj.(Unload)
+	<V ECID {VfeiName="CSA_X_SHRINK_ADJ_5"} '14457'> * I4; 4 nm N/A -10000000 0 Yinch X SHRINK
+	<V ECID {VfeiName="CSA_Z_LD_UP_ADJ_5"} '14458'> * I4; 4 nm N/A -10000000 10000000 Yinch Up Dist(Load)
+	<V ECID {VfeiName="CSA_Z_UL_DW_ADJ_5"} '14459'> * I4; 4 nm N/A -10000000 10000000 Yinch Down Dist(Unload)
+	<V ECID {VfeiName="CSA_FIRST_PITCH_ADJ_5"} '14460'> * I4; 4 nm N/A -1000000 5000000 Yinch First Pitch Adj.
+	<V ECID {VfeiName="CSA_Z_UL_PULL_ADJ_5"} '14478'> * I4; 4 nm 0 -20000000 20000000 Yinch Z Pull-out Pos. Adj.(Unload)
+	<V ECID {VfeiName="CSA_X_SHRINK_ADJ_6"} '14461'> * I4; 4 nm N/A -10000000 0 Zinch X SHRINK
+	<V ECID {VfeiName="CSA_Z_LD_UP_ADJ_6"} '14462'> * I4; 4 nm N/A -10000000 10000000 Zinch Up Dist(Load)
+	<V ECID {VfeiName="CSA_Z_UL_DW_ADJ_6"} '14463'> * I4; 4 Nm N/A -10000000 10000000 Zinch Down Dist(Unload)
+	<V ECID {VfeiName="CSA_FIRST_PITCH_ADJ_6"} '14464'> * I4; 4 Nm N/A -1000000 5000000 Zinch First Pitch Adj.
+	<V ECID {VfeiName="CSA_Z_UL_PULL_ADJ_6"} '14479'> * I4; 4 nm 0 -20000000 20000000 Zinch Z Pull-out Pos. Adj.(Unload)
+	//P30 2.Variables/Constant List SVVAL Data Definition Host Access Accepted ECID ECNAME Format Bytes Unit Default Min Max Values Comment In Pro cess Re mote Local
+	<V ECID {VfeiName="CSA_SPC_PUSH_DIST_4"} '14465'> * U4; 4 nm N/A 0 20000000 Xinch Special Cassette Pushing Dist
+	<V ECID {VfeiName="CSA_SPC_ESC_DIST_4"} '14466'> * U4; 4 nm N/A 0 20000000 Xinch Special Cassette Escape Dist
+	<V ECID {VfeiName="CSA_WF_PUSHER_OPE_4"} '14480'> * A; n N/A Invalid N/A N/A Valid / Invalid Xinch Wafer Pusher Operation
+	<V ECID {VfeiName="CSA_SPC_PUSH_DIST_5"} '14467'> * U4; 4 nm N/A 0 20000000 Yinch Special Cassette Pushing Dist
+	<V ECID {VfeiName="CSA_SPC_ESC_DIST_5"} '14468'> * U4; 4 nm N/A 0 20000000 Yinch Special Cassette Escape Dist
+	<V ECID {VfeiName="CSA_WF_PUSHER_OPE_5"} '14481'> * A; n N/A Invalid N/A N/A Valid / Invalid Yinch Wafer Pusher Operation
+	<V ECID {VfeiName="CSA_SPC_PUSH_DIST_6"} '14469'> * U4; 4 nm N/A 0 20000000 Zinch Special Cassette Pushing Dist
+	<V ECID {VfeiName="CSA_SPC_ESC_DIST_6"} '14470'> * U4; 4 nm N/A 0 20000000 Zinch Special Cassette Escape Dist
+	<V ECID {VfeiName="CSA_WF_PUSHER_OPE_6"} '14482'> * A; n N/A Invalid N/A N/A Valid / Invalid Zinch Wafer Pusher Operation
+	//P31 2.Variables/Constant List ECVAL Data Definition Host Access Accepted ECID ECNAME Format Bytes Unit Default Min Max Values Comment In Pro cess Re mote Local
+	//PARAMETER CASSETTE A 3/4
+	<V ECID {VfeiName="CSA_UNLOAD_PACKED"} '14483'> * A; n N/A Invalid N/A N/A Invalid / Valid (8540)4inch,(8560)12inch Slot Packed Unload
+	<V ECID {VfeiName="CSA_UNLOAD_PACKED_1"} '14484'> * A; n N/A Invalid N/A N/A Invalid / Valid (8540)5inch,(8560)12Linch Slot Packed Unload
+	<V ECID {VfeiName="CSA_UNLOAD_PACKED_2"} '14485'> * A; n N/A Invalid N/A N/A Invalid / Valid (8540)6inch Slot Packed Unload
+	<V ECID {VfeiName="CSA_UNLOAD_PACKED_3"} '14486'> * A; n N/A Invalid N/A N/A Invalid / Valid 8inch Slot Packed Unload
+	<V ECID {VfeiName="CSA_UNLOAD_PACKED_4"} '14487'> * A; n N/A Invalid N/A N/A Invalid / Valid Xinch Slot Packed Unload
+	<V ECID {VfeiName="CSA_UNLOAD_PACKED_5"} '14488'> * A; n N/A Invalid N/A N/A Invalid / Valid Yinch Slot Packed Unload
+	<V ECID {VfeiName="CSA_UNLOAD_PACKED_6"} '14489'> * A; n N/A Invalid N/A N/A Invalid / Valid Zinch Slot Packed Unload
+	<V ECID {VfeiName="CSA_LOAD_UPPER_SLOT"} '14490'> * A; n N/A Invalid N/A N/A Invalid / Valid (8540)4inch,(8560)12inch Load from Upper Slot
+	<V ECID {VfeiName="CSA_LOAD_UPPER_SLOT_1"} '14491'> * A; n N/A Invalid N/A N/A Invalid / Valid (8540)5inch,(8560)12Linch Load from Upper Slot
+	<V ECID {VfeiName="CSA_LOAD_UPPER_SLOT_2"} '14492'> * A; n N/A Invalid N/A N/A Invalid / Valid (8540)6inch Load from Upper Slot
+	<V ECID {VfeiName="CSA_LOAD_UPPER_SLOT_3"} '14493'> * A; n N/A Invalid N/A N/A Invalid / Valid 8inch Load from Upper Slot
+	<V ECID {VfeiName="CSA_LOAD_UPPER_SLOT_4"} '14494'> * A; n N/A Invalid N/A N/A Invalid / Valid Xinch Load from Upper Slot
+	<V ECID {VfeiName="CSA_LOAD_UPPER_SLOT_5"} '14495'> * A; n N/A Invalid N/A N/A Invalid / Valid Yinch Load from Upper Slot
+	<V ECID {VfeiName="CSA_LOAD_UPPER_SLOT_6"} '14496'> * A; n N/A Invalid N/A N/A Invalid / Valid Zinch Load from Upper Slot
+	//P32 2.Variables/Constant List ECVAL Data Definition Host Access Accepted ECID ECNAME Format Bytes Unit Default Min Max Values Comment In Pro cess Re mote Local
+	//PARAMETER CASSETTE A 4/4
+	<V ECID {VfeiName="CSA_CSCU_INSPOS_ADJ"} '14497'> * I4; 4 Nm 0 -20000000 5000000 (Option) Upper Penetration Pos.Adj
+	<V ECID {VfeiName="CSA_CSCU_LOWEND_ADJ"} '14498'> * I4; 4 nm 0 -5000000 5000000 (Option) Upper Low-end Pos.Adj
+	<V ECID {VfeiName="CSA_CSCU_LOAD_POS"} '14499'> * I4; 4 nm -20000000 -60000000 0 (Option) Upper First Load Position
+	<V ECID {VfeiName="CSA_CSCU_DOWN_PITCH"} '14500'> * I4; 4 nm -500000 -3000000 100000 (Option) Upper Index Down Pitch
+	<V ECID {VfeiName="CSA_CSCU_SPONGE_THK"} '14501'> * U4; 4 nm 20000000 0 70000000 (Option) Upper Sponge Thickness
+	<V ECID {VfeiName="CSA_CSCU_SERCH2_HI"} '14502'> * U4; 4 nm 4000000 100000 10000000 (Option) Upper Search Height (After 2nd)
+	<V ECID {VfeiName="CSA_CSCL_INSPOS_ADJ"} '14503'> * I4; 4 nm 0 -20000000 5000000 (Option) Lower Penetration Pos.Adj
+	<V ECID {VfeiName="CSA_CSCL_LOWEND_ADJ"} '14504'> * I4; 4 nm 0 -5000000 5000000 (Option) Lower Low-end Pos.Adj
+	<V ECID {VfeiName="CSA_CSCL_LOAD_POS"} '14505'> * I4; 4 nm -20000000 -6000000 0 (Option) Lower First Load Position
+	<V ECID {VfeiName="CSA_CSCL_DOWN_PITCH"} '14506'> * I4; 4 nm -500000 -3000000 100000 (Option) Lower Index Down Pitch
+	<V ECID {VfeiName="CSA_CSCL_SPONGE_THK"} '14507'> * U4; 4 nm 20000000 0 70000000 (Option) Lower Sponge Thickness
+	<V ECID {VfeiName="CSA_CSCL_SERCH2_HI"} '14508'> * U4; 4 nm 4000000 100000 10000000 (Option) Lower Search Height (After 2nd)
+	<V ECID {VfeiName="CSA_DBGS_WAIT_TIME"} '14509'> * U4; 4 ms 1000 100 10000 (Option) Check Wait Time (DBG Special Type)
+	<V ECID {VfeiName="CSA_DBGS_DOWN_PITCH"} '14510'> * U4; 4 nm 500000 100000 1000000 (Option) Index Down Pitch (DBG Specil Type)
+	//P33 2.Variables/Constant List ECVAL Data Definition Host Access Accepted ECID ECNAME Format Bytes Unit Default Min Max Values Comment In Pro cess Re mote Local
+	//PARAMETER CASSETTE B 1/4
+	<V ECID {VfeiName="CSB_CST_TYPE"} '14665'> * A; n N/A N/A N/A N/A (8560)12inch Cassette Type
+	<V ECID {VfeiName="INCH_WAFERS_B"} '14600'> * U2; 2 N/A N/A 1 30 (8540)4inch,(8560)12inch Process Wafers
+	<V ECID {VfeiName="CSB_FIRST_PITCH"} '14601'> * U4; 4 nm N/A 10000000 65000000 (8540)4inch,(8560)12inch First Pitch
+	<V ECID {VfeiName="CSB_INDEX_PITCH"} '14602'> * U4; 4 nm N/A 1000000 40000000 (8540)4inch,(8560)12inch Index Pitch
+	<V ECID {VfeiName="CSB_UNLOAD_ADJ"} '14603'> * I4; 4 nm N/A -10000000 10000000 (8540)4inch,(8560)12inch Correct Unload
+	<V ECID {VfeiName="CSB_CST_TYPE_1"} '14666'> * A; n N/A N/A N/A N/A (8560)12Linch Cassette Type
+	<V ECID {VfeiName="INCH_WAFERS_B_1"} '14604'> * U2; 2 N/A N/A 1 30 (8540)5inch,(8560)12Linch Process Wafers
+	<V ECID {VfeiName="CSB_FIRST_PITCH_1"} '14605'> * U4; 4 nm N/A 10000000 65000000 (8540)5inch,(8560)12Linch First Pitch
+	<V ECID {VfeiName="CSB_INDEX_PITCH_1"} '14606'> * U4; 4 nm N/A 1000000 40000000 (8540)5inch,(8560)12Linch Index Pitch
+	<V ECID {VfeiName="CSB_UNLOAD_ADJ_1"} '14607'> * I4; 4 nm N/A -10000000 10000000 (8540)5inch,(8560)12Linch Correct Unload
+	<V ECID {VfeiName="INCH_WAFERS_B_2"} '14608'> * U2; 2 N/A N/A 1 30 (8540)6inch Process Wafers
+	<V ECID {VfeiName="CSB_FIRST_PITCH_2"} '14609'> * U4; 4 nm N/A 10000000 65000000 (8540)6inch First Pitch
+	<V ECID {VfeiName="CSB_INDEX_PITCH_2"} '14610'> * U4; 4 nm N/A 1000000 40000000 (8540)6inch Index Pitch
+	<V ECID {VfeiName="CSB_UNLOAD_ADJ_2"} '14611'> * I4; 4 nm N/A -10000000 10000000 (8540)6inch Correct Unload
+	<V ECID {VfeiName="INCH_WAFERS_B_3"} '14612'> * U2; 2 N/A N/A 1 30 8inch Process Wafers
+	<V ECID {VfeiName="CSB_FIRST_PITCH_3"} '14613'> * U4; 4 nm N/A 10000000 65000000 8inch First Pitch
+	<V ECID {VfeiName="CSB_INDEX_PITCH_3"} '14614'> * U4; 4 nm N/A 1000000 40000000 8inch Index Pitch
+	<V ECID {VfeiName="CSB_UNLOAD_ADJ_3"} '14615'> * I4; 4 nm N/A -10000000 10000000 8inch Correct Unload
+	//P34 2.Variables/Constant List ECVAL Data Definition Host Access Accepted ECID ECNAME Format Bytes Unit Default Min Max Values Comment In Pro cess Re mote Local
+	<V ECID {VfeiName="CSB_CST_TYPE_4"} '14616'> * A; n N/A N/A N/A N/A Xinch Cassette Type
+	<V ECID {VfeiName="INCH_WAFERS_B_4"} '14617'> * U2; 2 N/A N/A 1 30 Xinch Process Wafers
+	<V ECID {VfeiName="CSB_FIRST_PITCH_4"} '14618'> * U4; 4 nm N/A 10000000 65000000 Xinch First Pitch
+	<V ECID {VfeiName="CSB_INDEX_PITCH_4"} '14619'> * U4; 4 nm N/A 1000000 40000000 Xinch Index Pitch
+	<V ECID {VfeiName="CSB_UNLOAD_ADJ_4"} '14620'> * I4; 4 nm N/A -10000000 10000000 Xinch Correct Unload
+	<V ECID {VfeiName="CSB_CST_TYPE_5"} '14621'> * A; n N/A N/A N/A N/A Yinch Cassette Type
+	<V ECID {VfeiName="INCH_WAFERS_B_5"} '14622'> * U2; 2 N/A N/A 1 30 Yinch Process Wafers
+	<V ECID {VfeiName="CSB_FIRST_PITCH_5"} '14623'> * U4; 4 nm N/A 10000000 65000000 Yinch First Pitch
+	<V ECID {VfeiName="CSB_INDEX_PITCH_5"} '14624'> * U4; 4 nm N/A 1000000 40000000 Yinch Index Pitch
+	<V ECID {VfeiName="CSB_UNLOAD_ADJ_5"} '14625'> * I4; 4 nm N/A -10000000 10000000 Yinch Correct Unload
+	<V ECID {VfeiName="CSB_CST_TYPE_6"} '14626'> * A; n N/A N/A N/A N/A Zinch Cassette Type
+	<V ECID {VfeiName="INCH_WAFERS_B_6"} '14627'> * U2; 2 N/A N/A 1 30 Zinch Process Wafers
+	<V ECID {VfeiName="CSB_FIRST_PITCH_6"} '14628'> * U4; 4 nm N/A 10000000 65000000 Zinch First Pitch
+	<V ECID {VfeiName="CSB_INDEX_PITCH_6"} '14629'> * U4; 4 nm N/A 1000000 40000000 Zinch Index Pitch
+	<V ECID {VfeiName="CSB_UNLOAD_ADJ_6"} '14630'> * I4; 4 nm N/A -10000000 10000000 Zinch Correct Unload
+	//P35 2.Variables/Constant List ECVAL Data Definition Host Access Accepted ECID ECNAME Format Bytes Unit Default Min Max Values Comment In Pro cess Re mote Local
+	//PARAMETER CASSETTE B 2/4
+	<V ECID {VfeiName="CSB_X_SHRINK_ADJ"} '14631'> * I4; 4 nm N/A -10000000 0 (8540)4inch,(8560)12inch X SHRINK
+	<V ECID {VfeiName="CSB_Z_LD_UP_ADJ"} '14632'> * I4; 4 nm N/A -10000000 10000000 (8540)4inch,(8560)12inch Up Dist(Load)
+	<V ECID {VfeiName="CSB_Z_UL_DW_ADJ"} '14633'> * I4; 4 nm N/A -10000000 10000000 (8540)4inch,(8560)12inch Down Dist(Unload)
+	<V ECID {VfeiName="CSB_FIRST_PITCH_ADJ"} '14634'> * I4; 4 nm N/A -1000000 5000000 (8540)4inch,(8560)12inch First Pitch Adj.
+	<V ECID {VfeiName="CSB_Z_UL_PULL_ADJ"} '14667'> * I4; 4 nm 0 -20000000 20000000 (8540)4inch,(8560)12inch Z Pull-out Pos. Adj.(Unload)
+	<V ECID {VfeiName="CSB_X_SHRINK_ADJ_1"} '14635'> * I4; 4 nm N/A -10000000 0 (8540)5inch,(8560)12Linch X SHRINK
+	<V ECID {VfeiName="CSB_Z_LD_UP_ADJ_1"} '14636'> * I4; 4 nm N/A -10000000 10000000 (8540)5inch,(8560)12Linch Up Dist(Load)
+	<V ECID {VfeiName="CSB_Z_UL_DW_ADJ_1"} '14637'> * I4; 4 nm N/A -10000000 10000000 (8540)5inch,(8560)12Linch Down Dist(Unload)
+	<V ECID {VfeiName="CSB_FIRST_PITCH_ADJ_1"} '14638'> * I4; 4 nm N/A -1000000 5000000 (8540)5inch,(8560)12Linch First Pitch Adj.
+	<V ECID {VfeiName="CSB_Z_UL_PULL_ADJ_1"} '14668'> * I4; 4 nm 0 -20000000 20000000 (8540)5inch,(8560)12Linch Z Pull-out Pos. Adj.(Unload)
+	<V ECID {VfeiName="CSB_X_SHRINK_ADJ_2"} '14639'> * I4; 4 nm N/A -10000000 0 (8540)6inch X SHRINK
+	<V ECID {VfeiName="CSB_Z_LD_UP_ADJ_2"} '14640'> * I4; 4 nm N/A -10000000 10000000 (8540)6inch Up Dist(Load)
+	<V ECID {VfeiName="CSB_Z_UL_DW_ADJ_2"} '14641'> * I4; 4 nm N/A -10000000 10000000 (8540)6inch Down Dist(Unload)
+	<V ECID {VfeiName="CSB_FIRST_PITCH_ADJ_2"} '14642'> * I4; 4 nm N/A -1000000 5000000 (8540)6inch First Pitch Adj.
+	<V ECID {VfeiName="CSB_Z_UL_PULL_ADJ_2"} '14669'> * I4; 4 nm 0 -20000000 20000000 (8540)6inch Z Pull-out Pos. Adj.(Unload)
+	//P36 2.Variables/Constant List ECVAL Data Definition Host Access Accepted ECID ECNAME Format Bytes Unit Default Min Max Values Comment In Pro cess Re mote Local
+	<V ECID {VfeiName="CSB_X_SHRINK_ADJ_3"} '14643'> * I4; 4 nm N/A -10000000 0 8inch X SHRINK
+	<V ECID {VfeiName="CSB_Z_LD_UP_ADJ_3"} '14644'> * I4; 4 nm N/A -10000000 10000000 8inch Up Dist(Load)
+	<V ECID {VfeiName="CSB_Z_UL_DW_ADJ_3"} '14645'> * I4; 4 nm N/A -10000000 10000000 8inch Down Dist(Unload)
+	<V ECID {VfeiName="CSB_FIRST_PITCH_ADJ_3"} '14646'> * I4; 4 nm N/A -1000000 5000000 8inch First Pitch Adj.
+	<V ECID {VfeiName="CSB_Z_UL_PULL_ADJ_3"} '14670'> * I4; 4 nm 0 -20000000 20000000 8inch Z Pull-out Pos. Adj.(Unload)
+	<V ECID {VfeiName="CSB_X_SHRINK_ADJ_4"} '14647'> * I4; 4 nm N/A -10000000 0 Xinch X SHRINK
+	<V ECID {VfeiName="CSB_Z_LD_UP_ADJ_4"} '14648'> * I4; 4 nm N/A -10000000 10000000 Xinch Up Dist(Load)
+	<V ECID {VfeiName="CSB_Z_UL_DW_ADJ_4"} '14649'> * I4; 4 nm N/A -10000000 10000000 Xinch Down Dist(Unload)
+	<V ECID {VfeiName="CSB_FIRST_PITCH_ADJ_4"} '14650'> * I4; 4 nm N/A -1000000 5000000 Xinch First Pitch Adj.
+	<V ECID {VfeiName="CSB_Z_UL_PULL_ADJ_4"} '14671'> * I4; 4 nm 0 -20000000 20000000 Xinch Z Pull-out Pos. Adj.(Unload)
+	<V ECID {VfeiName="CSB_X_SHRINK_ADJ_5"} '14651'> * I4; 4 nm N/A -10000000 0 Yinch X SHRINK
+	<V ECID {VfeiName="CSB_Z_LD_UP_ADJ_5"} '14652'> * I4; 4 nm N/A -10000000 10000000 Yinch Up Dist(Load)
+	<V ECID {VfeiName="CSB_Z_UL_DW_ADJ_5"} '14653'> * I4; 4 nm N/A -10000000 10000000 Yinch Down Dist(Unload)
+	<V ECID {VfeiName="CSB_FIRST_PITCH_ADJ_5"} '14654'> * I4; 4 nm N/A -1000000 5000000 Yinch First Pitch Adj.
+	<V ECID {VfeiName="CSB_Z_UL_PULL_ADJ_5"} '14672'> * I4; 4 nm 0 -20000000 20000000 Yinch Z Pull-out Pos. Adj.(Unload)
+	<V ECID {VfeiName="CSB_X_SHRINK_ADJ_6"} '14655'> * I4; 4 nm N/A -10000000 0 Zinch X SHRINK
+	<V ECID {VfeiName="CSB_Z_LD_UP_ADJ_6"} '14656'> * I4; 4 nm N/A -10000000 10000000 Zinch Up Dist(Load)
+	<V ECID {VfeiName="CSB_Z_UL_DW_ADJ_6"} '14657'> * I4; 4 nm N/A -10000000 10000000 Zinch Down Dist(Unload)
+	<V ECID {VfeiName="CSB_FIRST_PITCH_ADJ_6"} '14658'> * I4; 4 nm N/A -1000000 5000000 Zinch First Pitch Adj.
+	<V ECID {VfeiName="CSB_Z_UL_PULL_ADJ_6"} '14673'> * I4; 4 nm 0 -20000000 20000000 Zinch Z Pull-out Pos. Adj.(Unload)
+	//P37 2.Variables/Constant List ECVAL Data Definition Host Access Accepted ECID ECNAME Format Bytes Unit Default Min Max Values Comment In Pro cess Re mote Local
+	<V ECID {VfeiName="CSB_SPC_PUSH_DIST_4"} '14659'> * U4; 4 nm N/A 0 20000000 Xinch Special Cassette Pushing Dist
+	<V ECID {VfeiName="CSB_SPC_ESC_DIST_4"} '14660'> * U4; 4 nm N/A 0 20000000 Xinch Special Cassette Escape Dist
+	<V ECID {VfeiName="CSB_WF_PUSHER_OPE_4"} '14674'> * A; n N/A Invalid N/A N/A Valid / Invalid Xinch Wafer Pusher Operation
+	<V ECID {VfeiName="CSB_SPC_PUSH_DIST_5"} '14661'> * U4; 4 nm N/A 0 20000000 Yinch Special Cassette Pushing Dist
+	<V ECID {VfeiName="CSB_SPC_ESC_DIST_5"} '14662'> * U4; 4 nm N/A 0 20000000 Yinch Special Cassette Escape Dist
+	<V ECID {VfeiName="CSB_WF_PUSHER_OPE_5"} '14675'> * A; n N/A Invalid N/A N/A Valid / Invalid Yinch Wafer Pusher Operation
+	<V ECID {VfeiName="CSB_SPC_PUSH_DIST_6"} '14663'> * U4; 4 nm N/A 0 20000000 Zinch Special Cassette Pushing Dist
+	<V ECID {VfeiName="CSB_SPC_ESC_DIST_6"} '14664'> * U4; 4 nm N/A 0 20000000 Zinch Special Cassette Escape Dist
+	<V ECID {VfeiName="CSB_WF_PUSHER_OPE_6"} '14676'> * A; n N/A Invalid N/A N/A Valid / Invalid Zinch Wafer Pusher Operation
+	//P38 2.Variables/Constant List ECVAL Data Definition Host Access Accepted ECID ECNAME Format Bytes Unit Default Min Max Values Comment In Pro cess Re mote Local
+	//PARAMETER CASSETTE B 3/4
+	<V ECID {VfeiName="CSB_UNLOAD_PACKED"} '14677'> * A; n N/A Invalid N/A N/A Invalid / Valid (8540)4inch,(8560)12inch Slot Packed Unload
+	<V ECID {VfeiName="CSB_UNLOAD_PACKED_1"} '14678'> * A; n N/A Invalid N/A N/A Invalid / Valid (8540)5inch,(8560)12Linch Slot Packed Unload
+	<V ECID {VfeiName="CSB_UNLOAD_PACKED_2"} '14679'> * A; n N/A Invalid N/A N/A Invalid / Valid (8540)6inch Slot Packed Unload
+	<V ECID {VfeiName="CSB_UNLOAD_PACKED_3"} '14680'> * A; n N/A Invalid N/A N/A Invalid / Valid 8inch Slot Packed Unload
+	<V ECID {VfeiName="CSB_UNLOAD_PACKED_4"} '14681'> * A; n N/A Invalid N/A N/A Invalid / Valid Xinch Slot Packed Unload
+	<V ECID {VfeiName="CSB_UNLOAD_PACKED_5"} '14682'> * A; n N/A Invalid N/A N/A Invalid / Valid Yinch Slot Packed Unload
+	<V ECID {VfeiName="CSB_UNLOAD_PACKED_6"} '14683'> * A; n N/A Invalid N/A N/A Invalid / Valid Zinch Slot Packed Unload
+	<V ECID {VfeiName="CSB_LOAD_UPPER_SLOT"} '14684'> * A; n N/A Invalid N/A N/A Invalid / Valid (8540)4inch,(8560)12inch Load from Upper Slot
+	<V ECID {VfeiName="CSB_LOAD_UPPER_SLOT_1"} '14685'> * A; n N/A Invalid N/A N/A Invalid / Valid (8540)5inch,(8560)12Linch Load from Upper Slot
+	<V ECID {VfeiName="CSB_LOAD_UPPER_SLOT_2"} '14686'> * A; n N/A Invalid N/A N/A Invalid / Valid (8540)6inch Load from Upper Slot
+	<V ECID {VfeiName="CSB_LOAD_UPPER_SLOT_3"} '14687'> * A; n N/A Invalid N/A N/A Invalid / Valid 8inch Load from Upper Slot
+	<V ECID {VfeiName="CSB_LOAD_UPPER_SLOT_4"} '14688'> * A; n N/A Invalid N/A N/A Invalid / Valid Xinch Load from Upper Slot
+	<V ECID {VfeiName="CSB_LOAD_UPPER_SLOT_5"} '14689'> * A; n N/A Invalid N/A N/A Invalid / Valid Yinch Load from Upper Slot
+	<V ECID {VfeiName="CSB_LOAD_UPPER_SLOT_6"} '14690'> * A; n N/A Invalid N/A N/A Invalid / Valid Zinch Load from Upper Slot
+	//P39 2.Variables/Constant List ECVAL Data Definition Host Access Accepted ECID ECNAME Format Bytes Unit Default Min Max Values Comment In Pro cess Re mote Local
+	//PARAMETER CASSETTE B 4/4
+	<V ECID {VfeiName="CSB_CSCU_INSPOS_ADJ"} '14691'> * I4; 4 nm 0 -20000000 5000000 (Option) Upper Penetration Pos.Adj
+	<V ECID {VfeiName="CSB_CSCU_LOWEND_ADJ"} '14692'> * I4; 4 nm 0 -5000000 5000000 (Option) Upper Low-end Pos.Adj
+	<V ECID {VfeiName="CSB_CSCU_LOAD_POS"} '14693'> * I4; 4 nm -20000000 -6000000 0 (Option) Upper First Load Position
+	<V ECID {VfeiName="CSB_CSCU_DOWN_PITCH"} '14694'> * I4; 4 nm -500000 -3000000 100000 (Option) Upper Index Down Pitch
+	<V ECID {VfeiName="CSB_CSCU_SPONGE_THK"} '14695'> * U4; 4 nm 20000000 0 70000000 (Option) Upper Sponge Thickness
+	<V ECID {VfeiName="CSB_CSCU_SERCH2_HI"} '14696'> * U4; 4 nm 4000000 100000 10000000 (Option) Upper Search Height (After 2nd)
+	<V ECID {VfeiName="CSB_CSCL_INSPOS_ADJ"} '14697'> * I4; 4 nm 0 -20000000 5000000 (Option) Lower Penetration Pos.Adj
+	<V ECID {VfeiName="CSB_CSCL_LOWEND_ADJ"} '14698'> * I4; 4 nm 0 -5000000 5000000 (Option) Lower Low-end Pos.Adj
+	<V ECID {VfeiName="CSB_CSCL_LOAD_POS"} '14699'> * I4; 4 nm -20000000 -6000000 0 (Option) Lower First Load Position
+	<V ECID {VfeiName="CSB_CSCL_DOWN_PITCH"} '14700'> * I4; 4 nm -500000 -3000000 100000 (Option) Lower Index Down Pitch
+	<V ECID {VfeiName="CSB_CSCL_SPONGE_THK"} '14701'> * U4; 4 nm 20000000 0 70000000 (Option) Lower Sponge Thickness
+	<V ECID {VfeiName="CSB_CSCL_SERCH2_HI"} '14702'> * U4; 4 nm 4000000 100000 10000000 (Option) Lower Search Height (After 2nd)
+	<V ECID {VfeiName="CSB_DBGS_WAIT_TIME"} '14703'> * U4; 4 ms 1000 100 10000 (Option) Check Wait Time (DBG Special Type)
+	<V ECID {VfeiName="CSB_DBGS_DOWN_PITCH"} '14704'> * U4; 4 nm 500000 100000 1000000 (Option) Index Down Pitch (DBG Specil Type)
+	//P40 2.Variables/Constant List ECVAL Data Definition Host Access Accepted ECID ECNAME Format Bytes Unit Default Min Max Values Comment In Pro cess Re mote Local
+	//Special Size Setting (COMMON)
+	<V ECID {VfeiName="X_INCH_SIZE"} '14431'> * A; N inch N/A N/A N/A Xinch Size
+	<V ECID {VfeiName="X_INCH_CMNT"} '14432'> * A; N N/A N/A N/A N/A Xinch Comment
+	<V ECID {VfeiName="Y_INCH_SIZE"} '14433'> * A; N inch N/A N/A N/A Yinch Size
+	<V ECID {VfeiName="Y_INCH_CMNT"} '14434'> * A; N N/A N/A N/A N/A Yinch Comment
+	<V ECID {VfeiName="Z_INCH_SIZE"} '14435'> * A; N inch N/A N/A N/A Zinch Size
+	<V ECID {VfeiName="Z_INCH_CMNT"} '14436'> * A; n N/A N/A N/A N/A Zinch Comment
+	//P41 2.Variables/Constant List ECVAL Data Definition Host Access Accepted ECID ECNAME Format Bytes Unit Default Min Max Values Comment In Pro cess Re mote Local
+	//PARAMETER SPINNER 1/4
+	<V ECID {VfeiName="STBL_WASH_NUM_EXT"} '14800'> * U4; 4 time 3 0 999 (Option) (8540)Wafer Cleaning Count (Atomizing) (8560)Wafer Cleaning Count (Atomizing)(12)
+	<V ECID {VfeiName="STBL_WASH_TIME"} '14801'> * U4; 4 ms 5000 0 999000 (8540)Wafer Cleaning Time (8560)Wafer Cleaning Time(12inch)
+	<V ECID {VfeiName="STBL_DRY_TIME"} '14802'> * U4; 4 ms 15000 0 999000 (8540)Wafer Drying Time (8560)Wafer Drying Time(12inch)
+	<V ECID {VfeiName="STBL_BACK_DRY_TIME"} '14803'> * U4; 4 ms 3000 0 999000 (8540)Wafer Backside Drying Time (8560) Wafer Backside Drying Time(12inch)
+	<V ECID {VfeiName="STBL_BACK_DRY_HIGT"} '14804'> * U4; 4 nm 3000000 0 10000000 (8540)Wafer Backside Drying Height (8560)Wafer Backside Drying Height (12inch)
+	<V ECID {VfeiName="STBL_WASH_NUM_EXT_3"} '14805'> * U4; 4 time 3 0 999 (Option) (8560)Wafer Cleaning Count (Atomizing)(8)
+	<V ECID {VfeiName="STBL_WASH_TIME_3"} '14806'> * U4; 4 ms 5000 0 999000 (8560)Wafer Cleaning Time(8inch)
+	<V ECID {VfeiName="STBL_DRY_TIME_3"} '14807'> * U4; 4 ms 15000 0 999000 (8560)Wafer Drying Time(8inch)
+	<V ECID {VfeiName="STBL_BACK_DRY_TIME_3"} '14808'> * U4; 4 ms 3000 0 999000 (8560)Wafer Backside Drying Time(8inch)
+	<V ECID {VfeiName="STBL_BACK_DRY_HIGT_3"} '14809'> * U4; 4 nm 3000000 0 10000000 (8560)Wafer Backside Drying Height (8inch)
+	//P42 2.Variables/Constant List ECVAL Data Definition Host Access Accepted ECID ECNAME Format Bytes Unit Default Min Max Values Comment In Pro cess Re mote Local
+	<V ECID {VfeiName="STBL_DMY_SPRAY"} '14810'> * U4; 4 ms 0 0 90000 Table Spray Time
+	<V ECID {VfeiName="STBL_DMY_DRYER"} '14811'> * U4; 4 ms 0 0 90000 Table Drying Time
+	<V ECID {VfeiName="STBL_DMY_BLOW"} '14812'> * U4; 4 ms 0 0 90000 Table Blow Time
+	<V ECID {VfeiName="STBL_WASH_RPM_EXT"} '14813'> * U4; 4 rpm 300 1 3000 (Option)Cleaning RPM (Atomizing)
+	<V ECID {VfeiName="STBL_WASH_RPM"} '14814'> * U4; 4 rpm 1000 1 3000 Cleaning RPM
+	<V ECID {VfeiName="STBL_DRY_RPM"} '14815'> * U4; 4 rpm 2000 1 3000 Drying RPM
+	<V ECID {VfeiName="STBL_ROT_DIR"} '14816'> * A; n N/A CW N/A N/A CW / CCW Direction
+	<V ECID {VfeiName="SPNZL_SWING_WASH"} '14817'> * A; n N/A Invalid N/A N/A Invalid / Valid Swing For Cleaning
+	<V ECID {VfeiName="SPNZL_SWING_DRY"} '14818'> * A; n N/A Invalid N/A N/A Invalid / Valid Swing For Drying
+	<V ECID {VfeiName="SPNZL_BLOW_DRY"} '14819'> * A; n N/A Valid N/A N/A Invalid / Valid Air Blow For Wafer Drying
+	//P43 2.Variables/Constant List ECVAL Data Definition Host Access Accepted ECID ECNAME Format Bytes Unit Default Min Max Values Comment In Pro cess Re mote Local
+	//PARAMETER SPINNER 2/4
+	<V ECID {VfeiName="SPCV_LATE_OPEN"} '14820'> * A; n N/A Invalid N/A N/A Invalid / Valid Spinner Cover Open Later
+	<V ECID {VfeiName="STBL_STOP_POS_CTL"} '14821'> * A; n N/A Invalid N/A N/A Invalid / Two-way turn / One-way turn (8540:Option) Table Stop Position Control
+	<V ECID {VfeiName="STBL_ADJ_POS"} '14822'> * U4; 4 N/A 0 0 360000000 (8540:Option)Adj. Table Stop Position
+	<V ECID {VfeiName="STBL_ADJ_CASS"} '14823'> * U4; 4 N/A 0 0 360000000 (8540:Option)Adj. Table Stop Position(Cass.)
+	<V ECID {VfeiName="STBL_REV_BRS"} '14824'> * A; n N/A Valid N/A N/A Invalid / Valid (Option)Operation
+	<V ECID {VfeiName="STBL_REV_BRS_DN_DLY"} '14825'> * U4; 4 ms 5000 0 90000 (Option)Delay For Unit Down
+	<V ECID {VfeiName="STBL_SCRATCH_CHK"} '14826'> * A; n N/A Invalid N/A N/A Invalid / Valid (Option)Spinner wafer scratch check
+	<V ECID {VfeiName="STBL_SIDE_NOZZLE"} '14827'> * A; n N/A Invalid N/A N/A Invalid / Valid (Option)Side Nozzle Operation
+	//P44 2.Variables/Constant List ECVAL Data Definition Host Access Accepted ECID ECNAME Format Bytes Unit Default Min Max Values Comment In Pro cess Re mote Local
+	//PARAMETER SPINNER 3/4
+	<V ECID {VfeiName="FTM_SCAN_MODE"} '14828'> * A; n N/A Mode4 N/A N/A Mode1 / Mode2 / Mode2-2 / Mode3 / Mode4 (Option)Thickness Measure Scan Mode
+	<V ECID {VfeiName="FTM_AVG_NUM"} '14829'> * U4; 4 point 10 1 100 (Option)Thickness Measure Block Average
+	<V ECID {VfeiName="FTM_ANALYS_PERMIS"} '14830'> * U4; 4 N/A 100 10 1000 (Option)Measurement 1st Permission
+	<V ECID {VfeiName="FTM_ANALYS_PERMIS_1"} '14831'> * U4; 4 N/A 100 10 1000 (Option)Measurement 2nd Permission
+	<V ECID {VfeiName="FTM_EXCLUS_POINT_3"} '14832'> * U4; 4 point 10 1 1000 (Option) 8inch Measurement Pre-Data
+	<V ECID {VfeiName="FTM_EXCLUS_POINT"} '14833'> * U4; 4 point 10 1 1000 (Option) 12inch Measurement Pre-Data
+	<V ECID {VfeiName="FTM_OBJECT_POINT_3"} '14834'> * U4; 4 point 100 40 1000 (Option) 8inch Measurement Effect Data
+	<V ECID {VfeiName="FTM_OBJECT_POINT"} '14835'> * U4; 4 point 100 40 1000 (Option) 12inch Measurement Effect Data
+	<V ECID {VfeiName="FTM_UPPER_LIMIT"} '14836'> * U4; 4 nm 20000 0 200000 (Option) Upper Limit Thickness Alarm
+	<V ECID {VfeiName="FTM_LOWER_LIMIT"} '14837'> * U4; 4 nm 20000 0 200000 (Option) Lower Limit Thickness Alarm
+	<V ECID {VfeiName="FTM_MTHICK_ADJ"} '14838'> * I4; 4 nm 0 -20000 20000 (Option) Thickness Indicator Revision
+	<V ECID {VfeiName="FTM_ALARM_CLASS"} '14839'> * A; n N/A A Class N/A N/A A Class / B Class (Option) Alarm Class Setting
+	<V ECID {VfeiName="FTM_TTHICK_REPORT"} '14840'> * A; n N/A Invalid N/A N/A Invalid / Valid (Option) Report with Tape Thickness
+	<V ECID {VfeiName="FTM_ADJ_START_3"} '14841'> * I4; 4 nm 0 -10000000 10000000 (Option) 8inch Measurement Start Pos. Offset
+	<V ECID {VfeiName="FTM_ADJ_START"} '14842'> * I4; 4 nm 0 -10000000 10000000 (Option) 12inch Measurement End Pos. Offset
+	<V ECID {VfeiName="FTM_ADJ_END_3"} '14843'> * I4; 4 nm 0 -10000000 10000000 (Option) 8inch Measurement End Pos. Offset
+	<V ECID {VfeiName="FTM_ADJ_END"} '14844'> * I4; 4 nm 0 -10000000 10000000 (Option) 12inch Measurement End Pos. Offset
+	//PARAMETER SPINNER 4/4 Reserved P45 2.Variables/Constant List ECVAL Data Definition Host Access Accepted ECID ECNAME Format Bytes Unit Default Min Max Values Comment In Pro cess Re mote Local
+	//PARAMETER TARM1
+	<V ECID {VfeiName="TA1_PICKUP_TIMEOUT"} '15000'> * U4; 4 ms 1000 0 10000 Vac. Timeout (Arm1 Pick Up)
+	<V ECID {VfeiName="TA1_PLACE_TIMEOUT"} '15001'> * U4; 4 ms 1000 0 10000 Vac. Timeout(Arm1 Place)
+	<V ECID {VfeiName="TA1_TADJ_CHUCK_A"} '15002'> * I4; 4 N/A 0 -5000000 5000000 Adj. Chuck A
+	<V ECID {VfeiName="TA1_TADJ_CHUCK_B"} '15003'> * I4; 4 N/A 0 -5000000 5000000 Adj. Chuck B
+	<V ECID {VfeiName="TA1_TADJ_CHUCK_C"} '15004'> * I4; 4 N/A 0 -5000000 5000000 Adj. Chuck C
+	<V ECID {VfeiName="TA1_PICKUP_PT_BLOW"} '15005'> * A; n N/A Valid N/A N/A Valid / Invalid (Option) Pos.Table Air Blow (Arm1 pick up)
+	//P46 2.Variables/Constant List ECVAL Data Definition Host Access Accepted ECID ECNAME Format Bytes Unit Default Min Max Values Comment In Pro cess Re mote Local
+	//PARAMETER TARM2 1/2
+	<V ECID {VfeiName="TA2_PICKUP_TIMEOUT"} '15200'> * U4; 4 ms N/A 0 10000 Vac. Timeout (Arm2 Pick Up)
+	<V ECID {VfeiName="TA2_PLACE_TIMEOUT"} '15201'> * U4; 4 ms N/A 0 10000 Vac. Timeout (Arm2 Place)
+	<V ECID {VfeiName="TA2_TADJ_CHUCK_A"} '15202'> * I4; 4 N/A 0 -5000000 5000000 Adj. Chuck A.
+	<V ECID {VfeiName="TA2_TADJ_CHUCK_B"} '15203'> * I4; 4 N/A 0 -5000000 5000000 Adj. Chuck B
+	<V ECID {VfeiName="TA2_TADJ_CHUCK_C"} '15204'> * I4; 4 N/A 0 -5000000 5000000 Adj. Chuck C
+	<V ECID {VfeiName="TA2_ZPOS_AIRCURTN"} '15205'> * U4; 4 nm 0 0 30000000 Passing Height(Air-blow)
+	<V ECID {VfeiName="TA2_TSPD_AIRCURTN"} '15206'> * U4; 4 N/A N/A 1000000 40000000 Passing Speed(Air-blow)
+	<V ECID {VfeiName="TA2_ESC_POS"} '15207'> * A; n N/A Origin N/A N/A Origin / S.Table Escape Position
+	//PARAMETER TARM2 2/2
+	<V ECID {VfeiName="TA2_PAD_SIZE"} '15208'> * A; n N/A N/A N/A N/A (Option)Pad Size
+	<V ECID {VfeiName="TA2_RWU_TURN_SYCLE"} '15209'> * U4; 4 ms N/A 100 10000 (Option)Unit Turning Cycle
+	<V ECID {VfeiName="TA2_RWU_WASH_TIME"} '15210'> * U4; 4 ms N/A 0 999000 (Option)Wafer Backside Brush Cleaning Time
+	<V ECID {VfeiName="TA2_RWU_SPNG_TIME"} '15211'> * U4; 4 ms N/A 0 999000 (Option)Wafer Backside Sponge Cleaning Time
+	<V ECID {VfeiName="TA2_RWU_BRS_TIME"} '15212'> * U4; 4 ms N/A 0 999000 (Option)Pad Backside Brush Cleaning Time
+	<V ECID {VfeiName="TA2_RWU_STN_TIME"} '15213'> * U4; 4 ms N/A 0 999000 (Option)Pad Backside Oilstone Cleaning Time
+	<V ECID {VfeiName="TA2_BLOW_RWU_BRS"} '15214'> * A; N N/A N/A N/A N/A Invalid / Valid (Option) Pad Backside Brush Pad Air Blow
+	<V ECID {VfeiName="TA2_BLOW_RWU_STN"} '15215'> * A; n N/A N/A N/A N/A Invalid / Valid (Option) Pad Backside Oilstone Pad Air Blow
+	<V ECID {VfeiName="TA2_RWU_WASH_ZADJ"} '15216'> * U4; 4 nm 0 0 30000000 (Option)Wafer Backside Brush Height Adjust
+	<V ECID {VfeiName="TA2_RWU_SPNG_ZADJ"} '15217'> * U4; 4 nm 0 0 30000000 (Option)Wafer Backside Sponge Height Adjust
+	<V ECID {VfeiName="TA2_RWU_WASH_BRPM"} '15218'> * I4; 4 rpm N/A -300 300 (Option)Wafer Backside Brush Unit Turning RPM
+	//P47 2.Variables/Constant List ECVAL Data Definition Host Access Accepted ECID ECNAME Format Bytes Unit Default Min Max Values Comment In Pro cess Re mote Local
+	<V ECID {VfeiName="TA2_BWU_OPE"} '15226'> * A; n N/A Invalid N/A N/A Invalid / Valid (Option) Wafer backside cleaning unit operation
+	<V ECID {VfeiName="TA2_BWU_WASH_TIME"} '15227'> * U4; 4 ms 15000 0 150000 (Option)(8560) 12inch Wafer backside cleaning time
+	<V ECID {VfeiName="TA2_BWU_WASH_TIME_3"} '15228'> * U4; 4 ms 10000 0 150000 (Option) 8inch Wafer backside cleaning time
+	<V ECID {VfeiName="TA2_BWU_WASH_BRPM"} '15229'> * U4; 4 rpm 100 0 300 (Option) Brush turnung RPM in wafer backside cleaning
+	<V ECID {VfeiName="TA2_BWU_IDLING_AT"} '15230'> * A; n N/A Invalid N/A N/A Invalid / Valid (Option) Wafer backside cleaning unit idling (while full-auto)
+	<V ECID {VfeiName="TA2_BWU_ZADJ_SPLIT"} '15231'> * U4; 4 N/A 1 1 20 (Option) Wafer backside clearning unit height adj. times
+	<V ECID {VfeiName="TA2_BWU_WARMUP_TIME"} '15232'> * U4; 4 ms 60000 0 600000 (Option) Wafer backside clearning unit warmup time
+	<V ECID {VfeiName="TA2_BWU_WARMUP_INTR"} '15233'> * U4; 4 ms 60000 0 600000 (Option) Wafer backside clearning unit warmup interval
+	//P48 2.Variables/Constant List ECVAL Data Definition Host Access Accepted ECID ECNAME Format Bytes Unit Default Min Max Values Comment In Pro cess Re mote Local
+	//PARAMETER CHUCK TABLE WASHING
+	<V ECID {VfeiName="WCL_BRUSH_TIME"} '15400'> * U4; 4 ms N/A 0 999000 Wafer Brush Cleaning Time
+	<V ECID {VfeiName="CCL_BRUSH_TIME"} '15401'> * U4; 4 ms N/A 0 999000 Chuck Table Brush Cleaning Time
+	<V ECID {VfeiName="CCL_STN_TIME"} '15402' > * U4; 4 ms N/A 0 999000 Chuck Table Oilstone Cleaning Time
+	<V ECID {VfeiName="WCL_BRUSH_MECH"} '15403' > * A; n N/A Valid N/A N/A Valid / Invalid Wafer Brush Cleaning Unit Action
+	<V ECID {VfeiName="CCL_BRUSH_MECH"} '15404' > * A; n N/A Valid N/A N/A Valid / Invalid Chuck Table Brush Cleaning Unit Action
+	<V ECID {VfeiName="CCL_STN_MECH"} '15405' > * A; n N/A Valid N/A N/A Valid / Invalid Chuck Table Oilstone Cleaning Unit Action
+	<V ECID {VfeiName="WCL_BRUSH_SEARCH"} '15406' > * A; n N/A Invalid N/A N/A Valid / Invalid Wafer Brush Search Unit RPM
+	<V ECID {VfeiName="CCL_BRUSH_SEARCH"} '15407' > * A; n N/A Invalid N/A N/A Valid / Invalid Chuck Table Brush Search Unit RPM
+	<V ECID {VfeiName="CCL_STN_SEARCH"} '15408' > * A; n N/A Invalid N/A N/A Valid / Invalid Chuck Table Oilstone Search Unit RPM
+	<V ECID {VfeiName="CCL_BRUSH_NOZZLE"} '15409' > * A; n N/A Valid N/A N/A Valid / Invalid Chuck Table Brush Cleaning Nozzle
+	<V ECID {VfeiName="CCL_STN_NOZZLE"} '15410' > * A; n N/A Valid N/A N/A Valid / Invalid Chuck Table Oilstone Cleaning Nozzle
+	<V ECID {VfeiName="WCL_BRUSH_CT_RPM"} '15411' > * I4; 4 rpm 60 -300 300 Wafer Brush Chuck Table RPM
+	<V ECID {VfeiName="CCL_BRUSH_CT_RPM"} '15412' > * I4; 4 rpm 60 -300 300 Chuck Table Brush Chuck Table RPM
+	<V ECID {VfeiName="CCL_STN_CT_RPM"} '15413' > * I4; 4 rpm 60 -300 300 Chuck Table Oilstone Chuck Table RPM
+	<V ECID {VfeiName="WCL_BRUSH_ROT_DIR"} '15414' > * A; n N/A CCW N/A N/A CCW / CW Wafer Brush Unit Turning Direction
+	<V ECID {VfeiName="CCL_BRUSH_ROT_DIR"} '15415' > * A; n N/A CCW N/A N/A CCW / CW Chuck Table Brush Unit Turning Direction
+	<V ECID {VfeiName="CCL_STN_ROT_DIR"} '15416' > * A; n N/A CW N/A N/A CCW / CW Chuck Table Oilstone Unit Turning Direction
+	<V ECID {VfeiName="WCL_BRUSH_SRH_RPM"} '15417' > * I4; 4 rpm 0 0 300 Wafer Brush Unit Search Limit
+	<V ECID {VfeiName="CCL_BRUSH_SRH_RPM"} '15418' > * I4; 4 rpm 0 0 300 Chuck Table Brush Unit Search Limit
+	<V ECID {VfeiName="CCL_STN_SRH_RPM"} '15419' > * I4; 4 rpm 0 0 300 Chuck Table Oilstone Unit Search Limit
+	<V ECID {VfeiName="CCL_BRUSH_MODE"} '15420' > * A; n N/A STD N/A N/A STD / MODE1 Chuck Table Brush Cleaning Mode
+	<V ECID {VfeiName="CCL_STN_MODE"} '15421' > * A; n N/A MODE1 N/A N/A STD / MODE1 Chuck Table Oilstone Cleaning Mode
+	//P49 2.Variables/Constant List ECVAL Data Definition Host Access Accepted ECID ECNAME Format Bytes Unit Default Min Max Values Comment In Pro cess Re mote Local
+	//PARAMETER TURNTABLE 1/2
+	<V ECID {VfeiName="CTBL_CHUCK_A"} '15600' > * A; n N/A Valid N/A N/A Valid / Invalid Select Chuck A
+	<V ECID {VfeiName="CTBL_CHUCK_B"} '15601' > * A; n N/A Valid N/A N/A Valid / Invalid Select Chuck B
+	<V ECID {VfeiName="CTBL_CHUCK_C"} '15602' > * A; n N/A Valid N/A N/A Valid / Invalid Select Chuck C
+	<V ECID {VfeiName="CTBLZ1_OFFSET_A"} '15603' > * I4; 4 nm 0 -1000000 1000000 IPG Height Offset Z1: Chuck A
+	<V ECID {VfeiName="CTBLZ1_OFFSET_B"} '15604' > * I4; 4 nm 0 -1000000 1000000 IPG Height Offset Z1: Chuck B
+	<V ECID {VfeiName="CTBLZ1_OFFSET_C"} '15605' > * I4; 4 nm 0 -1000000 1000000 IPG Height Offset Z1: Chuck C
+	<V ECID {VfeiName="CTBLZ2_OFFSET_A"} '15606' > * I4; 4 nm 0 -1000000 1000000 IPG Height Offset Z2: Chuck A
+	<V ECID {VfeiName="CTBLZ2_OFFSET_B"} '15607' > * I4; 4 nm 0 -1000000 1000000 IPG Height Offset Z2: Chuck B
+	<V ECID {VfeiName="CTBLZ2_OFFSET_C"} '15608' > * I4; 4 nm 0 -1000000 1000000 IPG Height Offset Z2: Chuck C
+	//PARAMETER TURNTABLE 2/2
+	<V ECID {VfeiName="CTBLZ1_CHUCK_A"} '15609' > * I4; 4 nm 0 -1000000 1000000 Chuck Table Height Offset Z1: Chuck A
+	<V ECID {VfeiName="CTBLZ1_CHUCK_B"} '15610' > * I4; 4 nm 0 -1000000 1000000 Chuck Table Height Offset Z1: Chuck B
+	<V ECID {VfeiName="CTBLZ1_CHUCK_C"} '15611' > * I4; 4 nm 0 -1000000 1000000 Chuck Table Height Offset Z1: Chuck C
+	<V ECID {VfeiName="CTBLZ2_CHUCK_A"} '15612' > * I4; 4 nm 0 -1000000 1000000 Chuck Table Height Offset Z2: Chuck A
+	<V ECID {VfeiName="CTBLZ2_CHUCK_B"} '15613' > * I4; 4 nm 0 -1000000 1000000 Chuck Table Height Offset Z2: Chuck B
+	<V ECID {VfeiName="CTBLZ2_CHUCK_C"} '15614' > * I4; 4 nm 0 -1000000 1000000 Chuck Table Height Offset Z2: Chuck C
+	//P50 2.Variables/Constant List ECVAL Data Definition Host Access Accepted ECID ECNAME Format Bytes Unit Default Min Max Values Comment In Pro cess Re mote Local
+	//PARAMETER GRINDING COMMON 1/2
+	<V ECID {VfeiName="ORG_WAF_MIN_CHK"} '15800' > * A; n N/A Invalid N/A N/A Org.Wafer Min.Check Set
+	<V ECID {VfeiName="SPEC_DETECT_LEVEL"} '15801' > * I4; 4 nm 0 -100000 100000 Specified Detect Level
+	<V ECID {VfeiName="MEAS_INTERVAL"} '15802' > * U4; 4 ms 80 10 300 Measuring Interval
+	<V ECID {VfeiName="MEAS_POINT"} '15803' > * U2; 2 times 12 1 30 Measuring Point
+	<V ECID {VfeiName="ERROR_CLASS"} '15804' > * A; n N/A N/A N/A N/A A Class / B Class Alarm Class Setting
+	<V ECID {VfeiName="INIT_WARMUP_ACT"} '15805' > * U2; 2 times 1 1 6 Initial Warm-up Action
+	<V ECID {VfeiName="HG_MIN_INTERIM"} '15806' > * U4; 4 min 0 0 999 Minimum Interim
+	<V ECID {VfeiName="AIR_CUT_CTRL"} '15807' > * A; n N/A Invalid N/A N/A Valid / Invalid Air Cut Control Select
+	<V ECID {VfeiName="SPEED_CHG_POINT"} '15808' > * U4; 4 nm 0 0 30000 Speed Change Point
+	<V ECID {VfeiName="GRIND_MODE_SEL"} '15809' > * A; n N/A N/A N/A N/A Chuck / Surface / (Option: Wafer) Grinding Mode Select
+	<V ECID {VfeiName="SURFACE_WFR_LIM"} '15810' > * U4; 4 nm 1000 1000 300000 Surface Mode Wafer Limit
+	//P51 2.Variables/Constant List ECVAL Data Definition Host Access Accepted ECID ECNAME Format Bytes Unit Default Min Max Values Comment In Pro cess Re mote Local
+	//PARAMETER GRINDING COMMON 2/2
+	<V ECID {VfeiName="CT_STOP_POSI_CTL"} '15811' > * A; n N/A Invalid N/A N/A Invalid / Two-way turn / One-way turn C.Table Positioning Control
+	<V ECID {VfeiName="CT_STOP_POSI_KIND"} '15812' > * A; n N/A Std N/A N/A Std / Sens/Initial / Sens/Always (Option)C.Table Positioning Kind
+	<V ECID {VfeiName="CT_STOP_POSI_ADJ_A"} '15813' > * U4; 4 N/A 0 0 360000000 (Option)C.Table Positioning Adjustment A
+	<V ECID {VfeiName="CT_STOP_POSI_ADJ_B"} '15814' > * U4; 4 N/A 0 0 360000000 (Option) C.Table Positioning Adjustment B
+	<V ECID {VfeiName="CT_STOP_POSI_ADJ_C"} '15815' > * U4; 4 N/A 0 0 360000000 (Option) C.Table Positioning Adjustment C
+	<V ECID {VfeiName="CT_CHK_VAC_PROC_PRE"} '15816' > * A; n N/A N/A N/A N/A Valid / Invalid C.Table Vac.Check (Before Proc.)
+	<V ECID {VfeiName="CT_CHK_VAC_PROC"} '15817' > * A; n N/A N/A N/A N/A Invalid / A Class / B Class / C Class C.Table Vac.Check (Processing)
+	<V ECID {VfeiName="CT_CHK_VAC_PROC_END"} '15818' > * A; n N/A N/A N/A N/A Valid / Invalid C.Table Vac.Check (After Proc.)
+	<V ECID {VfeiName="Z_PCURR_RESET_TM"} '15819' > * A; n N/A N/A N/A N/A Auto Start / Every Wafer Peak Current Reset Timing
+	//P52 2.Variables/Constant List ECVAL Data Definition Host Access Accepted ECID ECNAME Format Bytes Unit Default Min Max Values Comment In Pro cess Re mote Local
+	//PARAMETER GRINDING1 1/2
+	<V ECID {VfeiName="Z_USABLE_TOOTH"} '16000' > * U4; 4 nm 4000000 0 10000000 Usable Tooth
+	<V ECID {VfeiName="Z_MIN_TOOTH"} '16001' > * U4; 4 nm 1000000 0 10000000 Minimum Tooth
+	<V ECID {VfeiName="Z_LIMIT_TOOTH"} '16002' > * U4; 4 nm 800000 0 10000000 Limit Tooth
+	<V ECID {VfeiName="Z_SETUP_ALLOW"} '16003' > * U4; 4 nm 100000 0 500000 Wear Initial Value
+	<V ECID {VfeiName="Z_EXCESSIVE_WEAR"} '16004' > * U4; 4 nm 20000 0 100000 Wear Convergence Value
+	<V ECID {VfeiName="Z_BLK_GAUGE_HIGH"} '16005' > * U4; 4 nm 4980000 0 100000000 Block Gauge Height
+	<V ECID {VfeiName="Z_SETUP_METHOD"} '16006' > * A; n N/A N/A N/A N/A Manual / Auto Setup Method
+	<V ECID {VfeiName="Z1_ASETUP_HADJ"} '16007' > * I4; 4 nm 0 -500000 500000 Auto Setup Height-Adj A
+	<V ECID {VfeiName="Z1_ASETUP_HADJ_2"} '16008' > * I4; 4 nm 0 -500000 500000 Auto Setup Height-Adj C
+	<V ECID {VfeiName="Z1_MSETUP_HADJ"} '16009' > * I4; 4 nm 0 -500000 500000 (Option)Manual Setup Height-Adj A
+	<V ECID {VfeiName="Z1_MSETUP_HADJ_1"} '16010' > * I4; 4 nm 0 -500000 500000 (Option) Manual Setup Height-Adj B
+	<V ECID {VfeiName="Z1_CURR_PRE_ALARM"} '16011' > * U4; 4 A N/A 0 19800 (8540)4inch Spindle Current Pre-Alarm A (8560)12inch Spindle Current Pre-Alarm A
+	<V ECID {VfeiName="Z1_CURR_PRE_ALARM_1"} '16012' > * U4; 4 A N/A 0 19800 (8540)5inch Spindle Current Pre-Alarm A
+	<V ECID {VfeiName="Z1_CURR_PRE_ALARM_2"} '16013' > * U4; 4 A N/A 0 19800 (8540)6inch Spindle Current Pre-Alarm A
+	<V ECID {VfeiName="Z1_CURR_PRE_ALARM_3"} '16014' > * U4; 4 A N/A 0 19800 8inch Spindle Current Pre-Alarm A
+	<V ECID {VfeiName="Z1_CURR_PREALM_DRS"} '16015' > * U4; 4 A N/A 0 19800 Dress Spindle Current Pre-Alarm A
+	<V ECID {VfeiName="Z1_CURR_BCODE_ALARM"} '16016' > * U4; 4 A N/A 0 19800 (8540)4inch Spindle Current Pre-Alarm B (8560)12inch Spindle Current Pre-Alarm B
+	<V ECID {VfeiName="Z1_CURR_BCODE_ALARM_1"} '16017' > * U4; 4 A N/A 0 19800 (8540)5inch Spindle Current Pre-Alarm B
+	<V ECID {VfeiName="Z1_CURR_BCODE_ALARM_2"} '16018' > * U4; 4 A N/A 0 19800 (8540)6inch Spindle Current Pre-Alarm B
+	<V ECID {VfeiName="Z1_CURR_BCODE_ALARM_3"} '16019' > * U4; 4 A N/A 0 19800 8inch Spindle Current Pre-Alarm B
+	<V ECID {VfeiName="Z1_CURR_BCDALM_DRS"} '16020' > * U4; 4 A N/A 0 19800 Dress Spindle Current Pre-Alarm B
+	<V ECID {VfeiName="Z_ROTATE_PRE_ALARM"} '16021' > * I4; 4 rpm -500 -1000 0 Spindle Rotate Pre-Alarm A
+	<V ECID {VfeiName="Z_ROTATE_BCODE_ALARM"} '16022' > * I4; 4 rpm -700 -1000 0 Spindle Rotate Pre-Alarm B
+	<V ECID {VfeiName="Z_ROTATE_DIR"} '16023' > * A; n N/A N/A N/A N/A Std / Reverse Spindle Rotate Direction
+	//P53 2.Variables/Constant List ECVAL Data Definition Host Access Accepted ECID ECNAME Format Bytes Unit Default Min Max Values Comment In Pro cess Re mote Local
+	//PARAMETER GRINDING1 2/2
+	<V ECID {VfeiName="Z_AUTO_ESC_POS"} '16024' > * U4; 4 ‚Žm 0 0 100000000 Auto Z1 Escape Position
+	<V ECID {VfeiName="Z_WAF_ORG_THICK_LMT"} '16025' > * U4; 4 nm 0 0 100000 Z1 Wafer Org. Thick. Limit
+	<V ECID {VfeiName="Z_HEIGHT_OFFSET"} '16026' > * I4; 4 ‚Žm 0 -100000 100000 Z1 Height Offset
+	<V ECID {VfeiName="Z_OFFSET_WAFERS"} '16027' > * U4; 4 pcs 0 0 999 Z1 Offset Wafers
+	<V ECID {VfeiName="Z_OFFSET_AMOUNT"} '16028' > * I4; 4 nm 0 -20000 20000 Z1 Removal Amount
+	<V ECID {VfeiName="WRM_CLNT_QTY"} '16029' > * U4; 4 L/ms N/A 500 5000 (Option)Z1 Coolant (Warmup)Quantity
+	<V ECID {VfeiName="WRM_CLNT_LIMLO"} '16030' > * U4; 4 L/ms N/A 200 2000 (Option)Z1 Coolant (Warmup)Limit
+	<V ECID {VfeiName="DRS_CLNT_QTY"} '16031' > * U4; 4 L/ms N/A 500 5000 (Option)Z1 Coolant (Dress)Quantity
+	<V ECID {VfeiName="DRS_CLNT_LIMLO"} '16032' > * U4; 4 L/ms N/A 200 2000 (Option)Z1 Coolant (Dress)Limit
+	<V ECID {VfeiName="SLF_CLNT_QTY"} '16033' > * U4; 4 L/ms N/A 500 5000 (Option)Z1 Coolant (Self Grind)Quantity
+	<V ECID {VfeiName="SLF_CLNT_LIMLO"} '16034' > * U4; 4 L/ms N/A 200 2000 (Option)Z1 Coolant (Self Grind)Limit
+	<V ECID {VfeiName="WRM_INZL_QTY"} '16035' > * U4; 4 L/ms N/A 500 5000 (Option)Z1 Inner Nozzle(Warmup)Quantity
+	<V ECID {VfeiName="WRM_INZL_LIMLO"} '16036' > * U4; 4 L/ms N/A 200 2000 (Option)Z1 Inner Nozzle(Warmup)Limit
+	<V ECID {VfeiName="DRS_INZL_QTY"} '16037' > * U4; 4 L/ms N/A 500 5000 (Option)Z1 Inner Nozzle(Dress)Quantity
+	<V ECID {VfeiName="DRS_INZL_LIMLO"} '16038' > * U4; 4 L/ms N/A 200 2000 (Option)Z1 Inner Nozzle(Dress)Limit
+	<V ECID {VfeiName="SLF_INZL_QTY"} '16039' > * U4; 4 L/ms N/A 500 5000 (Option)Z1 Inner Nozzle(Self Grind) Quantity
+	<V ECID {VfeiName="SLF_INZL_LIMLO"} '16040' > * U4; 4 L/ms N/A 200 2000 (Option)Z1 Inner Nozzle(Self Grind) Limit
+	//P54 2.Variables/Constant List ECVAL Data Definition Host Access Accepted ECID ECNAME Format Bytes Unit Default Min Max Values Comment In Pro cess Re mote Local
+	//PARAMETER GRINDING2 1/2
+	<V ECID {VfeiName="Z_USABLE_TOOTH_1"} '16200' > * U4; 4 nm 4000000 0 10000000 Usable Tooth
+	<V ECID {VfeiName="Z_MIN_TOOTH_1"} '16201' > * U4; 4 nm 1000000 0 10000000 Minimum Tooth
+	<V ECID {VfeiName="Z_LIMIT_TOOTH_1"} '16202' > * U4; 4 nm 800000 0 10000000 Limit Tooth
+	<V ECID {VfeiName="Z_SETUP_ALLOW_1"} '16203' > * U4; 4 nm 100000 0 500000 Wear Initial Value
+	<V ECID {VfeiName="Z_EXCESSIVE_WEAR_1"} '16204' > * U4; 4 nm 20000 0 100000 Wear Convergence Value
+	<V ECID {VfeiName="Z_BLK_GAUGE_HIGH_1"} '16205' > * U4; 4 nm 4980000 0 100000000 Block Gauge Height
+	<V ECID {VfeiName="Z_SETUP_METHOD_1"} '16206' > * A; n N/A N/A N/A N/A Manual / Auto Setup Method
+	<V ECID {VfeiName="Z2_ASETUP_HADJ"} '16207' > * I4; 4 nm 0 -500000 500000 (Option) Auto Setup Height-Adj A
+	<V ECID {VfeiName="Z2_ASETUP_HADJ_2"} '16208' > * I4; 4 nm 0 -500000 500000 (Option) Auto Setup Height-Adj C
+	<V ECID {VfeiName="Z2_MSETUP_HADJ_1"} '16209' > * I4; 4 nm 0 -500000 500000 Manual Setup Height-Adj B
+	<V ECID {VfeiName="Z2_MSETUP_HADJ_2"} '16210' > * I4; 4 nm 0 -500000 500000 Manual Setup Height-Adj C
+	<V ECID {VfeiName="Z2_CURR_PRE_ALARM"} '16211' > * U4; 4 A N/A 0 19800 (8540)4inch Spindle Current Pre-Alarm A (8560)12inch Spindle Current Pre-Alarm A
+	<V ECID {VfeiName="Z2_CURR_PRE_ALARM_1"} '16212' > * U4; 4 A N/A 0 19800 (8540)5inch Spindle Current Pre-Alarm A
+	<V ECID {VfeiName="Z2_CURR_PRE_ALARM_2"} '16213' > * U4; 4 A N/A 0 19800 (8540)6inch Spindle Current Pre-Alarm A
+	<V ECID {VfeiName="Z2_CURR_PRE_ALARM_3"} '16214' > * U4; 4 A N/A 0 19800 8inch Spindle Current Pre-Alarm A
+	<V ECID {VfeiName="Z2_CURR_PREALM_DRS"} '16215' > * U4; 4 A N/A 0 19800 Dress Spindle Current Pre-Alarm A
+	<V ECID {VfeiName="Z2_CURR_BCODE_ALARM"} '16216' > * U4; 4 A N/A 0 19800 (8540)4inch Spindle Current Pre-Alarm B (8560)12inch Spindle Current Pre-Alarm B
+	<V ECID {VfeiName="Z2_CURR_BCODE_ALARM_1"} '16217' > * U4; 4 A N/A 0 19800 (8540)5inch Spindle Current Pre-Alarm B
+	<V ECID {VfeiName="Z2_CURR_BCODE_ALARM_2"} '16218' > * U4; 4 A N/A 0 19800 (8540)6inch Spindle Current Pre-Alarm B
+	<V ECID {VfeiName="Z2_CURR_BCODE_ALARM_3"} '16219' > * U4; 4 A N/A 0 19800 8inch Spindle Current Pre-Alarm B
+	<V ECID {VfeiName="Z2_CURR_BCDALM_DRS"} '16220' > * U4; 4 A N/A 0 19800 Dress Spindle Current Pre-Alarm B
+	<V ECID {VfeiName="Z2_CURR_PREALM_SLF"} '16241' > * U4; 4 A N/A 0 19800 Self. Spindle Current Pre-Alarm A
+	<V ECID {VfeiName="Z2_CURR_BCDALM_SLF"} '16242' > * U4; 4 A N/A 0 19800 Self. Spindle Current Pre-Alarm B
+	//P55 2.Variables/Constant List ECVAL Data Definition Host Access Accepted ECID ECNAME Format Bytes Unit Default Min Max Values Comment In Pro cess Re mote Local
+	<V ECID {VfeiName="Z_ROTATE_PRE_ALARM_1"} '16221' > * I4; 4 rpm -500 -1000 0 Spindle Rotate Pre-Alarm A
+	<V ECID {VfeiName="Z_ROTATE_BCODE_ALARM_1"} '16222' > * I4; 4 rpm -700 -1000 0 Spindle Rotate Pre-Alarm B
+	<V ECID {VfeiName="Z_ROTATE_DIR_1"} '16223' > * A; n N/A N/A N/A N/A Std / Reverse Spindle Rotate Direction
+	//PARAMETER GRINDING2 2/2
+	<V ECID {VfeiName="Z_AUTO_ESC_POS_1"} '16224' > * U4; 4 nm 0 0 100000000 Auto Z2 Escape Position
+	<V ECID {VfeiName="Z_WAF_ORG_THICK_LMT_1"} '16225' > * U4; 4 nm 0 0 100000 Z2 Wafer Org. Thick. Limit
+	<V ECID {VfeiName="Z_HEIGHT_OFFSET_1"} '16226' > * I4; 4 nm 0 -100000 100000 Z2 Height Offset
+	<V ECID {VfeiName="Z_OFFSET_WAFERS_1"} '16227' > * U4; 4 pcs 0 0 999 Z2 Offset Wafers
+	<V ECID {VfeiName="Z_OFFSET_AMOUNT_1"} '16228' > * I4; 4 nm 0 -20000 20000 Z2 Removal Amount
+	<V ECID {VfeiName="WRM_CLNT_QTY_1"} '16229' > * U4; 4 L/ms N/A 500 5000 (Option)Z2 Coolant (Warmup)Quantity
+	<V ECID {VfeiName="WRM_CLNT_LIMLO_1"} '16230' > * U4; 4 L/ms N/A 200 2000 (Option)Z2 Coolant (Warmup)Limit
+	<V ECID {VfeiName="DRS_CLNT_QTY_1"} '16231' > * U4; 4 L/ms N/A 500 5000 (Option)Z2 Coolant (Dress)Quantity
+	<V ECID {VfeiName="DRS_CLNT_LIMLO_1"} '16232' > * U4; 4 L/ms N/A 200 2000 (Option)Z2 Coolant (Dress)Limit
+	<V ECID {VfeiName="SLF_CLNT_QTY_1"} '16233' > * U4; 4 L/ms N/A 500 5000 (Option)Z2 Coolant (Self Grind)Quantity
+	<V ECID {VfeiName="SLF_CLNT_LIMLO_1"} '16234' > * U4; 4 L/ms N/A 200 2000 (Option)Z2 Coolant (Self Grind)Limit
+	<V ECID {VfeiName="WRM_INZL_QTY_1"} '16235' > * U4; 4 L/ms N/A 500 5000 (Option)Z2 Inner Nozzle(Warmup)Quantity
+	<V ECID {VfeiName="WRM_INZL_LIMLO_1"} '16236' > * U4; 4 L/ms N/A 200 2000 (Option)Z2 Inner Nozzle(Warmup)Limit
+	<V ECID {VfeiName="DRS_INZL_QTY_1"} '16237' > * U4; 4 L/ms N/A 500 5000 (Option)Z2 Inner Nozzle(Dress)Quantity
+	<V ECID {VfeiName="DRS_INZL_LIMLO_1"} '16238' > * U4; 4 L/ms N/A 200 2000 (Option)Z2 Inner Nozzle(Dress)Limit
+	<V ECID {VfeiName="SLF_INZL_QTY_1"} '16239' > * U4; 4 L/ms N/A 500 5000 (Option)Z2 Inner Nozzle(Self Grind) Quantity
+	<V ECID {VfeiName="SLF_INZL_LIMLO_1"} '16240' > * U4; 4 L/ms N/A 200 2000 (Option)Z2 Inner Nozzle(Self Grind) Limit
+	//P56 2.Variables/Constant List ECVAL Data Definition Host Access Accepted ECID ECNAME Format Bytes Unit Default Min Max Values Comment In Pro cess Re mote Local
+	//PARAMETER OTHERS 1/5
+	<V ECID {VfeiName="MAC_ID"} '16400' > * A; n N/A N/A N/A N/A Machine ID
+	<V ECID {VfeiName="ATRCV_UNLOAD_MODE"} '16401' > * A; n N/A New Cass. N/A N/A New Cass./ Backup Unload Type
+	<V ECID {VfeiName="ATRCV_UNLOAD_MODE_1"} '16444' > * A; n N/A Cass.A N/A N/A Cass.A/Cass.B Auto Recovery Unload Cass.
+	<V ECID {VfeiName="HANDY_GRIPSW_USE"} '16402' > * A; n N/A Valid N/A N/A Valid / Invalid Grip-SW Use
+	<V ECID {VfeiName="HANDY_REVSIDE_OPE"} '16403' > * A; n N/A Invalid N/A N/A Valid / Invalid Reverse Side Operation
+	<V ECID {VfeiName="HANDY_ACODE_HOLD"} '16404' > * U4; 4 ms 5000 1000 10000 A Code Alarm Hold Time
+	<V ECID {VfeiName="LANGUAGE"} '16405' > * A; n N/A N/A N/A N/A JAPANESE / ENGLISH Display Language
+	<V ECID {VfeiName="LANGUAGE_ICON"} '16406' > * A; n N/A Sync. N/A N/A Sync. / JAPANESE / ENGLISH Display Language(Buttons)
+	//PARAMETER OTHERS 2/5
+	<V ECID {VfeiName="CONF_AT_ALWAYS"} '16407' > * A; n N/A Invalid N/A N/A Valid / Invalid FA/Start(Always)
+	<V ECID {VfeiName="CONF_AT_CHGSIZE"} '16408' > * A; n N/A Valid N/A N/A Valid / Invalid FA/Start(Change Wafer Size)
+	<V ECID {VfeiName="CONF_AT_CHGFLOW"} '16409' > * A; n N/A Valid N/A N/A Valid / Invalid FA/Start(Change Cassette Flow)
+	<V ECID {VfeiName="CONF_AT_SPDOWNSIDE"} '16410' > * A; n N/A N/A N/A N/A Valid / Invalid (Option) FA/Start(In Down-side from SP)
+	<V ECID {VfeiName="CONF_AT_EXTHANDG"} '16411' > * A; n N/A N/A N/A N/A Valid / Invalid (Option) FA/Start(Change Ext Handling)
+	<V ECID {VfeiName="RCP_PARAM_ENB"} '16471' > * A; n N/A N/A N/A N/A Valid / Invalid Parameter Over Write by Recipe
+	<V ECID {VfeiName="COMM_OPT_OPE"} '16447' > * A; n N/A N/A N/A N/A Valid / Invalid (Option) Terminal Message Recieve Alarm
+	<V ECID {VfeiName="RCP_RESV_OPE"} '16472' > * A; n N/A N/A N/A N/A Valid / Invalid (Option) Recips Reserve Operation
+	<V ECID {VfeiName="RCP_ALARM_OPE"} '16473' > * A; n N/A N/A N/A N/A Valid / Invalid (Option) Confirm Recipe Select
+	//P57 2.Variables/Constant List ECVAL Data Definition Host Access Accepted ECID ECNAME Format Bytes Unit Default Min Max Values Comment In Pro cess Re mote Local
+	//PARAMETER OTHERS 3/5
+	<V ECID {VfeiName="PRESS_ADJ"} '16412' > * I4; 4 kPa N/A -50 50 T.Arm1 Pad Vacuum Offsets
+	<V ECID {VfeiName="PRESS_BORDER"} '16413' > * I4; 4 kPa N/A -100 0 T.Arm1 Pad Vacuum Borders
+	<V ECID {VfeiName="PRESS_ADJ_1"} '16414' > * I4; 4 kPa N/A -50 50 T.Arm2 Pad Vacuum Offsets
+	<V ECID {VfeiName="PRESS_BORDER_1"} '16415' > * I4; 4 kPa N/A -100 0 T.Arm2 Pad Vacuum Borders
+	<V ECID {VfeiName="PRESS_ADJ_2"} '16416' > * I4; 4 kPa N/A -50 50 Spinner Table Vacuum Offsets
+	<V ECID {VfeiName="PRESS_BORDER_2"} '16417' > * I4; 4 kPa N/A -100 0 Spinner Table Vacuum Borders
+	<V ECID {VfeiName="PRESS_ADJ_3"} '16418' > * I4; 4 kPa N/A -50 50 Robot Pick Vacuum Offsets
+	<V ECID {VfeiName="PRESS_BORDER_3"} '16419' > * I4; 4 kPa N/A -100 0 Robot Pick Vacuum Borders
+	<V ECID {VfeiName="PRESS_ADJ_4"} '16420' > * I4; 4 kPa N/A -50 50 Chuck Table A Vacuum Offsets
+	<V ECID {VfeiName="PRESS_BORDER_4"} '16421' > * I4; 4 kPa N/A -100 0 Chuck Table A Vacuum Borders
+	<V ECID {VfeiName="PRESS_ADJ_5"} '16422' > * I4; 4 kPa N/A -50 50 Chuck Table B Vacuum Offsets
+	<V ECID {VfeiName="PRESS_BORDER_5"} '16423' > * I4; 4 kPa N/A -100 0 Chuck Table B Vacuum Borders
+	<V ECID {VfeiName="PRESS_ADJ_6"} '16424' > * I4; 4 kPa N/A -50 50 Chuck Table C Vacuum Offsets
+	<V ECID {VfeiName="PRESS_BORDER_6"} '16425' > * I4; 4 kPa N/A -100 0 Chuck Table C Vacuum Borders
+	<V ECID {VfeiName="PRESS_ADJ_7"} '16426' > * I4; 4 kPa N/A -50 50 Turntable Vacuum Offsets
+	<V ECID {VfeiName="PRESS_BORDER_7"} '16427' > * I4; 4 kPa N/A -100 0 Turntable Vacuum Borders
+	<V ECID {VfeiName="PRESS_ADJ_8"} '16428' > * I4; 4 kPa N/A -50 50 Main Air Offsets
+	<V ECID {VfeiName="PRESS_BORDER_8"} '16429' > * I4; 4 kPa N/A 0 999 Main Air Borders
+	<V ECID {VfeiName="PRESS_ADJ_9"} '16430' > * I4; 4 kPa N/A -50 50 Main WaterOffsets
+	<V ECID {VfeiName="PRESS_BORDER_9"} '16431' > * I4; 4 kPa N/A 0 999 Main Water Borders
+	<V ECID {VfeiName="PRESS_ADJ_10"} '16432' > * I4; 4 kPa N/A -50 50 Main Vacuum Offsets
+	<V ECID {VfeiName="PRESS_BORDER_10"} '16433' > * I4; 4 kPa N/A -100 0 Main Vacuum Borders
+	<V ECID {VfeiName="PRESS_ADJ_11"} '16434' > * I4; 4 kPa N/A -50 50 (Option)Main-air(1st) Offsets
+	<V ECID {VfeiName="PRESS_BORDER_11"} '16435' > * I4; 4 kPa N/A 0 999 (Option)Main-air(1 st) Borders
+	<V ECID {VfeiName="PRESS_ADJ_12"} '16436' > * I4; 4 kPa N/A -50 50 (Option)Sub-air Offsets
+	<V ECID {VfeiName="PRESS_BORDER_12"} '16437' > * I4; 4 kPa N/A 0 999 (Option)Sub-air Borders
+	//P58 2.Variables/Constant List ECVAL Data Definition Host Access Accepted ECID ECNAME Format Bytes Unit Default Min Max Values Comment In Pro cess Re mote Local
+	<V ECID {VfeiName="PRESS_ADJ_13"} '16438' > * I4; 4 kPa N/A -50 50 (Option)Ext.Unloader M.T. Vacuum Offsets
+	<V ECID {VfeiName="PRESS_BORDER_13"} '16439' > * I4; 4 kPa N/A -100 0 (Option)Ext.Unloader M.T. Vacuum Borders
+	<V ECID {VfeiName="PRESS_ADJ_14"} '16440' > * I4; 4 kPa N/A -50 50 (Option)Ext.Unloader Vacuum Offsets
+	<V ECID {VfeiName="PRESS_BORDER_14"} '16441' > * I4; 4 kPa N/A -100 0 (Option)Ext.Unloader Vacuum Borders
+	<V ECID {VfeiName="PRESS_ADJ_15"} '16442' > * I4; 4 kPa N/A -50 50 (Option)Position Table Vacuum Offsets
+	<V ECID {VfeiName="PRESS_BORDER_15"} '16443' > * I4; 4 kPa N/A -100 0 (Option)Position Table Vacuum Borders
+	//PARAMETER OTHERS 4/5
+	<V ECID {VfeiName="TEMP_ADJ"} '16445' > * I4; 4 N/A N/A -100000 100000 (Option)Z1 Grinding Department Temperature display adjustment
+	<V ECID {VfeiName="TEMP_ADJ_1"} '16446' > * I4; 4 N/A N/A -100000 100000 (Option )Z2 Grinding Department Temperature display adjustment
+	//PARAMETER OTHERS 5/5
+	//Reserve
+	//P59 2.Variables/Constant List ECVAL Data Definition Host Access Accepted ECID ECNAME Format Bytes Unit Default Min Max Values Comment In Pro cess Re mote Local
+	//(Option) PARAMETER EXTERNAL UNIT
+	<V ECID {VfeiName="ELU_OPE_SEL"} '16600' > * A; n N/A N/A N/A N/A Valid / Invalid / None (Option)Operation
+	<V ECID {VfeiName="ELU_RECV_TIME"} '16601' > * U4; 4 ms N/A 0 10000 (Option)Receive Timeout
+	<V ECID {VfeiName="ELU_RWU_BRS_TIME"} '16602' > * U4; 4 ms N/A 0 35000 (Option)Wafer Wash Time(Brush)
+	<V ECID {VfeiName="ELU_RWU_STN_TIME"} '16603' > * U4; 4 ms N/A 0 35000 (Option)Pad Wash Time(Oilstone)
+	<V ECID {VfeiName="ELU_BLOW_RWU_STN"} '16604' > * A; n N/A N/A N/A N/A Valid / Invalid (Option)Pad Air Blow(Oilstone)
+	<V ECID {VfeiName="ELU_RWU_TURN_SYCLE"} '16605' > * U4; 4 ms N/A 100 10000 (Option)Washing System Turning Cycle
+	<V ECID {VfeiName="ELU_PAD_SIZE"} '16606' > * A; n N/A N/A N/A N/A (Option)Pad Size
+	<V ECID {VfeiName="ELU_WTBL_WAIT_TIME"} '16617' > * U4; 4 ms 0 0 60000 ExtLoadUnit waiting time (at Wait Table)
+	//(Option) PARAMETER EXTERNAL UNIT 2/2
+	<V ECID {VfeiName="EUU_OPE_SEL"} '16607' > * A; n N/A N/A N/A N/A Valid / Invalid / None (Option)Operation
+	<V ECID {VfeiName="EUU_ARRIVE_POS"} '16608' > * A; n N/A N/A N/A N/A NextUnit / MiddPos. (Option)Transfer Postion
+	<V ECID {VfeiName="EUU_RECV_TIME"} '16609' > * U4; 4 ms N/A 0 10000 (Option)Receive Timeout
+	<V ECID {VfeiName="EUU_TRANS_TIME"} '16610' > * U4; 4 ms N/A 0 10000 (Option)Transfer Timeout
+	<V ECID {VfeiName="EUU_XZ_REC_POSI"} '16611' > * A; n N/A N/A N/A N/A MiddPos. / Blow Only (Option)Error Recover Select
+	<V ECID {VfeiName="EUU_XZ_IF_TIMEUP"} '16612' > * U4; 4 ms N/A 1000 500000 (Option)Communication Timeout
+	<V ECID {VfeiName="EUU_XZ_GRERR_TRANS"} '16613' > * A; n N/A N/A N/A N/A Cassette / MiddPos. / NextUnit (Option)Transfer Position(Grind Error)
+	<V ECID {VfeiName="EUU_GPWFR_PROC"} '16614' > * A; n N/A N/A N/A N/A Valid / Invalid (Option)Processing in Grind Pass Wafer
+	<V ECID {VfeiName="EUU_WFR_SUPPORT_SP"} '16615' > * A; n N/A N/A N/A N/A Valid / Invalid (Option)Backside Support in Unload
+	<V ECID {VfeiName="EUU_PICK_UP_BLOW"} '16616' > * A; n N/A N/A N/A N/A Low / High (Option)Spinner Air Blow Kind in Unload
+>
+.
+
+
+//section collectionevents of the equipment
+
+COLLECTIONEVENT_VARIABLES:
+<L
+	//<SecsType [SecsName] {VfeiName="<name>" [SecsType="<type>"]|default:SecsType [EventLevel8="<name|default:Report>"]} SecsValue> [* description]
+	//internal used events, which allways have to be defined! Never change the negativ values!!
+	<V CEID {VfeiName="RESTART" SecsType="A" EventLevel8="Restart"}  '-1'> * description
+	<V CEID{ VfeiName="COM_DISABLE" EventLevel8="COM_DISABLE" }  '-2'> * description
+	<V CEID{VfeiName="COM_ENABLE" EventLevel8="COM_ENABLE"}  '-3'> * description
+	<V CEID{VfeiName="UNRECOGNIZED_DEVICE_ID"  }  '-4'> * S9F1 occurred
+	<V CEID{VfeiName="UNRECOGNIZED_STREAM_TYPE"  }  '-5'> * S9F3 occurred
+	<V CEID{VfeiName="UNRECOGNIZED_FUNCTION_TYPE"  }  '-6'> * S9F5 occurred
+	<V CEID{VfeiName="ILLEGAL_DATA"  }  '-7'> * S9F7 occurred
+	<V CEID{VfeiName="TRANSACTION_TIMER_TIMEOUT"  }  '-8'> * S9F9 occurred
+	<V CEID{VfeiName="DATA_TOO_LONG"  }  '-9'> * S9F11 occurred
+	<V CEID{VfeiName="CONVERSATION_TIMEOUT"  }  '-10'> * S9F13 occurred
+	<V CEID{VfeiName="PROGRAM_VERIFICATION"  }  '-11'> * S7F27 occurred
+	//events of equipment P63 3.1.  DFG8540 / DFG8560 Event (CEID) List
+	<V CEID{VfeiName="CLEANING_STOP"  } '12'> * U4; D;
+	<V CEID{VfeiName="WARM_UP_START"  } '13'> * U4; D;
+	<V CEID{VfeiName="WARM_UP_COMPLETE"  } '14'> * U4; D;
+	<V CEID{VfeiName="WARM_UP_ABORT_PAUSE"  } '15'> * U4; D;
+	<V CEID{VfeiName="SYSTEM_INITIAL_START"  } '16'> * U4; D;
+	<V CEID{VfeiName="SYSTEM_INITIALIZE_END"  } '17'> * U4; E;
+	<V CEID{VfeiName="SYSTEM_INITIALIZE_ABORT"  } '18'> * U4; D;
+	<V CEID{VfeiName="WAFER_DETECT_IN_ROBOT_PICK" ReplaceItems="EVENT_ID/A=\"MB_START\"" } '19'> * U4; D;
+	<V CEID{VfeiName="COMPLETE_TRANSPORT_TO_POSITION_TABLE"  } '22'> * U4; D; Completed transportation from cassette to position table.
+	<V CEID{VfeiName="COMPLETE_WAFER_RECEIVING_BY_ROBOT"  } '23'> * U4; D;  Robot completed wafer receiving from spinner table.
+	<V CEID{VfeiName="COMPLETE_TRANSPORT_TO_CASSETTE"  } '24'> * U4; D;  Completed transportation from spinner table to cassette.
+	<V CEID{VfeiName="COMPLETE_WAFER_RECEIVING_BY_T_ARM_1"  } '25'> * U4; D; T-arm 1 completed wafer receiving from positioning table.
+	<V CEID{VfeiName="COMPLETE_TRANSPORT_TO_CHUCK_TABLE_BY_T_ARM_1"  } '26'> * U4; D; T-arm 1 completed transportation from position table to chuck table.
+	<V CEID{VfeiName="COMPLETE_WAFER_RECEIVING_BY_T_ARM_2"  } '27'> * U4; D; T arm 2 completed wafer receiving from chuck table.
+	<V CEID{VfeiName="COMPLETE_TRANSPORT_TO_SPINNER_TABLE_BY_T_ARM_2"  } '28'> * U4; D; T-arm 2 completed transportation from chuck table to spinner table.
+	<V CEID{VfeiName="COMPLETE_WAFER_RECEIVING_BY_LOADER_LOADER"  } '29'> * U4; D; completed wafer receiving from previous machine.
+	<V CEID{VfeiName="COMPLETE_TRANSPORT_TO_CHUCK_TABLE_BY_LOADER"  } '30'> * U4; D; Loader arm completed transportation from outside unit to chuck table.
+	<V CEID{VfeiName="COMPLETE_WAFER_RECEIVING_BY_UNLOADER"  } '32'> * U4; E; Unloader completed wafer receiving from spinner table.
+	<V CEID{VfeiName="COMPLETE_WAFER_DELIVERY_TO_NEXT_MACHINE_BY_UNLOADER"  } '34'> * U4; E; Unloader completed wafer delivery to next machine.
+	<V CEID{VfeiName="COMPLETE_WAFER_DELIVERY_TO_CENTER_TABLE_BY_UNLOADER"  } '36'> * U4; E; Unloader completed wafer delivery to center table.
+	<V CEID{VfeiName="PROCESS_IDLE"  } '41'> * U4; D;
+	<V CEID{VfeiName="PROCESS_SETUP"  } '42'> * U4; D;
+	<V CEID{VfeiName="PROCESS_READY"  } '43'> * U4; D;
+	<V CEID{VfeiName="PROCESS_START"  } '44'> * U4; E;
+	<V CEID{VfeiName="PROCESS_END"  } '45'> * U4; E;
+	<V CEID{VfeiName="PROCESS_PAUSE"  } '46'> * U4; E;
+	<V CEID{VfeiName="PROCESS_RESTART"  } '47'> * U4; E;
+	<V CEID{VfeiName="PROCESS_RESTART_UNLOAD_MODE"  } '48'> * U4; E;
+	<V CEID{VfeiName="PROCESS_RESTART_GP_UNLOAD_MODE"  } '49'> * U4; D;
+	<V CEID{VfeiName="ALARM_PAUSE"  } '50'> * U4; D;
+	<V CEID{VfeiName="ALARM_RECOVERY"  } '51'> * U4; D;
+	<V CEID{VfeiName="ALARM_ABORT"  } '52'> * U4; E;
+	<V CEID{VfeiName="ADJUSTMENT"  } '53'> * U4; D;
+	<V CEID{VfeiName="PROCESS_START_REQUEST"  } '60'> * U4; E;  (Option) Process Start Request
+	<V CEID{VfeiName="PROCESS_RESTART_REQUEST"  } '61'> * U4; E;  (Option) Process Restart Request
+	<V CEID{VfeiName="UPLOAD_RECIPE"  } '62'> * U4; E;  (Option) Upload Recipe
+	<V CEID{VfeiName="DOWNLOAD_RECIPE"  } '63'> * U4; D;  (Option) Download Recipe
+	<V CEID{VfeiName="HOST_MESSAGE_RECOGNIZE"  } '71'> * U4; D; When operator confirmed terminal message.
+	<V CEID{VfeiName="PROCESS_PROGRAM_CHANGE"  } '76'> * U4; D; When operator edited recipe.
+	<V CEID{VfeiName="PROCESS_PROGRAM_SELECT"  } '77'> * U4; D; When displayed recipe selected.
+	<V CEID{VfeiName="EQUIPMENT_OFFLINE"   ReplaceItems="EVENT_ID/A=\"CONTROL_STATE\" CONTROL_STATE/A=\"OFFLINE\""} '81'> * U4; E; transition
+	<V CEID{VfeiName="HOST_OFFLINE"   ReplaceItems="EVENT_ID/A=\"CONTROL_STATE\" CONTROL_STATE/A=\"OFFLINE\""} '82'> * U4; E;
+	<V CEID{VfeiName="ONLINE_LOCAL"   ReplaceItems="EVENT_ID/A=\"CONTROL_STATE\" CONTROL_STATE/A=\"LOCAL\""} '83'> * U4; E; transition ONLINE/LOCAL
+	<V CEID{VfeiName="ONLINE_REMOTE"   ReplaceItems="EVENT_ID/A=\"CONTROL_STATE\" CONTROL_STATE/A=\"REMOTE\""} '84'> * U4; E; transition ONLINE/REMOTE
+	<V CEID{VfeiName="ROBOT_WAFER_UNDER_LOADING_IS_LOST"  } '101' > * U4; D;
+	<V CEID{VfeiName="POSITIONING_TABLE_WAFER_IS_LOST"  } '102' > * U4; D;
+	<V CEID{VfeiName="TRANSFER_ARM_1_WAFER_IS_LOST"  } '103' > * U4; D;
+	<V CEID{VfeiName="CHUCK_TABLE_WAFER_BEFORE_GRINDING_IS_LOST"  } '104' > * U4; D;
+	<V CEID{VfeiName="Z1_WAFER_AT_THE_Z1_GRINDING_LOCATION_IS_LOST"  } '105'> * U4; D;
+	<V CEID{VfeiName="Z2_WAFER_AT_THE_Z2_GRINDING_LOCATION_IS_LOST"  } '106'> * U4; D;
+	<V CEID{VfeiName="CHUCK_TABLE_WAFER_AFTER_GRINDING_IS_LOST"  } '107'> * U4; D;
+	<V CEID{VfeiName="TRANSFER_ARM_2_WAFER_IS_LOST"  } '108'> * U4; D;
+	<V CEID{VfeiName="SPINNER_TABLE_WAFER_IS_LOST"  } '109'> * U4; D;
+	<V CEID{VfeiName="ROBOT_WAFER_UNDER_UNLOADING_IS_LOST"  } '110'> * U4; D;
+	<V CEID{VfeiName="EXTERNAL_UNLOADER_UNIT_WAFER_IS_LOST"  } '112'> * U4; D;
+	<V CEID{VfeiName="AUTO_RECOVERY_START"  } '120'> * U4; D;
+	<V CEID{VfeiName="AUTO_RECOVERY_END"  } '121'> * U4; D;
+	<V CEID{VfeiName="AUTO_RECOVERY_ABORTED"  } '122'> * U4; D;
+	<V CEID{VfeiName="PROCESS_STATE_CHANGE"  } '150'> * U4; D;
+  //<V CEID{VfeiName="PPID_T_REQUEST"  } '151'> * U4; D;
+	<V CEID{VfeiName="SPOOLING_ACTIVATE"  } '170'> * U4; D;
+	<V CEID{VfeiName="SPOOLING_DEACTIVATED"  } '171'> * U4; D;
+	<V CEID{VfeiName="SPOOL_TRANSMIT_FAILURE"  } '172'> * U4; D;
+	<V CEID{VfeiName="CST_A_MOVEIN_REQUEST"   ReplaceItems="EVENT_ID/A=\"CASSETTE_REMOVED\" PORT_ID/A=\"A\""} '210'> * U4; D;
+	<V CEID{VfeiName="CST_A_MOVEIN_COMPELETE"   ReplaceItems="EVENT_ID/A=\"CASSETTE_PLACED\" PORT_ID/A=\"A\""} '211'> * U4; E;
+	<V CEID{VfeiName="CST_A_MOVEOUT_REQUEST"  } '212'> * U4; D;
+	<V CEID{VfeiName="CST_A_MOVEOUT_COMPLETE"} '213'> * U4; D;
+	<V CEID{VfeiName="CST_A_PROCESS_START"   ReplaceItems="EVENT_ID/A=\"MBC_START\" PORT_ID/A=\"A\""} '215'> * U4; E;
+	<V CEID{VfeiName="CST_A_PROCESS_END"   ReplaceItems="EVENT_ID/A=\"MBC_COMPLETE\" PORT_ID/A=\"A\""} '216'> * U4; E;
+	<V CEID{VfeiName="CST_B_MOVEIN_REQUEST"   ReplaceItems="EVENT_ID/A=\"CASSETTE_REMOVED\" PORT_ID/A=\"B\""} '220'> * U4; D;
+	<V CEID{VfeiName="CST_B_MOVEIN_COMPLETE"   ReplaceItems="EVENT_ID/A=\"CASSETTE_PLACED\" PORT_ID/A=\"B\""} '221'> * U4; E;
+	<V CEID{VfeiName="CST_B_MOVEOUT_REQUEST"  } '222'> * U4; D;
+	<V CEID{VfeiName="CST_B_MOVEOUT_COMPLETE"} '223' > * U4; E;
+	<V CEID{VfeiName="CST_B_PROCESS_START"   ReplaceItems="EVENT_ID/A=\"MBC_START\" PORT_ID/A=\"B\""} '225' > * U4; E;
+	<V CEID{VfeiName="CST_B_PROCESS_END"   ReplaceItems="EVENT_ID/A=\"MBC_COMPLETE\" PORT_ID/A=\"B\""} '226' > * U4; D;
+	<V CEID{VfeiName="Z1_GRIND_START"  } '230' > * U4; D;
+	<V CEID{VfeiName="Z1_GRIND_END"   } '231'> * U4; D; ignore first grinding (rough grinding front side); also ignore 3rd grinding (rough grinding rear side)
+	<V CEID{VfeiName="Z2_GRIND_START"   } '232'> * U4; D;
+	<V CEID{VfeiName="Z2_GRIND_END"   ReplaceItems="EVENT_ID/A=\"MB_COMPLETE\""} '233'> * U4; D; use second grinding (fine grinding front side); use 4th grinding (fine grinding rear side)
+	<V CEID{VfeiName="FOUP_A_MAPPING_COMPLETE"  } '302'> * U4; D; (Option) FOUP_A Mapping complete
+	<V CEID{VfeiName="FOUP_B_MAPPING_COMPLETE"  } '303'> * U4; D; (Option) FOUP_B Mapping complete
+	<V CEID{VfeiName="UNSCHEDULED_DOWNTIME"  } '309'> * U4; E; (Option) Machine Mode Select Event
+	<V CEID{VfeiName="UPS_DETECT_ERROR"  } '313'> * U4; E;
+	<V CEID{VfeiName="EMO_DETECT_ERROR"  } '314'> * U4; E;
+	<V CEID{VfeiName="COMPLETE_WAFER_ID_DATA"  } '318'> * U4; D; (Option) Wafer ID Reader Event
+	<V CEID{VfeiName="COMPLETE_EXTERNAL_MEASURE_DATA"  } '319'> * U4; E; (Option) External Measure Event
+	<V CEID{VfeiName="PRODUCTION"  } '320'> * U4; E; (Option) Machine Mode Select Event
+	<V CEID{VfeiName="ENGINEERING"  } '321'> * U4; E; (Option) Machine Mode Select Event
+	<V CEID{VfeiName="STANDBY"  } '322'> * U4; E; (Option) Machine Mode Select Event
+	<V CEID{VfeiName="CST_A_ID_DATA"   ReplaceItems="EVENT_ID/A=\"CARRIER_ID_READ\" PORT_ID/A=\"A\""} '500' > * U4; E; (Option) CST-A ID Data
+	<V CEID{VfeiName="CST_B_ID_DATA"   ReplaceItems="EVENT_ID/A=\"CARRIER_ID_READ\" PORT_ID/A=\"B\""} '510' > * U4; E; (Option) CST-B ID Data
+
+
+ 	// Soft-1.txt P64
+	<V CEID{VfeiName="ALARM_DETECT"  } '268435456' > * U4; E;
+ 	<V CEID{VfeiName="ALARM_CLEAR"  } '536870912' > * U4; E;
+ 	<V CEID{VfeiName="LIMIT_EVENT"  } '805306368' > * U4; E;
+
+
+>
+.
+
+
+SCRIPTS:
+<L
+>
+.
+
+PREDEFINED_UNIQUE_CEID_REPORTS:
+<L
+>
+.
+
+PREDEFINED_UNIQUE_REPORT_ID_REPORTS:
+<L
+	//<L
+	//	<SecsType RPTID {VfeiName="<name>" [SecsType="<type|default:RPTID-type>"] } [SecsValue]|default:VfeiName> [* descrption]
+	//	<L [SecsName] [* description]
+	//		<SecsType {VfeiName="<name>" [VfeiValue="<value>"] [SecsType="<type|default:SecsType>"] } SecsValue> [* description]
+	//	>
+	//>
+	//Soft-1.txt.pdf P65 DFG8540 / DFG8560 Report ID (RPTID) List
+	<L * report (CEID: Spinner Cleaning Stop)
+		<V RPTID {VfeiName="RPTID"} '12' > * Report Id
+		<L * L1
+			<V V {VfeiName="TIME"} > * SV, 801 Date & Time
+		>
+	>
+	<L * report (CEID: Warm up Start)
+		<V RPTID {VfeiName="RPTID"} '13' > * Report Id
+		<L * L1
+			<V V {VfeiName="TIME"} > * SV, 801 Date & Time
+		>
+	>
+	<L * report (CEID: Warm up Complete)
+		<V RPTID {VfeiName="RPTID"} '14' > * Report Id
+		<L * L1
+			<V V {VfeiName="TIME"} > * SV, 801 Date & Time
+		>
+	>
+	<L * report (CEID: Warm up Abort)
+		<V RPTID {VfeiName="RPTID"} '15' > * Report Id
+		<L * L1
+			<V V {VfeiName="TIME"} > * SV, 801 Date & Time
+		>
+	>
+	<L * report (CEID: System Initial Start)
+		<V RPTID {VfeiName="RPTID"} '16' > * Report Id
+		<L * L1
+			<V V {VfeiName="TIME"} > * SV, 801 Date & Time
+		>
+	>
+	<L * report (CEID: System Initial Complete)
+		<V RPTID {VfeiName="RPTID"} '17' > * Report Id
+		<L * L1
+			<V V {VfeiName="TIME"} > * SV, 801 Date & Time
+		>
+	>
+	<L * report (CEID: System Initial Abort)
+		<V RPTID {VfeiName="RPTID"} '18' > * Report Id
+		<L * L1
+			<V V {VfeiName="TIME"} > * SV, 801 Date & Time
+		>
+	>
+	<L * report (CEID: Complete wafer receiving by UNLOADER)
+		<V RPTID {VfeiName="RPTID"} '32' > * Report Id
+		<L * L2
+			<V V {VfeiName="TIME"} > * SV, 801 Date & Time
+			<V V {VfeiName="ST_WAFER_ID_12"} > * SV, 712
+		>
+	>
+	<L * report (CEID: Complete wafer delivery to next machine by UNLOADER)
+		<V RPTID {VfeiName="RPTID"} '34' > * Report Id
+		<L * L2
+			<V V {VfeiName="TIME"} > * SV, 801 Date & Time
+			<V V {VfeiName="ST_WAFER_ID_12"} > * SV, 712
+		>
+	>
+	<L * report (CEID: Complete wafer delivery to center table by UNLOADER)
+		<V RPTID {VfeiName="RPTID"} '36' > * Report Id
+		<L * L2
+			<V V {VfeiName="TIME"} > * SV, 801 Date & Time
+			<V V {VfeiName="ST_WAFER_ID_12"} > * SV, 712
+		>
+	>
+	<L * report (CEID: HMSGREC) Host message recogonition
+		<V RPTID {VfeiName="RPTID"} '71' > * Report Id
+		<L * L1
+			<V V {VfeiName="TIME"} > * SV, 801 Date & Time
+		>
+	>
+	<L * report (CEID: PPCHG) Process program change
+		<V RPTID {VfeiName="RPTID"} '76' > * Report Id
+		<L * L2
+			<V V {VfeiName="PPCHGNAME"} > * SV, 813
+			<V V {VfeiName="PPCHGSTAT"} > * SV, 814
+		>
+	>
+	<L * report (CEID: PPSEL) Process program select
+		<V RPTID {VfeiName="RPTID"} '77' > * Report Id
+		<L * L1
+			<V V {VfeiName="PPEXECNAME"} > * SV, 5
+		>
+	>
+	<L * report (CEID: PROCESS_STATE_CHANGE)
+		<V RPTID {VfeiName="RPTID"} '150' > * Report Id
+		<L * L3
+			<V V {VfeiName="TIME"} > * SV, 801 Date & Time
+			<V V {VfeiName="PREVIOUS_PROCESS_STATE"} > * SV, 6
+			<V V {VfeiName="PROCESS_STATE"} > * SV, 7
+		>
+	>
+	<L * report (CEID: PSTT1) Cassette A process start data
+		<V RPTID {VfeiName="RPTID"} '215' > * Report Id
+		<L * L3
+			<V V {VfeiName="TIME"} > * SV, 801 Date & Time
+			<V V {VfeiName="LOTID_A"} > * SV, 903
+			<V V {VfeiName="PPID_A"} > * SV, 904
+		>
+	>
+	<L * report (CEID: PEND1) Cassette A process end data
+		<V RPTID {VfeiName="RPTID"} '216' > * Report Id
+		<L * L5
+			<V V {VfeiName="TIME"} > * SV, 801 Date & Time
+			<V V {VfeiName="LOTID_A"} > * SV, 903
+			<V V {VfeiName="PPID_A"} > * SV, 904
+			<V V {VfeiName="LOADED_WAFER_A"} > * SV, 905
+			<V V {VfeiName="UNLOADED_WAFER_A"} > * SV, 906
+		>
+	>
+	<L * report (CEID: PSTT2) Cassette B process start data
+		<V RPTID {VfeiName="RPTID"} '225' > * Report Id
+		<L * L3
+			<V V {VfeiName="TIME"} > * SV, 801 Date & Time
+			<V V {VfeiName="LOTID_B"} > * SV, 953
+			<V V {VfeiName="PPID_B"} > * SV, 954
+		>
+	>
+	<L * report (CEID: PEND2) Cassette B process end data
+		<V RPTID {VfeiName="RPTID"} '226' > * Report Id
+		<L * L5
+			<V V {VfeiName="TIME"} > * SV, 801 Date & Time
+			<V V {VfeiName="LOTID_B"} > * SV, 953
+			<V V {VfeiName="PPID_B"} > * SV, 954
+			<V V {VfeiName="LOADED_WAFER_B"} > * SV, 955
+			<V V {VfeiName="UNLOADED_WAFER_B"} > * SV, 956
+		>
+	>
+	<L * report (CEID: Z1_GRIND_START)
+		<V RPTID {VfeiName="RPTID"} '230' > * Report Id
+		<L * L1
+			<V V {VfeiName="TIME"} > * SV, 801 Date & Time
+		>
+	>
+	<L * report (CEID: Z1_GRIND_END)
+		<V RPTID {VfeiName="RPTID"} '231' > * Report Id
+		<L * L5
+			<V V {VfeiName="TIME"} > * SV, 801 Date & Time
+			<V V {VfeiName="ST_Z1_WAFER_ID" } '21000' > * SV, 21000
+			<V V {VfeiName="ST_Z1_SPDL_CUR"} > * SV, 21002
+			<V V {VfeiName="ST_Z1_ORG_MAX"} > * SV, 21004
+			<V V {VfeiName="ST_Z1_FIN_THICK"} > * SV, 21006
+		>
+	>
+	<L * report (CEID: Z2_GRIND_START)
+		<V RPTID {VfeiName="RPTID"} '232' > * Report Id
+		<L * L1
+			<V V {VfeiName="TIME"} > * SV, 801 Date & Time
+		>
+	>
+	<L * report (CEID: Z2_GRIND_END)
+		<V RPTID {VfeiName="RPTID"} '233' > * Report Id
+		<L * L5
+			<V V {VfeiName="TIME"} > * SV, 801 Date & Time
+			<V V {VfeiName="ST_Z2_WAFER_ID"} > * SV, 21001
+			<V V {VfeiName="ST_Z2_SPDL_CUR"} > * SV, 21003
+			<V V {VfeiName="ST_Z2_ORG_MAX"} > * SV, 21005
+			<V V {VfeiName="ST_Z2_FIN_THICK"} > * SV, 21006
+		>
+	>
+	<L * report (CEID: Z2_GRIND_END)
+		<V RPTID {VfeiName="RPTID"} '244' > * Report Id
+		<L * L5
+			<V V {VfeiName="TIME"} > * SV, 801 Date & Time
+			<V V {VfeiName="ST_Z2_WAFER_ID"} > * SV, 21001
+			<V V {VfeiName="ST_Z2_SPDL_CUR"} > * SV, 21003
+			<V V {VfeiName="ST_Z2_ORG_MAX"} > * SV, 21005
+			<V V {VfeiName="ST_Z2_FIN_THICK"} > * SV, 21006
+		>
+	>
+	<L * report (CEID: FOUP_A_MAPPING_COMPLETE)
+		<V RPTID {VfeiName="RPTID"} '302' > * Report Id
+		<L * L2
+			<V V {VfeiName="TIME"} > * SV, 801 Date & Time
+			<V V {VfeiName="ST_FOUP_A_MAPINF"} > * SV, 20114
+		>
+	>
+	<L * report (CEID: FOUP_B_MAPPING_COMPLETE)
+		<V RPTID {VfeiName="RPTID"} '303' > * Report Id
+		<L * L2
+			<V V {VfeiName="TIME"} > * SV, 801 Date & Time
+			<V V {VfeiName="ST_FOUP_B_MAPINF"} > * SV, 20115
+		>
+	>
+	<L * report (CEID: MODE_SELECT) Machine Mode Select Event
+		<V RPTID {VfeiName="RPTID"} '309' > * Report Id
+		<L * L1
+			<V V {VfeiName="TIME"} > * SV, 801 Date & Time
+		>
+	>
+	<L * report (CEID: COMPLETE_WAFER_ID_DATA) Wafer ID Reader Event
+		<V RPTID {VfeiName="RPTID"} '318' > * Report Id
+		<L * L3
+			<V V {VfeiName="TIME"} > * SV, 801 Date & Time
+			<V V {VfeiName="ST_WAFER_ID_2"} > * SV, 702
+			<V V {VfeiName="ST_WIR_CURR_CODE"} > * SV, 20100
+		>
+	>
+	<L * report (CEID: COMPLETE_EXTERNAL_MEASURE_DATA) External Measure Event
+		<V RPTID {VfeiName="RPTID"} '319' > * Report Id
+		<L * L5
+			<V V {VfeiName="TIME"} > * SV, 801 Date & Time
+			<V V {VfeiName="ST_WAFER_ID_9"} > * SV, 709
+			<V V {VfeiName="ST_FTHKMEAS"} > * SV, 20103
+			<V V {VfeiName="ST_FTHKMEAS_MIN"} > * SV, 20104
+			<V V {VfeiName="ST_FTHKMEAS_MAX"} > * SV, 20105
+		>
+	>
+	<L * report (CEID: MODE_SELECT) Machine Mode Select Event
+		<V RPTID {VfeiName="RPTID"} '320' > * Report Id
+		<L * L1
+			<V V {VfeiName="TIME"} > * SV, 801 Date & Time
+		>
+	>
+	<L * report (CEID: MODE_SELECT) Machine Mode Select Event
+		<V RPTID {VfeiName="RPTID"} '321' > * Report Id
+		<L * L1
+			<V V {VfeiName="TIME"} > * SV, 801 Date & Time
+		>
+	>
+	<L * report (CEID: MODE_SELECT) Machine Mode Select Event
+		<V RPTID {VfeiName="RPTID"} '322' > * Report Id
+		<L * L1
+			<V V {VfeiName="TIME"} > * SV, 801 Date & Time
+		>
+	>
+	<L * report (CEID: CST_A_ID_DATA) Cassette A ID Data
+		<V RPTID {VfeiName="RPTID"} '500' > * Report Id
+		<L * L2
+			<V V {VfeiName="TIME"} > * SV, 801 Date & Time
+			<V V {VfeiName="BARCODE_A"} > * SV, 20101
+		>
+	>
+	<L * report (CEID: CST_B_ID_DATA) Cassette B ID Data
+		<V RPTID {VfeiName="RPTID"} '510' > * Report Id
+		<L * L2
+			<V V {VfeiName="TIME"} > * SV, 801 Date & Time
+			<V V {VfeiName="BARCODE_B"} > * SV, 20102
+		>
+	>
+	<L * report (CEID: LIMIT_EVENT) Limit Event
+		<V RPTID {VfeiName="RPTID"} '3' > * Report Id
+		<L * L3
+			<V V {VfeiName="EVENTLIMIT"} > * SV, 20002
+			<V V {VfeiName="LIMITVARIABLE"} > * SV, 20003
+			<V V {VfeiName="TRANSITIONTYPE"} > * SV, 20004
+		>
+	>
+>
+.
+
+REMOTE_COMMANDS:
+<L
+	//<SecsType [SecsName] {VfeiName="<name>" [SxFy="<S2F21|S2F41>"] [SecsType="<type|default:RCMD-type>"] [SecsValueAlignment="<left/right>"] [SecsValueWidth="<width>"]} [SecsValue]|default:VfeiName> [* descrption]
+	//<L [SecsName] [* description]
+	//	<SecsType {VfeiName="<name>" [SecsType="<type|default:SecsType>"] [SecsValueAlignment="<left|right>"] [SecsValueWidth="<width>"]} [SecsValue]|default:VfeiValue> [* description]
+	//>
+	//Soft.txt.pdf P65
+	<L
+		<V RCMD {VfeiName="PP_SELECT" SxFy="S2F41"} 'PP_SELECT'> * Acceptable when an equipment is in any processing status. However PPID must be specified to the cassette A or B before processing starts.
+		<L L4
+			<L L2
+				<V CPNAME {VfeiName="PPID_A"} 'PPID_A'> * Cassette A recipe
+				<V CPVAL {SecsType="A" SecsValueAlignment="left" SecsValueWidth="25"} > * Command parameter value
+			>
+			<L L2
+				<V CPNAME {VfeiName="LOTID_A"} 'LOTID_A'> * Cassette A LotID
+				<V CPVAL {SecsType="A" SecsValueAlignment="left" SecsValueWidth="16"} > * Command parameter value
+			>
+			<L L2
+				<V CPNAME {VfeiName="PPID_B"} 'PPID_B'> * Cassette B recipe
+				<V CPVAL {SecsType="A" SecsValueAlignment="left" SecsValueWidth="25"} > * Command parameter value
+			>
+			<L L2
+				<V CPNAME {VfeiName="LOTID_B"} 'LOTID_B'> * Cassette B LotID
+				<V CPVAL {SecsType="A" SecsValueAlignment="left" SecsValueWidth="16"} > * Command parameter value
+			>
+
+		>
+	>
+	<L
+		<V RCMD {VfeiName="CGRANT" SxFy="S2F41"} 'CGRANT'> * Cassette GRANT
+		<L L2
+			<L L2
+				<V CPNAME {VfeiName="CSTIDQ"} 'CSTIDQ'> * Cassette select
+				<V CPVAL {SecsType="A"} > * allowed values: CSTA or CSTB
+			>
+			<L L2
+				<V CPNAME {VfeiName="LOTIDQ"} 'LOTIDQ'> * Lot ID
+				<V CPVAL {SecsType="A" SecsValueAlignment="left" SecsValueWidth="16"} > * Command parameter value; Lot ID
+			>
+			<L L2
+				<V CPNAME {VfeiName="GRANTQ"} 'GRANTQ'> * GRANT/DENY
+				<V CPVAL {SecsType="A"} > * Command parameter value; allowed values: GRANT or DENY
+			>
+
+		>
+	>
+
+	<L
+		<V RCMD {VfeiName="PP_SELECT_T" SxFy="S2F41"} 'PP_SELECT_T'> * Inline Process program(s) change; HOST must transmit PPID_T within 30 seconds after receiving PPID_T request(CEID151)
+		<L L2
+			<L L2
+				<V CPNAME {VfeiName="PPID_T"} 'PPID_T'> * Inline recipe; set before receiving PPID_T request(CEID151) are cleared.
+				<V CPVAL {SecsType="A" SecsValueAlignment="left" SecsValueWidth="25"} > * Command parameter value
+			>
+			<L L2
+				<V CPNAME {VfeiName="LOTID_T"} 'LOTID_T'> * Inline LotID; set before receiving PPID_T request(CEID151) are cleared.
+				<V CPVAL {SecsType="A" SecsValueAlignment="left" SecsValueWidth="16"} > * Command parameter value; Process Program ID
+			>
+		>
+	>
+	<L
+		<V RCMD {VfeiName="START" SxFy="S2F41"} 'START'> * Full automation start; Acceptable only when an equipment is in READY or EXECUTING state.
+		<L L0
+		>
+	>
+	<L
+		<V RCMD {VfeiName="PAUSE" SxFy="S2F41"} 'PAUSE'> * Full automation pause; Acceptable only when an equipment is in Executing status.
+		<L L0
+		>
+	>
+	<L
+		<V RCMD {VfeiName="RESUME" SxFy="S2F41"} 'RESUME'> * Full automation resume; Acceptable only when an equipment is in Pause status.
+		<L L0
+		>
+	>
+	<L
+		<V RCMD {VfeiName="ABORT" SxFy="S2F41"} 'ABORT'> * Full automation abort; Acceptable only when an equipment is in Pause status
+		<L L0
+		>
+	>
+	<L
+		<V RCMD {VfeiName="UNLOAD" SxFy="S2F41"} 'UNLOAD'> * Full automation pergation; Acceptable only when an equipment is in Pause status; Wafers already loaded in the equipment will be unloaded without further processing. Wafers in process will not be loaded.
+		<L L0
+		>
+	>
+	<L
+		<V RCMD {VfeiName="GO_LOCAL" SxFy="S2F41"} 'GO_LOCAL'> * Transition to the Local/Remote state
+		<L L0
+		>
+	>
+	<L
+		<V RCMD {VfeiName="GO_REMOTE" SxFy="S2F41"} 'GO_REMOTE'> * Remote command code
+		<L L0
+		>
+	>
+	<L
+		<V RCMD {VfeiName="END_ACK" SxFy="S2F41"} 'END_ACK'> * FullAuto Complete
+		<L L0
+		>
+	>
+	<L
+		<V RCMD {VfeiName="UNLOAD_GP" SxFy="S2F41"} 'UNLOAD_GP'> * Full automation pergation(Process Pass); Acceptable only when an equipment is in Pause status; Wafers already loaded in the equipment will be unloaded without further processing. Wafers in process will not be loaded
+		<L L0
+		>
+	>
+>
+.
+
+
+FORMATTED_RECIPES:
+<L
+>
+.
+
+
+//section secstyps of the secs items
+SECSITEM_TYPES:
+<L
+	//<SecsType SecsName> [* Secsdescription]
+	//If a SECS item is used within different transactions with different typs set the SecsType to V (Variant)
+	//That is this item can have different types on the same equipment.
+	// The VfeiItem property within the specific transaction has to define , which has SECS-Type to be used within this transaction.
+	<U4 ALID > * Alarm identification
+	<B  ALED > * Alarm enable-disable code
+	<U4 CEID > * Collection event ID
+	<U1 CMDA > * Command acknowledge code
+	// <B CMDA>  *  Command acknowledge code ??
+	<A CPNAME > * Command parameter value
+	<V CPVAL > * Command parameter value
+	// <A CPVAL>  *  Command parameter value
+	<U2 DATAID > * Data ID
+	<A DSID> * Data Set ID
+	<A DSPER > * Data sample period, hhmmss
+	<U4 DVID>  *  DVID
+	<U2 ECID > * Equipment constant ID
+	<A ECV > * Equipment constant value
+	// <I4 ECV>  *  Equipment constant value ???
+	<U4 LENGTH > * Length of program in bytes
+	<A MDLN > * Equipment Model Type
+	<A PPID > * Process program ID
+    <B PPBODY> * Process program body
+	<A RCMD > * Remote command code
+	<I2 REPGSZ > * Reporting group size
+	<U2 RPTID > * Report ID
+	<U1 RSDC>  *  Request spooled data command code
+	<U2 SVID > * Status variable ID
+	<A TEXT >
+	<I2 TOTSMP > * Total samples made
+	<U4 TRID > * Trace request ID
+	<V V > * Variable data
+	<U2 VID > * Variable ID
+>
+.

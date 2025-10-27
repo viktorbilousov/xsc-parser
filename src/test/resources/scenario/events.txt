@@ -1,0 +1,1255 @@
+SC_E6147_E_6147: S6F11 W 
+< L[3] L3 
+     < U4 DATAID 6147 > * Data ID 
+     < U4 CEID 6147 > * Collection event ID 
+     < L[1] eventreports 
+            < L[2] EventReport 
+                      < U4 RPTID 6147 > * Report ID 
+                      < L[1] Lb 
+                                   < I2 V 4 > * Variable data 
+                      > 
+            > 
+     > 
+ >
+.
+SC_E6147_E_6147_reply: S6F12 
+< B[1] 0 >
+.
+SC_E6101_E_6101: S6F11 W 
+< L[3] L3 
+     < U4 DATAID 6101 > * Data ID 
+     < U4 CEID 6101 > * Collection event ID 
+     < L[1] eventreports 
+            < L[2] EventReport 
+                      < U4 RPTID 6101 > * Report ID 
+                      < L[1] Lb 
+                                   < I2 V -1 > * Variable data 
+                      > 
+            > 
+     > 
+ >
+.
+SC_E6101_E_6101_reply: S6F12 
+< B[1] 0 >
+.
+SC_E6101_E_6101_1: S6F11 W 
+< L[3] L3 
+     < U4 DATAID 6101 > * Data ID 
+     < U4 CEID 6101 > * Collection event ID 
+     < L[1] eventreports 
+            < L[2] EventReport 
+                      < U4 RPTID 6101 > * Report ID 
+                      < L[1] Lb 
+                                   < I2 V 1 > * Variable data 
+                      > 
+            > 
+     > 
+ >
+.
+SC_E6101_E_6101_1_reply: S6F12 
+< B[1] 0 >
+.
+SC_E6152_E_6152: S6F11 W 
+< L[3] L3 
+     < U4 DATAID 6152 > * Data ID 
+     < U4 CEID 6152 > * Collection event ID 
+     < L[1] eventreports 
+            < L[2] EventReport 
+                      < U4 RPTID 6152 > * Report ID 
+                      < L[1] Lb 
+                                   < I2 V 1 > * Variable data 
+                      > 
+            > 
+     > 
+ >
+.
+SC_E6152_E_6152_reply: S6F12 
+< B[1] 0 >
+.
+SC_E6101_E_6101_2: S6F11 W 
+< L[3] L3 
+     < U4 DATAID 6101 > * Data ID 
+     < U4 CEID 6101 > * Collection event ID 
+     < L[1] eventreports 
+            < L[2] EventReport 
+                      < U4 RPTID 6101 > * Report ID 
+                      < L[1] Lb 
+                                   < I2 V 0 > * Variable data 
+                      > 
+            > 
+     > 
+ >
+.
+SC_E6101_E_6101_2_reply: S6F12 
+< B[1] 0 >
+.
+SC_E6051_E_6051: S6F11 W 
+< L[3] L3 
+     < U4 DATAID 6051 > * Data ID 
+     < U4 CEID 6051 > * Collection event ID 
+     < L[0] eventreports > 
+ >
+.
+SC_E6051_E_6051_reply: S6F12 
+< B[1] 0 >
+.
+SC_E6321_E_6321: S6F11 W 
+< L[3] L3 
+     < U4 DATAID 6321 > * Data ID 
+     < U4 CEID 6321 > * Collection event ID 
+     < L[1] eventreports 
+            < L[2] EventReport 
+                      < U4 RPTID 6321 > * Report ID 
+                      < L[1] Lb 
+                                   < I2 V 1 > * Variable data 
+                      > 
+            > 
+     > 
+ >
+.
+SC_E6321_E_6321_reply: S6F12 
+< B[1] 0 >
+.
+SC_E4005_E_4005: S6F11 W 
+< L[3] L3 
+     < U4 DATAID 4005 > * Data ID 
+     < U4 CEID 4005 > * Collection event ID 
+     < L[1] eventreports 
+            < L[2] EventReport 
+                      < U4 RPTID 4005 > * Report ID 
+                      < L[6] Lb 
+                                   < B[1] V 1 > * Variable data 
+                                   < I2 V 1 > * Variable data 
+                                   < I2 V 1 > * Variable data 
+                                   < B[1] V 0 > * Variable data 
+                                   < I2 V 0 > * Variable data 
+                                   < I2 V 24 > * Variable data 
+                      > 
+            > 
+     > 
+ >
+.
+SC_E4005_E_4005_reply: S6F12 
+< B[1] 0 >
+.
+SC_E6152_E_6152_1: S6F11 W 
+< L[3] L3 
+     < U4 DATAID 6152 > * Data ID 
+     < U4 CEID 6152 > * Collection event ID 
+     < L[1] eventreports 
+            < L[2] EventReport 
+                      < U4 RPTID 6152 > * Report ID 
+                      < L[1] Lb 
+                                   < I2 V 2 > * Variable data 
+                      > 
+            > 
+     > 
+ >
+.
+SC_E6152_E_6152_1_reply: S6F12 
+< B[1] 0 >
+.
+SC_E6421_E_6421: S6F11 W 
+< L[3] L3 
+     < U4 DATAID 6421 > * Data ID 
+     < U4 CEID 6421 > * Collection event ID 
+     < L[1] eventreports 
+            < L[2] EventReport 
+                      < U4 RPTID 6421 > * Report ID 
+                      < L[1] Lb 
+                                   < I2 V 1 > * Variable data 
+                      > 
+            > 
+     > 
+ >
+.
+SC_E6421_E_6421_reply: S6F12 
+< B[1] 0 >
+.
+SC_E4005_E_4005_1: S6F11 W 
+< L[3] L3 
+     < U4 DATAID 4005 > * Data ID 
+     < U4 CEID 4005 > * Collection event ID 
+     < L[1] eventreports 
+            < L[2] EventReport 
+                      < U4 RPTID 4005 > * Report ID 
+                      < L[6] Lb 
+                                   < B[1] V 1 > * Variable data 
+                                   < I2 V 1 > * Variable data 
+                                   < I2 V 1 > * Variable data 
+                                   < B[1] V 1 > * Variable data 
+                                   < I2 V 1 > * Variable data 
+                                   < I2 V 2 > * Variable data 
+                      > 
+            > 
+     > 
+ >
+.
+SC_E4005_E_4005_1_reply: S6F12 
+< B[1] 0 >
+.
+SC_E6247_E_6247: S6F11 W 
+< L[3] L3 
+     < U4 DATAID 6247 > * Data ID 
+     < U4 CEID 6247 > * Collection event ID 
+     < L[1] eventreports 
+            < L[2] EventReport 
+                      < U4 RPTID 6247 > * Report ID 
+                      < L[1] Lb 
+                                   < I2 V 4 > * Variable data 
+                      > 
+            > 
+     > 
+ >
+.
+SC_E6247_E_6247_reply: S6F12 
+< B[1] 0 >
+.
+SC_E6422_E_6422: S6F11 W 
+< L[3] L3 
+     < U4 DATAID 6422 > * Data ID 
+     < U4 CEID 6422 > * Collection event ID 
+     < L[1] eventreports 
+            < L[2] EventReport 
+                      < U4 RPTID 6422 > * Report ID 
+                      < L[1] Lb 
+                                   < I2 V 0 > * Variable data 
+                      > 
+            > 
+     > 
+ >
+.
+SC_E6422_E_6422_reply: S6F12 
+< B[1] 0 >
+.
+SC_E4006_E_4006: S6F11 W 
+< L[3] L3 
+     < U4 DATAID 4006 > * Data ID 
+     < U4 CEID 4006 > * Collection event ID 
+     < L[1] eventreports 
+            < L[2] EventReport 
+                      < U4 RPTID 4006 > * Report ID 
+                      < L[6] Lb 
+                                   < B[1] V 1 > * Variable data 
+                                   < I2 V 1 > * Variable data 
+                                   < I2 V 1 > * Variable data 
+                                   < B[1] V 0 > * Variable data 
+                                   < I2 V 1 > * Variable data 
+                                   < I2 V 2 > * Variable data 
+                      > 
+            > 
+     > 
+ >
+.
+SC_E4006_E_4006_reply: S6F12 
+< B[1] 0 >
+.
+SC_E6151_E_6151: S6F11 W 
+< L[3] L3 
+     < U4 DATAID 6151 > * Data ID 
+     < U4 CEID 6151 > * Collection event ID 
+     < L[1] eventreports 
+            < L[2] EventReport 
+                      < U4 RPTID 6151 > * Report ID 
+                      < L[1] Lb 
+                                   < I2 V 3 > * Variable data 
+                      > 
+            > 
+     > 
+ >
+.
+SC_E6151_E_6151_reply: S6F12 
+< B[1] 0 >
+.
+SC_E6152_E_6152_2: S6F11 W 
+< L[3] L3 
+     < U4 DATAID 6152 > * Data ID 
+     < U4 CEID 6152 > * Collection event ID 
+     < L[1] eventreports 
+            < L[2] EventReport 
+                      < U4 RPTID 6152 > * Report ID 
+                      < L[1] Lb 
+                                   < I2 V 3 > * Variable data 
+                      > 
+            > 
+     > 
+ >
+.
+SC_E6152_E_6152_2_reply: S6F12 
+< B[1] 0 >
+.
+SC_E4005_E_4005_2: S6F11 W 
+< L[3] L3 
+     < U4 DATAID 4005 > * Data ID 
+     < U4 CEID 4005 > * Collection event ID 
+     < L[1] eventreports 
+            < L[2] EventReport 
+                      < U4 RPTID 4005 > * Report ID 
+                      < L[6] Lb 
+                                   < B[1] V 1 > * Variable data 
+                                   < I2 V 1 > * Variable data 
+                                   < I2 V 1 > * Variable data 
+                                   < B[1] V 1 > * Variable data 
+                                   < I2 V 1 > * Variable data 
+                                   < I2 V 3 > * Variable data 
+                      > 
+            > 
+     > 
+ >
+.
+SC_E4005_E_4005_2_reply: S6F12 
+< B[1] 0 >
+.
+SC_E6322_E_6322: S6F11 W 
+< L[3] L3 
+     < U4 DATAID 6322 > * Data ID 
+     < U4 CEID 6322 > * Collection event ID 
+     < L[1] eventreports 
+            < L[2] EventReport 
+                      < U4 RPTID 6322 > * Report ID 
+                      < L[1] Lb 
+                                   < I2 V 0 > * Variable data 
+                      > 
+            > 
+     > 
+ >
+.
+SC_E6322_E_6322_reply: S6F12 
+< B[1] 0 >
+.
+SC_E4006_E_4006_1: S6F11 W 
+< L[3] L3 
+     < U4 DATAID 4006 > * Data ID 
+     < U4 CEID 4006 > * Collection event ID 
+     < L[1] eventreports 
+            < L[2] EventReport 
+                      < U4 RPTID 4006 > * Report ID 
+                      < L[6] Lb 
+                                   < B[1] V 0 > * Variable data 
+                                   < I2 V 1 > * Variable data 
+                                   < I2 V 1 > * Variable data 
+                                   < B[1] V 1 > * Variable data 
+                                   < I2 V 1 > * Variable data 
+                                   < I2 V 3 > * Variable data 
+                      > 
+            > 
+     > 
+ >
+.
+SC_E4006_E_4006_1_reply: S6F12 
+< B[1] 0 >
+.
+SC_E6151_E_6151_1: S6F11 W 
+< L[3] L3 
+     < U4 DATAID 6151 > * Data ID 
+     < U4 CEID 6151 > * Collection event ID 
+     < L[1] eventreports 
+            < L[2] EventReport 
+                      < U4 RPTID 6151 > * Report ID 
+                      < L[1] Lb 
+                                   < I2 V 1 > * Variable data 
+                      > 
+            > 
+     > 
+ >
+.
+SC_E6151_E_6151_1_reply: S6F12 
+< B[1] 0 >
+.
+SC_E6152_E_6152_3: S6F11 W 
+< L[3] L3 
+     < U4 DATAID 6152 > * Data ID 
+     < U4 CEID 6152 > * Collection event ID 
+     < L[1] eventreports 
+            < L[2] EventReport 
+                      < U4 RPTID 6152 > * Report ID 
+                      < L[1] Lb 
+                                   < I2 V 4 > * Variable data 
+                      > 
+            > 
+     > 
+ >
+.
+SC_E6152_E_6152_3_reply: S6F12 
+< B[1] 0 >
+.
+SC_E4005_E_4005_3: S6F11 W 
+< L[3] L3 
+     < U4 DATAID 4005 > * Data ID 
+     < U4 CEID 4005 > * Collection event ID 
+     < L[1] eventreports 
+            < L[2] EventReport 
+                      < U4 RPTID 4005 > * Report ID 
+                      < L[6] Lb 
+                                   < B[1] V 1 > * Variable data 
+                                   < I2 V 1 > * Variable data 
+                                   < I2 V 4 > * Variable data 
+                                   < B[1] V 1 > * Variable data 
+                                   < I2 V 1 > * Variable data 
+                                   < I2 V 3 > * Variable data 
+                      > 
+            > 
+     > 
+ >
+.
+SC_E4005_E_4005_3_reply: S6F12 
+< B[1] 0 >
+.
+SC_E4006_E_4006_2: S6F11 W 
+< L[3] L3 
+     < U4 DATAID 4006 > * Data ID 
+     < U4 CEID 4006 > * Collection event ID 
+     < L[1] eventreports 
+            < L[2] EventReport 
+                      < U4 RPTID 4006 > * Report ID 
+                      < L[6] Lb 
+                                   < B[1] V 1 > * Variable data 
+                                   < I2 V 1 > * Variable data 
+                                   < I2 V 4 > * Variable data 
+                                   < B[1] V 0 > * Variable data 
+                                   < I2 V 1 > * Variable data 
+                                   < I2 V 3 > * Variable data 
+                      > 
+            > 
+     > 
+ >
+.
+SC_E4006_E_4006_2_reply: S6F12 
+< B[1] 0 >
+.
+SC_E6151_E_6151_2: S6F11 W 
+< L[3] L3 
+     < U4 DATAID 6151 > * Data ID 
+     < U4 CEID 6151 > * Collection event ID 
+     < L[1] eventreports 
+            < L[2] EventReport 
+                      < U4 RPTID 6151 > * Report ID 
+                      < L[1] Lb 
+                                   < I2 V 5 > * Variable data 
+                      > 
+            > 
+     > 
+ >
+.
+SC_E6151_E_6151_2_reply: S6F12 
+< B[1] 0 >
+.
+SC_E6152_E_6152_4: S6F11 W 
+< L[3] L3 
+     < U4 DATAID 6152 > * Data ID 
+     < U4 CEID 6152 > * Collection event ID 
+     < L[1] eventreports 
+            < L[2] EventReport 
+                      < U4 RPTID 6152 > * Report ID 
+                      < L[1] Lb 
+                                   < I2 V 5 > * Variable data 
+                      > 
+            > 
+     > 
+ >
+.
+SC_E6152_E_6152_4_reply: S6F12 
+< B[1] 0 >
+.
+SC_E4005_E_4005_4: S6F11 W 
+< L[3] L3 
+     < U4 DATAID 4005 > * Data ID 
+     < U4 CEID 4005 > * Collection event ID 
+     < L[1] eventreports 
+            < L[2] EventReport 
+                      < U4 RPTID 4005 > * Report ID 
+                      < L[6] Lb 
+                                   < B[1] V 1 > * Variable data 
+                                   < I2 V 1 > * Variable data 
+                                   < I2 V 4 > * Variable data 
+                                   < B[1] V 1 > * Variable data 
+                                   < I2 V 1 > * Variable data 
+                                   < I2 V 5 > * Variable data 
+                      > 
+            > 
+     > 
+ >
+.
+SC_E4005_E_4005_4_reply: S6F12 
+< B[1] 0 >
+.
+SC_E4006_E_4006_3: S6F11 W 
+< L[3] L3 
+     < U4 DATAID 4006 > * Data ID 
+     < U4 CEID 4006 > * Collection event ID 
+     < L[1] eventreports 
+            < L[2] EventReport 
+                      < U4 RPTID 4006 > * Report ID 
+                      < L[6] Lb 
+                                   < B[1] V 0 > * Variable data 
+                                   < I2 V 1 > * Variable data 
+                                   < I2 V 4 > * Variable data 
+                                   < B[1] V 1 > * Variable data 
+                                   < I2 V 1 > * Variable data 
+                                   < I2 V 5 > * Variable data 
+                      > 
+            > 
+     > 
+ >
+.
+SC_E4006_E_4006_3_reply: S6F12 
+< B[1] 0 >
+.
+SC_E6151_E_6151_3: S6F11 W 
+< L[3] L3 
+     < U4 DATAID 6151 > * Data ID 
+     < U4 CEID 6151 > * Collection event ID 
+     < L[1] eventreports 
+            < L[2] EventReport 
+                      < U4 RPTID 6151 > * Report ID 
+                      < L[1] Lb 
+                                   < I2 V 6 > * Variable data 
+                      > 
+            > 
+     > 
+ >
+.
+SC_E6151_E_6151_3_reply: S6F12 
+< B[1] 0 >
+.
+SC_E6152_E_6152_5: S6F11 W 
+< L[3] L3 
+     < U4 DATAID 6152 > * Data ID 
+     < U4 CEID 6152 > * Collection event ID 
+     < L[1] eventreports 
+            < L[2] EventReport 
+                      < U4 RPTID 6152 > * Report ID 
+                      < L[1] Lb 
+                                   < I2 V 6 > * Variable data 
+                      > 
+            > 
+     > 
+ >
+.
+SC_E6152_E_6152_5_reply: S6F12 
+< B[1] 0 >
+.
+SC_E4005_E_4005_5: S6F11 W 
+< L[3] L3 
+     < U4 DATAID 4005 > * Data ID 
+     < U4 CEID 4005 > * Collection event ID 
+     < L[1] eventreports 
+            < L[2] EventReport 
+                      < U4 RPTID 4005 > * Report ID 
+                      < L[6] Lb 
+                                   < B[1] V 1 > * Variable data 
+                                   < I2 V 1 > * Variable data 
+                                   < I2 V 6 > * Variable data 
+                                   < B[1] V 1 > * Variable data 
+                                   < I2 V 1 > * Variable data 
+                                   < I2 V 5 > * Variable data 
+                      > 
+            > 
+     > 
+ >
+.
+SC_E4005_E_4005_5_reply: S6F12 
+< B[1] 0 >
+.
+SC_E4006_E_4006_4: S6F11 W 
+< L[3] L3 
+     < U4 DATAID 4006 > * Data ID 
+     < U4 CEID 4006 > * Collection event ID 
+     < L[1] eventreports 
+            < L[2] EventReport 
+                      < U4 RPTID 4006 > * Report ID 
+                      < L[6] Lb 
+                                   < B[1] V 1 > * Variable data 
+                                   < I2 V 1 > * Variable data 
+                                   < I2 V 6 > * Variable data 
+                                   < B[1] V 0 > * Variable data 
+                                   < I2 V 1 > * Variable data 
+                                   < I2 V 5 > * Variable data 
+                      > 
+            > 
+     > 
+ >
+.
+SC_E4006_E_4006_4_reply: S6F12 
+< B[1] 0 >
+.
+SC_E6151_E_6151_4: S6F11 W 
+< L[3] L3 
+     < U4 DATAID 6151 > * Data ID 
+     < U4 CEID 6151 > * Collection event ID 
+     < L[1] eventreports 
+            < L[2] EventReport 
+                      < U4 RPTID 6151 > * Report ID 
+                      < L[1] Lb 
+                                   < I2 V 7 > * Variable data 
+                      > 
+            > 
+     > 
+ >
+.
+SC_E6151_E_6151_4_reply: S6F12 
+< B[1] 0 >
+.
+SC_E4005_E_4005_6: S6F11 W 
+< L[3] L3 
+     < U4 DATAID 4005 > * Data ID 
+     < U4 CEID 4005 > * Collection event ID 
+     < L[1] eventreports 
+            < L[2] EventReport 
+                      < U4 RPTID 4005 > * Report ID 
+                      < L[6] Lb 
+                                   < B[1] V 1 > * Variable data 
+                                   < I2 V 1 > * Variable data 
+                                   < I2 V 6 > * Variable data 
+                                   < B[1] V 1 > * Variable data 
+                                   < I2 V 0 > * Variable data 
+                                   < I2 V 7 > * Variable data 
+                      > 
+            > 
+     > 
+ >
+.
+SC_E4005_E_4005_6_reply: S6F12 
+< B[1] 0 >
+.
+SC_E6152_E_6152_6: S6F11 W 
+< L[3] L3 
+     < U4 DATAID 6152 > * Data ID 
+     < U4 CEID 6152 > * Collection event ID 
+     < L[1] eventreports 
+            < L[2] EventReport 
+                      < U4 RPTID 6152 > * Report ID 
+                      < L[1] Lb 
+                                   < I2 V 7 > * Variable data 
+                      > 
+            > 
+     > 
+ >
+.
+SC_E6152_E_6152_6_reply: S6F12 
+< B[1] 0 >
+.
+SC_E4006_E_4006_5: S6F11 W 
+< L[3] L3 
+     < U4 DATAID 4006 > * Data ID 
+     < U4 CEID 4006 > * Collection event ID 
+     < L[1] eventreports 
+            < L[2] EventReport 
+                      < U4 RPTID 4006 > * Report ID 
+                      < L[6] Lb 
+                                   < B[1] V 0 > * Variable data 
+                                   < I2 V 1 > * Variable data 
+                                   < I2 V 6 > * Variable data 
+                                   < B[1] V 1 > * Variable data 
+                                   < I2 V 1 > * Variable data 
+                                   < I2 V 7 > * Variable data 
+                      > 
+            > 
+     > 
+ >
+.
+SC_E4006_E_4006_5_reply: S6F12 
+< B[1] 0 >
+.
+SC_E6151_E_6151_5: S6F11 W 
+< L[3] L3 
+     < U4 DATAID 6151 > * Data ID 
+     < U4 CEID 6151 > * Collection event ID 
+     < L[1] eventreports 
+            < L[2] EventReport 
+                      < U4 RPTID 6151 > * Report ID 
+                      < L[1] Lb 
+                                   < I2 V 8 > * Variable data 
+                      > 
+            > 
+     > 
+ >
+.
+SC_E6151_E_6151_5_reply: S6F12 
+< B[1] 0 >
+.
+SC_E6152_E_6152_7: S6F11 W 
+< L[3] L3 
+     < U4 DATAID 6152 > * Data ID 
+     < U4 CEID 6152 > * Collection event ID 
+     < L[1] eventreports 
+            < L[2] EventReport 
+                      < U4 RPTID 6152 > * Report ID 
+                      < L[1] Lb 
+                                   < I2 V 8 > * Variable data 
+                      > 
+            > 
+     > 
+ >
+.
+SC_E6152_E_6152_7_reply: S6F12 
+< B[1] 0 >
+.
+SC_E4005_E_4005_7: S6F11 W 
+< L[3] L3 
+     < U4 DATAID 4005 > * Data ID 
+     < U4 CEID 4005 > * Collection event ID 
+     < L[1] eventreports 
+            < L[2] EventReport 
+                      < U4 RPTID 4005 > * Report ID 
+                      < L[6] Lb 
+                                   < B[1] V 1 > * Variable data 
+                                   < I2 V 1 > * Variable data 
+                                   < I2 V 8 > * Variable data 
+                                   < B[1] V 1 > * Variable data 
+                                   < I2 V 1 > * Variable data 
+                                   < I2 V 7 > * Variable data 
+                      > 
+            > 
+     > 
+ >
+.
+SC_E4005_E_4005_7_reply: S6F12 
+< B[1] 0 >
+.
+SC_E4006_E_4006_6: S6F11 W 
+< L[3] L3 
+     < U4 DATAID 4006 > * Data ID 
+     < U4 CEID 4006 > * Collection event ID 
+     < L[1] eventreports 
+            < L[2] EventReport 
+                      < U4 RPTID 4006 > * Report ID 
+                      < L[6] Lb 
+                                   < B[1] V 1 > * Variable data 
+                                   < I2 V 1 > * Variable data 
+                                   < I2 V 8 > * Variable data 
+                                   < B[1] V 0 > * Variable data 
+                                   < I2 V 1 > * Variable data 
+                                   < I2 V 7 > * Variable data 
+                      > 
+            > 
+     > 
+ >
+.
+SC_E4006_E_4006_6_reply: S6F12 
+< B[1] 0 >
+.
+SC_E6151_E_6151_6: S6F11 W 
+< L[3] L3 
+     < U4 DATAID 6151 > * Data ID 
+     < U4 CEID 6151 > * Collection event ID 
+     < L[1] eventreports 
+            < L[2] EventReport 
+                      < U4 RPTID 6151 > * Report ID 
+                      < L[1] Lb 
+                                   < I2 V 9 > * Variable data 
+                      > 
+            > 
+     > 
+ >
+.
+SC_E6151_E_6151_6_reply: S6F12 
+< B[1] 0 >
+.
+SC_E6152_E_6152_8: S6F11 W 
+< L[3] L3 
+     < U4 DATAID 6152 > * Data ID 
+     < U4 CEID 6152 > * Collection event ID 
+     < L[1] eventreports 
+            < L[2] EventReport 
+                      < U4 RPTID 6152 > * Report ID 
+                      < L[1] Lb 
+                                   < I2 V 9 > * Variable data 
+                      > 
+            > 
+     > 
+ >
+.
+SC_E6152_E_6152_8_reply: S6F12 
+< B[1] 0 >
+.
+SC_E4005_E_4005_8: S6F11 W 
+< L[3] L3 
+     < U4 DATAID 4005 > * Data ID 
+     < U4 CEID 4005 > * Collection event ID 
+     < L[1] eventreports 
+            < L[2] EventReport 
+                      < U4 RPTID 4005 > * Report ID 
+                      < L[6] Lb 
+                                   < B[1] V 1 > * Variable data 
+                                   < I2 V 1 > * Variable data 
+                                   < I2 V 8 > * Variable data 
+                                   < B[1] V 1 > * Variable data 
+                                   < I2 V 1 > * Variable data 
+                                   < I2 V 9 > * Variable data 
+                      > 
+            > 
+     > 
+ >
+.
+SC_E4005_E_4005_8_reply: S6F12 
+< B[1] 0 >
+.
+SC_E4006_E_4006_7: S6F11 W 
+< L[3] L3 
+     < U4 DATAID 4006 > * Data ID 
+     < U4 CEID 4006 > * Collection event ID 
+     < L[1] eventreports 
+            < L[2] EventReport 
+                      < U4 RPTID 4006 > * Report ID 
+                      < L[6] Lb 
+                                   < B[1] V 0 > * Variable data 
+                                   < I2 V 1 > * Variable data 
+                                   < I2 V 8 > * Variable data 
+                                   < B[1] V 1 > * Variable data 
+                                   < I2 V 1 > * Variable data 
+                                   < I2 V 9 > * Variable data 
+                      > 
+            > 
+     > 
+ >
+.
+SC_E4006_E_4006_7_reply: S6F12 
+< B[1] 0 >
+.
+SC_E6151_E_6151_7: S6F11 W 
+< L[3] L3 
+     < U4 DATAID 6151 > * Data ID 
+     < U4 CEID 6151 > * Collection event ID 
+     < L[1] eventreports 
+            < L[2] EventReport 
+                      < U4 RPTID 6151 > * Report ID 
+                      < L[1] Lb 
+                                   < I2 V 10 > * Variable data 
+                      > 
+            > 
+     > 
+ >
+.
+SC_E6151_E_6151_7_reply: S6F12 
+< B[1] 0 >
+.
+SC_E6152_E_6152_9: S6F11 W 
+< L[3] L3 
+     < U4 DATAID 6152 > * Data ID 
+     < U4 CEID 6152 > * Collection event ID 
+     < L[1] eventreports 
+            < L[2] EventReport 
+                      < U4 RPTID 6152 > * Report ID 
+                      < L[1] Lb 
+                                   < I2 V 10 > * Variable data 
+                      > 
+            > 
+     > 
+ >
+.
+SC_E6152_E_6152_9_reply: S6F12 
+< B[1] 0 >
+.
+SC_E4005_E_4005_9: S6F11 W 
+< L[3] L3 
+     < U4 DATAID 4005 > * Data ID 
+     < U4 CEID 4005 > * Collection event ID 
+     < L[1] eventreports 
+            < L[2] EventReport 
+                      < U4 RPTID 4005 > * Report ID 
+                      < L[6] Lb 
+                                   < B[1] V 1 > * Variable data 
+                                   < I2 V 1 > * Variable data 
+                                   < I2 V 10 > * Variable data 
+                                   < B[1] V 1 > * Variable data 
+                                   < I2 V 1 > * Variable data 
+                                   < I2 V 9 > * Variable data 
+                      > 
+            > 
+     > 
+ >
+.
+SC_E4005_E_4005_9_reply: S6F12 
+< B[1] 0 >
+.
+SC_E4006_E_4006_8: S6F11 W 
+< L[3] L3 
+     < U4 DATAID 4006 > * Data ID 
+     < U4 CEID 4006 > * Collection event ID 
+     < L[1] eventreports 
+            < L[2] EventReport 
+                      < U4 RPTID 4006 > * Report ID 
+                      < L[6] Lb 
+                                   < B[1] V 1 > * Variable data 
+                                   < I2 V 1 > * Variable data 
+                                   < I2 V 10 > * Variable data 
+                                   < B[1] V 0 > * Variable data 
+                                   < I2 V 1 > * Variable data 
+                                   < I2 V 9 > * Variable data 
+                      > 
+            > 
+     > 
+ >
+.
+SC_E4006_E_4006_8_reply: S6F12 
+< B[1] 0 >
+.
+SC_E6151_E_6151_8: S6F11 W 
+< L[3] L3 
+     < U4 DATAID 6151 > * Data ID 
+     < U4 CEID 6151 > * Collection event ID 
+     < L[1] eventreports 
+            < L[2] EventReport 
+                      < U4 RPTID 6151 > * Report ID 
+                      < L[1] Lb 
+                                   < I2 V 11 > * Variable data 
+                      > 
+            > 
+     > 
+ >
+.
+SC_E6151_E_6151_8_reply: S6F12 
+< B[1] 0 >
+.
+SC_E6152_E_6152_10: S6F11 W 
+< L[3] L3 
+     < U4 DATAID 6152 > * Data ID 
+     < U4 CEID 6152 > * Collection event ID 
+     < L[1] eventreports 
+            < L[2] EventReport 
+                      < U4 RPTID 6152 > * Report ID 
+                      < L[1] Lb 
+                                   < I2 V 11 > * Variable data 
+                      > 
+            > 
+     > 
+ >
+.
+SC_E6152_E_6152_10_reply: S6F12 
+< B[1] 0 >
+.
+SC_E4005_E_4005_10: S6F11 W 
+< L[3] L3 
+     < U4 DATAID 4005 > * Data ID 
+     < U4 CEID 4005 > * Collection event ID 
+     < L[1] eventreports 
+            < L[2] EventReport 
+                      < U4 RPTID 4005 > * Report ID 
+                      < L[6] Lb 
+                                   < B[1] V 1 > * Variable data 
+                                   < I2 V 1 > * Variable data 
+                                   < I2 V 10 > * Variable data 
+                                   < B[1] V 1 > * Variable data 
+                                   < I2 V 1 > * Variable data 
+                                   < I2 V 11 > * Variable data 
+                      > 
+            > 
+     > 
+ >
+.
+SC_E4005_E_4005_10_reply: S6F12 
+< B[1] 0 >
+.
+SC_E4006_E_4006_9: S6F11 W 
+< L[3] L3 
+     < U4 DATAID 4006 > * Data ID 
+     < U4 CEID 4006 > * Collection event ID 
+     < L[1] eventreports 
+            < L[2] EventReport 
+                      < U4 RPTID 4006 > * Report ID 
+                      < L[6] Lb 
+                                   < B[1] V 0 > * Variable data 
+                                   < I2 V 1 > * Variable data 
+                                   < I2 V 10 > * Variable data 
+                                   < B[1] V 1 > * Variable data 
+                                   < I2 V 1 > * Variable data 
+                                   < I2 V 11 > * Variable data 
+                      > 
+            > 
+     > 
+ >
+.
+SC_E4006_E_4006_9_reply: S6F12 
+< B[1] 0 >
+.
+SC_E6151_E_6151_9: S6F11 W 
+< L[3] L3 
+     < U4 DATAID 6151 > * Data ID 
+     < U4 CEID 6151 > * Collection event ID 
+     < L[1] eventreports 
+            < L[2] EventReport 
+                      < U4 RPTID 6151 > * Report ID 
+                      < L[1] Lb 
+                                   < I2 V 12 > * Variable data 
+                      > 
+            > 
+     > 
+ >
+.
+SC_E6151_E_6151_9_reply: S6F12 
+< B[1] 0 >
+.
+SC_E6152_E_6152_11: S6F11 W 
+< L[3] L3 
+     < U4 DATAID 6152 > * Data ID 
+     < U4 CEID 6152 > * Collection event ID 
+     < L[1] eventreports 
+            < L[2] EventReport 
+                      < U4 RPTID 6152 > * Report ID 
+                      < L[1] Lb 
+                                   < I2 V 12 > * Variable data 
+                      > 
+            > 
+     > 
+ >
+.
+SC_E6152_E_6152_11_reply: S6F12 
+< B[1] 0 >
+.
+SC_E4005_E_4005_11: S6F11 W 
+< L[3] L3 
+     < U4 DATAID 4005 > * Data ID 
+     < U4 CEID 4005 > * Collection event ID 
+     < L[1] eventreports 
+            < L[2] EventReport 
+                      < U4 RPTID 4005 > * Report ID 
+                      < L[6] Lb 
+                                   < B[1] V 1 > * Variable data 
+                                   < I2 V 1 > * Variable data 
+                                   < I2 V 12 > * Variable data 
+                                   < B[1] V 1 > * Variable data 
+                                   < I2 V 1 > * Variable data 
+                                   < I2 V 11 > * Variable data 
+                      > 
+            > 
+     > 
+ >
+.
+SC_E4005_E_4005_11_reply: S6F12 
+< B[1] 0 >
+.
+SC_E4006_E_4006_10: S6F11 W 
+< L[3] L3 
+     < U4 DATAID 4006 > * Data ID 
+     < U4 CEID 4006 > * Collection event ID 
+     < L[1] eventreports 
+            < L[2] EventReport 
+                      < U4 RPTID 4006 > * Report ID 
+                      < L[6] Lb 
+                                   < B[1] V 1 > * Variable data 
+                                   < I2 V 1 > * Variable data 
+                                   < I2 V 12 > * Variable data 
+                                   < B[1] V 0 > * Variable data 
+                                   < I2 V 1 > * Variable data 
+                                   < I2 V 11 > * Variable data 
+                      > 
+            > 
+     > 
+ >
+.
+SC_E4006_E_4006_10_reply: S6F12 
+< B[1] 0 >
+.
+SC_E6151_E_6151_10: S6F11 W 
+< L[3] L3 
+     < U4 DATAID 6151 > * Data ID 
+     < U4 CEID 6151 > * Collection event ID 
+     < L[1] eventreports 
+            < L[2] EventReport 
+                      < U4 RPTID 6151 > * Report ID 
+                      < L[1] Lb 
+                                   < I2 V 13 > * Variable data 
+                      > 
+            > 
+     > 
+ >
+.
+SC_E6151_E_6151_10_reply: S6F12 
+< B[1] 0 >
+.
+SC_E4005_E_4005_12: S6F11 W 
+< L[3] L3 
+     < U4 DATAID 4005 > * Data ID 
+     < U4 CEID 4005 > * Collection event ID 
+     < L[1] eventreports 
+            < L[2] EventReport 
+                      < U4 RPTID 4005 > * Report ID 
+                      < L[6] Lb 
+                                   < B[1] V 1 > * Variable data 
+                                   < I2 V 1 > * Variable data 
+                                   < I2 V 12 > * Variable data 
+                                   < B[1] V 1 > * Variable data 
+                                   < I2 V 0 > * Variable data 
+                                   < I2 V 13 > * Variable data 
+                      > 
+            > 
+     > 
+ >
+.
+SC_E4005_E_4005_12_reply: S6F12 
+< B[1] 0 >
+.
+SC_E6152_E_6152_12: S6F11 W 
+< L[3] L3 
+     < U4 DATAID 6152 > * Data ID 
+     < U4 CEID 6152 > * Collection event ID 
+     < L[1] eventreports 
+            < L[2] EventReport 
+                      < U4 RPTID 6152 > * Report ID 
+                      < L[1] Lb 
+                                   < I2 V 13 > * Variable data 
+                      > 
+            > 
+     > 
+ >
+.
+SC_E6152_E_6152_12_reply: S6F12 
+< B[1] 0 >
+.
+SC_E4006_E_4006_11: S6F11 W 
+< L[3] L3 
+     < U4 DATAID 4006 > * Data ID 
+     < U4 CEID 4006 > * Collection event ID 
+     < L[1] eventreports 
+            < L[2] EventReport 
+                      < U4 RPTID 4006 > * Report ID 
+                      < L[6] Lb 
+                                   < B[1] V 0 > * Variable data 
+                                   < I2 V 1 > * Variable data 
+                                   < I2 V 12 > * Variable data 
+                                   < B[1] V 1 > * Variable data 
+                                   < I2 V 1 > * Variable data 
+                                   < I2 V 13 > * Variable data 
+                      > 
+            > 
+     > 
+ >
+.
+SC_E4006_E_4006_11_reply: S6F12 
+< B[1] 0 >
+.
+SC_E6151_E_6151_11: S6F11 W 
+< L[3] L3 
+     < U4 DATAID 6151 > * Data ID 
+     < U4 CEID 6151 > * Collection event ID 
+     < L[1] eventreports 
+            < L[2] EventReport 
+                      < U4 RPTID 6151 > * Report ID 
+                      < L[1] Lb 
+                                   < I2 V 14 > * Variable data 
+                      > 
+            > 
+     > 
+ >
+.
+SC_E6151_E_6151_11_reply: S6F12 
+< B[1] 0 >
+.
+SC_E6152_E_6152_13: S6F11 W 
+< L[3] L3 
+     < U4 DATAID 6152 > * Data ID 
+     < U4 CEID 6152 > * Collection event ID 
+     < L[1] eventreports 
+            < L[2] EventReport 
+                      < U4 RPTID 6152 > * Report ID 
+                      < L[1] Lb 
+                                   < I2 V 14 > * Variable data 
+                      > 
+            > 
+     > 
+ >
+.
+SC_E6152_E_6152_13_reply: S6F12 
+< B[1] 0 >
+.
+SC_E4005_E_4005_13: S6F11 W 
+< L[3] L3 
+     < U4 DATAID 4005 > * Data ID 
+     < U4 CEID 4005 > * Collection event ID 
+     < L[1] eventreports 
+            < L[2] EventReport 
+                      < U4 RPTID 4005 > * Report ID 
+                      < L[6] Lb 
+                                   < B[1] V 1 > * Variable data 
+                                   < I2 V 1 > * Variable data 
+                                   < I2 V 14 > * Variable data 
+                                   < B[1] V 1 > * Variable data 
+                                   < I2 V 1 > * Variable data 
+                                   < I2 V 13 > * Variable data 
+                      > 
+            > 
+     > 
+ >
+.
+SC_E4005_E_4005_13_reply: S6F12 
+< B[1] 0 >
+.
+SC_E4006_E_4006_12: S6F11 W 
+< L[3] L3 
+     < U4 DATAID 4006 > * Data ID 
+     < U4 CEID 4006 > * Collection event ID 
+     < L[1] eventreports 
+            < L[2] EventReport 
+                      < U4 RPTID 4006 > * Report ID 
+                      < L[6] Lb 
+                                   < B[1] V 1 > * Variable data 
+                                   < I2 V 1 > * Variable data 
+                                   < I2 V 14 > * Variable data 
+                                   < B[1] V 0 > * Variable data 
+                                   < I2 V 1 > * Variable data 
+                                   < I2 V 13 > * Variable data 
+                      > 
+            > 
+     > 
+ >
+.
+SC_E4006_E_4006_12_reply: S6F12 
+< B[1] 0 >
+.
+SC_E6151_E_6151_12: S6F11 W 
+< L[3] L3 
+     < U4 DATAID 6151 > * Data ID 
+     < U4 CEID 6151 > * Collection event ID 
+     < L[1] eventreports 
+            < L[2] EventReport 
+                      < U4 RPTID 6151 > * Report ID 
+                      < L[1] Lb 
+                                   < I2 V 15 > * Variable data 
+                      > 
+            > 
+     > 
+ >
+.
+SC_E6151_E_6151_12_reply: S6F12 
+< B[1] 0 >
+.
+SC_E4005_E_4005_14: S6F11 W 
+< L[3] L3 
+     < U4 DATAID 4005 > * Data ID 
+     < U4 CEID 4005 > * Collection event ID 
+     < L[1] eventreports 
+            < L[2] EventReport 
+                      < U4 RPTID 4005 > * Report ID 
+                      < L[6] Lb 
+                                   < B[1] V 1 > * Variable data 
+                                   < I2 V 1 > * Variable data 
+                                   < I2 V 14 > * Variable data 
+                                   < B[1] V 1 > * Variable data 
+                                   < I2 V 0 > * Variable data 
+                                   < I2 V 15 > * Variable data 
+                      > 
+            > 
+     > 
+ >
+.
+SC_E4005_E_4005_14_reply: S6F12 
+< B[1] 0 >
+.
+SC_E6152_E_6152_14: S6F11 W 
+< L[3] L3 
+     < U4 DATAID 6152 > * Data ID 
+     < U4 CEID 6152 > * Collection event ID 
+     < L[1] eventreports 
+            < L[2] EventReport 
+                      < U4 RPTID 6152 > * Report ID 
+                      < L[1] Lb 
+                                   < I2 V 15 > * Variable data 
+                      > 
+            > 
+     > 
+ >
+.
+SC_E6152_E_6152_14_reply: S6F12 
+< B[1] 0 >
+.
