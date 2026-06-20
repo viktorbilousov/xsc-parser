@@ -5,7 +5,7 @@ import io.kotest.matchers.shouldBe
 import org.junit.jupiter.api.Test
 import org.vib.logs.model.DataSource
 import org.vib.sml.SmlType
-import org.vib.sml.reader.SmlParser
+import org.vib.parser.sml.reader.SmlParser
 
 class ParseRcmdTest {
 
@@ -41,8 +41,8 @@ class ParseRcmdTest {
 
     @Test
     fun `should parse rcmd`() {
-        val obj = SmlParser.Companion.instance.parseNext(DataSource.Companion.of(rcmd))!!.asList.toMutableRecursive()
-        val rcmd = RemoteCommand.Companion.of(obj.asList)
+        val obj = SmlParser.Companion.instance.parseNext(DataSource.Companion.of(rcmd))!!.asSmlList.toMutableRecursive()
+        val rcmd = RemoteCommand.Companion.of(obj.asSmlList)
         println(rcmd)
 
         rcmd.rcmdName shouldBe "LoadLP"

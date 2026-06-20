@@ -1,6 +1,5 @@
 package com.systema.kotlin.xsc.writer.impl.extractor
 
-import org.vib.sml.SmlProperty
 import org.vib.sml.transaction.ISmlTransaction
 import org.vib.sml.transaction.SxFx
 import org.vib.toolbox.ignoreException
@@ -19,7 +18,7 @@ open class XscBasedDetailsTextExtractor(protected val xscData: EqsXscData): Defa
 
     private val events = xscData.collectionEventDefinitions
     private val rcmd = xscData.remoteCommands
-    private val extendedCommand = xscData.sections.filter { it.key.sxfx == SxFx(2,41,true) }.map { it.value }
+    private val extendedCommand = xscData._sections.filter { it.key.sxfx == SxFx(2,41,true) }.map { it.value }
     private val logger = logger(this)
 
 
@@ -80,7 +79,7 @@ open class XscBasedDetailsTextExtractor(protected val xscData: EqsXscData): Defa
             S6F11W, S6F11 -> {
                 val event : CollectionEvent
                 try {
-                    event = CollectionEvent.of(content.asList);
+                    event = CollectionEvent.of(content.asSmlList);
                 }catch (e: Exception){
                     logger.warn("Cannot Parse Collection Event", e)
                     return mapOf()
@@ -89,7 +88,7 @@ open class XscBasedDetailsTextExtractor(protected val xscData: EqsXscData): Defa
                 extractFromEvent(event.ceid.id, event, definition, transaction )
             }
             S2F41W -> {
-                val cmd = ignoreException { RemoteCommand.of(content.asList) } ?: return mapOf()
+                val cmd = ignoreException { RemoteCommand.of(content.asSmlList) } ?: return mapOf()
                 val definition = rcmd.firstOrNull { cmd.rcmdName == it.rcmdName }
                 extractForRemoteCommand(cmd, definition, transaction)
             }

@@ -3,11 +3,10 @@ package com.systema.kotlin.xsc.parser
 import com.systema.kotlin.xsc.data.XscData
 import com.systema.kotlin.xsc.data.XscTransaction
 import org.vib.logs.model.DataSource
-import org.vib.logs.reader.FStreamReader
+import org.vib.logs.model.Input
 import org.vib.logs.reader.StreamReader
-import org.vib.logs.utils.StreamReaderCoroutinesUtils
-import org.vib.sml.stream.ISmlDeserializer
-import org.vib.sml.transaction.ISmlTransaction
+import org.vib.logs.utils.StreamReaderUtils
+import org.vib.parser.sml.stream.ISmlDeserializer
 import org.vib.toolbox.IParser
 import java.io.File
 import java.io.InputStream
@@ -51,14 +50,14 @@ class XSCReader(smlParser: ISmlDeserializer = ISmlDeserializer.default) : IParse
 
     fun read(input: InputStream) = readString(input.bufferedReader().readText())
     fun read(input: Reader): XscData {
-        val transactions = StreamReaderCoroutinesUtils.readAll(StreamReaderCoroutinesUtils.Input(fileReader, DataSource.of(input)))
+        val transactions = StreamReaderUtils.readAll(Input(fileReader, DataSource.of(input)))
         return XscData.from(transactions.associate { it.header to it.content })
     }
     fun read(file: File) = readString(file.readText())
 
     fun readString(xsc: String) : XscData {
         val text = xsc.lines().filterNot { it.trimStart().startsWith("//") }.joinToString("\n")
-        val transactions = StreamReaderCoroutinesUtils.readAll(StreamReaderCoroutinesUtils.Input(fileReader, DataSource.of(text)))
+        val transactions = StreamReaderUtils.readAll(Input(fileReader, DataSource.of(text)))
        return XscData.from(transactions.associate { it.header to it.content })
     }
 

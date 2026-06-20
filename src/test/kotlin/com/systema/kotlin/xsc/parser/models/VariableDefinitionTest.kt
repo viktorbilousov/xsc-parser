@@ -3,7 +3,7 @@ package com.systema.kotlin.xsc.parser.models
 import com.systema.kotlin.xsc.model.sml.VariableDefinition
 import org.junit.jupiter.api.Test
 import org.vib.logs.model.DataSource
-import org.vib.sml.reader.SmlParser
+import org.vib.parser.sml.reader.SmlParser
 
 class VariableDefinitionTest {
     val example = " < V ECID { VfeiName=\"TIME_FORMAT\" } '4010' > * U2; 0: 12Byte YYMMDDHHmmss 1: 16Byte YYYYMMDDHHmmsscc"

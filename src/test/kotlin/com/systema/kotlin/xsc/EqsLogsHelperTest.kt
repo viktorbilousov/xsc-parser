@@ -4,13 +4,10 @@ import org.vib.sml.ISmlElement
 import org.vib.toolbox.TSUtil
 import org.vib.toolbox.getFiles
 import org.vib.toolbox.ignoreException
-import com.systema.kotlin.xsc.EqsLogsHelper
-import com.systema.kotlin.xsc.data.EqsXscUtils
 import com.systema.kotlin.xsc.jtester.JTesterScenarioSml
 import com.systema.kotlin.xsc.jtester.JTesterTools
 import com.systema.kotlin.xsc.parser.eqs.EqsParser
 import com.systema.kotlin.xsc.parser.XSCReader
-import com.systema.kotlin.xsc.parser.jtester.JTesterSmlParser
 import com.systema.kotlin.xsc.parser.jtester.jtesterFileReader
 import com.systema.kotlin.xsc.writer.impl.extractor.XscBasedDetailsTextExtractor
 import com.systema.kotlin.xsc.writer.impl.filters.RecordFiltersCollection
@@ -18,7 +15,7 @@ import com.systema.kotlin.xsc.writer.impl.filters.transactions
 import io.kotest.matchers.comparables.shouldBeGreaterThan
 import io.kotest.matchers.shouldBe
 import org.junit.jupiter.api.Test
-import org.vib.sml.reader.SmlParser
+import org.vib.parser.sml.reader.SmlParser
 import java.io.File
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
@@ -134,7 +131,7 @@ class EqsLogsHelperTest {
 
         // validate
         val newJtesterXsc = JTesterTools.jtesterFileReader.read(newJtesterFile)
-        val scenario = newJtesterXsc["SCENARIOS"]!!.asMutableList.getAsList(0)
+        val scenario = newJtesterXsc["SCENARIOS"]!!.asSmlList.getAsList(0)
 
         /**
          *              < A '#42' 'wait' '50' '' ''  '' >

@@ -1,5 +1,6 @@
 package com.systema.kotlin.xsc
 
+import com.systema.kotlin.xsc.data.asEqsXscData
 import org.vib.toolbox.getFiles
 import com.systema.kotlin.xsc.parser.jtester.JTesterSmlParser
 import com.systema.kotlin.xsc.parser.XSCReader
@@ -11,8 +12,7 @@ import org.junit.jupiter.params.ParameterizedTest
 import org.junit.jupiter.params.provider.Arguments
 import org.junit.jupiter.params.provider.MethodSource
 import org.vib.logs.model.DataSource
-import org.vib.logs.pipeline.context.PipelineExecutionContext
-import org.vib.logs.utils.SimpleStreamDeserializerReader
+import org.vib.logs.reader.impl.SimpleStreamDeserializerReader
 import java.io.File
 import java.util.stream.Stream
 
@@ -195,7 +195,7 @@ COLLECTIONEVENT_VARIABLES:
         val instance = JTesterSmlParser()
         val res = SimpleStreamDeserializerReader(instance).parseNext(DataSource.of(jtesterExample))!!
         println(res.toString())
-        res.asList.asList.size shouldBe 24
+        res.asSmlList.toList().size shouldBe 24
     }
 
 
@@ -221,8 +221,8 @@ COLLECTIONEVENT_VARIABLES:
     @MethodSource("getJtesterXscFiles")
     fun shouldReadXcsJtesterAndDoesNotThrowException(name: String, file: File){
         val data = XSCReader().read(file)
-        println(data.sections)
-        data.sections.size shouldBeGreaterThan  1
+        println(data._sections)
+        data._sections.size shouldBeGreaterThan  1
         println(data.toString())
     }
 

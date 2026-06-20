@@ -3,8 +3,9 @@ package com.systema.kotlin.xsc.parser
 import org.vib.sml.ISmlElement
 import org.vib.sml.transaction.SxFx
 import com.systema.kotlin.xsc.data.XscTransaction
-import org.vib.sml.stream.ATransactionStreamDeserializer
-import org.vib.sml.stream.ISmlDeserializer
+import org.vib.parser.sml.stream.ATransactionStreamDeserializer
+import org.vib.parser.sml.stream.ISmlDeserializer
+
 
 class XscTransactionParser(parser: ISmlDeserializer = ISmlDeserializer.default) : ATransactionStreamDeserializer<XscTransaction<ISmlElement>>(parser) {
 
@@ -42,6 +43,6 @@ class XscTransactionParser(parser: ISmlDeserializer = ISmlDeserializer.default) 
         val comment = header.substringAfter("*", "").trim()
         val sxfx = SxFx.Companion.from(sxfxSrt)
 
-        return XscTransaction(sxfx, name, comment, element.toMutable())
+        return XscTransaction(sxfx, name, comment, element)
     }
 }

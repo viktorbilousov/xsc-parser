@@ -47,7 +47,7 @@ open class DefaultDetailsTextExtractor(): FieldExtractor<ISmlTransaction<*>> {
             S6F11W, S6F11 -> {
                 val event : CollectionEvent
                 try {
-                    event = CollectionEvent.of(content.asList);
+                    event = CollectionEvent.of(content.asSmlList);
                 }catch (e: Exception){
                     logger.warn("Cannot Parse Collection Event", e)
                     return mapOf()
@@ -55,7 +55,7 @@ open class DefaultDetailsTextExtractor(): FieldExtractor<ISmlTransaction<*>> {
                 extractFromEvent(event.ceid.id, event, transaction )
             }
             S2F41W -> {
-                val cmd = ignoreException { RemoteCommand.of(content.asList) } ?: return mapOf()
+                val cmd = ignoreException { RemoteCommand.of(content.asSmlList) } ?: return mapOf()
 
                 extractForRemoteCommand( cmd, transaction)
             }

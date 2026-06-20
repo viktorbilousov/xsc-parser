@@ -5,7 +5,7 @@ import com.systema.kotlin.xsc.tools.XSCProperties
 import io.kotest.matchers.shouldBe
 import org.junit.jupiter.api.Test
 import org.vib.logs.model.DataSource
-import org.vib.sml.reader.SmlParser
+import org.vib.parser.sml.reader.SmlParser
 
 class ParseCollectionEventTest {
 

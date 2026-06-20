@@ -1,13 +1,19 @@
 plugins {
     kotlin("jvm") version "2.2.21"
     `java-library`
+    `maven-publish`
 }
 
 group = "com.systema.kotlin"
 version = "1.0.3-SNAPSHOT"
 
-apply(plugin = "configure-nexus-publication")  // publish to the systema maven repository
-
+publishing {
+    publications {
+        create<MavenPublication>("maven") {
+            from(components["java"])
+        }
+    }
+}
 repositories {
     mavenCentral()
     mavenLocal()
@@ -17,9 +23,9 @@ repositories {
 dependencies {
     implementation("org.vib:logs-processing:1.3.0-SNAPSHOT")
     implementation("org.vib:sml-parser:1.2.0-SNAPSHOT")
-    implementation("org.vib:sml:1.1.2-SNAPSHOT")
-    implementation("com.systema.kotlin:xsc:1.2.2-SNAPSHOT")
-    implementation("org.vib:toolbox:1.3-SNAPSHOT")
+    implementation("org.vib:sml:2.0.0-SNAPSHOT")
+    implementation("com.systema.kotlin:xsc:1.3.0-SNAPSHOT")
+    implementation("org.vib:toolbox:1.4-SNAPSHOT")
 
 
     implementation("org.slf4j:slf4j-api:2.0.13")
@@ -34,6 +40,7 @@ dependencies {
     testImplementation("org.junit.jupiter:junit-jupiter-params:5.10.1")
     testImplementation("org.apache.logging.log4j:log4j-core:2.23.1")
     testImplementation("org.apache.logging.log4j:log4j-slf4j2-impl:2.23.1")
+    implementation(kotlin("stdlib-jdk8"))
 }
 
 tasks.test {

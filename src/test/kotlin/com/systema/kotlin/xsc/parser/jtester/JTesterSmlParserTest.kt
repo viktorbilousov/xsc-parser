@@ -23,7 +23,7 @@ class JTesterSmlParserTest {
         val cnt = lines.subList(lineFrom, linesTo).count { it.contains("<L") } - 1
 
 
-       jtesterXsc["SCENARIOS"]!!.asMutableList.size shouldBe cnt
+       jtesterXsc["SCENARIOS"]!!.asSmlList.size shouldBe cnt
 
     }
 
@@ -48,7 +48,7 @@ class JTesterSmlParserTest {
         // validate
         val jtesterXsc = JTesterTools.jtesterFileReader.readString(scenarious)
 
-        val scenario = jtesterXsc["SCENARIOS"]!!.asMutableList.getAsList(0)
+        val scenario = jtesterXsc["SCENARIOS"]!!.asSmlList.getAsList(0)
 
         /**
          *              < A '#42' 'wait' '50' '' ''  '' >
@@ -92,7 +92,7 @@ class JTesterSmlParserTest {
         // validate
         val jtesterXsc = JTesterTools.jtesterFileReader.readString(scenarious)
 
-        val scenario = jtesterXsc["SCENARIOS"]!!.asMutableList
+        val scenario = jtesterXsc["SCENARIOS"]!!.asSmlList
 
         /**
          *              < A '#42' 'wait' '50' '' ''  '' >

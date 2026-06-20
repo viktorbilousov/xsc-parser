@@ -3,7 +3,7 @@ package com.systema.kotlin.xsc.parser.eqs
 import org.vib.sml.transaction.IDefaultSmlTransaction
 import org.vib.logs.reader.IStreamReader
 import org.vib.logs.reader.StreamReader
-import org.vib.sml.stream.RegexTransactionDeserializer
+import org.vib.parser.sml.stream.RegexTransactionDeserializer
 
 object EqsParser {
 

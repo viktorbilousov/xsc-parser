@@ -16,7 +16,7 @@ open class EventsFilter(private val allowedCeids: List<Ceid>? = null,
 
     override fun filter(transaction: ISmlTransaction<*>): Boolean {
         if(transaction.sxfx != S6F11W) return !eventsOnly
-        val collectionEvent = ignoreException {  CollectionEvent.of(transaction.content.asList) }
+        val collectionEvent = ignoreException {  CollectionEvent.of(transaction.content.asSmlList) }
         if(collectionEvent == null){
             logger.warning("Cannot parse transaction to event $transaction")
             return false

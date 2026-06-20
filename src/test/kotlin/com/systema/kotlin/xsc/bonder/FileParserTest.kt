@@ -3,18 +3,16 @@ package com.systema.kotlin.xsc.bonder
 
 import org.vib.sml.transaction.IDefaultSmlTransaction
 import org.vib.toolbox.IParser
-import org.vib.toolbox.StringStreamReader
 import org.vib.toolbox.getFiles
 import io.kotest.matchers.shouldNotBe
-import org.junit.jupiter.api.Test
 import org.vib.logs.model.DataSource
+import org.vib.logs.model.Input
 import org.vib.logs.reader.StreamReader
-import org.vib.logs.utils.StreamReaderCoroutinesUtils
-import org.vib.sml.stream.RegexTransactionDeserializer
+import org.vib.logs.utils.StreamReaderUtils
+import org.vib.parser.sml.stream.RegexTransactionDeserializer
 import java.io.InputStream
 import java.io.Reader
 import kotlin.time.ExperimentalTime
-import kotlin.time.measureTime
 import kotlin.time.measureTimedValue
 
 class FileParserTest {
@@ -70,7 +68,7 @@ class FileParserTest {
         }
         val file = getFiles("src\\test\\resources\\EVGBonderHost_3-08-2023.log").map { DataSource.of(it) }
 
-        val value =  measureTimedValue { StreamReaderCoroutinesUtils.readAllToMap(StreamReaderCoroutinesUtils.Input(fileParser, file))}
+        val value =  measureTimedValue { StreamReaderUtils.readAllToMap(Input(fileParser, file))}
         println(value.duration)
         println(value.value.entries.sumOf { it.value.size })
         value.value.entries.sumOf { it.value.size } shouldNotBe 0

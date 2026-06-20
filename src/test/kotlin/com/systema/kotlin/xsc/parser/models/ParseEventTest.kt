@@ -2,9 +2,9 @@ package com.systema.kotlin.xsc.parser.models
 
 import org.junit.jupiter.api.Test
 import org.vib.logs.model.DataSource
-import org.vib.logs.utils.SimpleStreamDeserializerReader
-import org.vib.sml.reader.SmlParser
-import org.vib.sml.stream.RegexTransactionDeserializer
+import org.vib.logs.reader.impl.SimpleStreamDeserializerReader
+import org.vib.parser.sml.reader.SmlParser
+import org.vib.parser.sml.stream.RegexTransactionDeserializer
 
 class ParseEventTest {
 

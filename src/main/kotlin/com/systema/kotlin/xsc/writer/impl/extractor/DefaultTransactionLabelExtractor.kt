@@ -19,14 +19,14 @@ open class DefaultTransactionLabelExtractor : SingleFieldExtractor(TransactionJo
     override fun extractField(transaction: ISmlTransaction<*>): String? {
          return when (transaction.sxfx) {
              SxFx(6,11, true) -> {
-                 val content = (transaction.content as? CollectionEvent) ?: CollectionEvent.of(transaction.content.asList)
+                 val content = (transaction.content as? CollectionEvent) ?: CollectionEvent.of(transaction.content.asSmlList)
                  val ceid = content.ceid
                  "[$ceid]"
              }
              SxFx(2,41, true) -> {
                  val content = transaction.content
                  try {
-                     val rcmd = content.transformIfNotInstanceOf { RemoteCommand.of(it.asList) }
+                     val rcmd = content.transformIfNotInstanceOf { RemoteCommand.of(it.asSmlList) }
                      "[RCMD: " + (rcmd.rdmdVfeiName ?: rcmd.rcmdName) + "]"
                  }catch (e: Exception){
                      throw IllegalStateException("Cannot parse rcmd to RemoteCommand: $transaction", e)
