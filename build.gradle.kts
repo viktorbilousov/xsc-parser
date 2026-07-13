@@ -38,7 +38,7 @@ dependencies {
     testImplementation("io.kotest:kotest-property-jvm:5.8.0")
     testImplementation("org.junit.jupiter:junit-jupiter:5.10.1")
     testImplementation("org.junit.jupiter:junit-jupiter-params:5.10.1")
-    testImplementation("org.apache.logging.log4j:log4j-core:2.23.1")
+    testImplementation("org.apache.logging.log4j:log4j-core:2.25.4")
     testImplementation("org.apache.logging.log4j:log4j-slf4j2-impl:2.23.1")
     implementation(kotlin("stdlib-jdk8"))
 }

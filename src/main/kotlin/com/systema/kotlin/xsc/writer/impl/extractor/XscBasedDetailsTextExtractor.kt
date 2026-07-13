@@ -5,40 +5,40 @@ import org.vib.sml.transaction.SxFx
 import org.vib.toolbox.ignoreException
 import org.vib.toolbox.logger
 import com.systema.kotlin.xsc.data.EqsXscData
-import com.systema.kotlin.xsc.model.sml.CollectionEvent
-import com.systema.kotlin.xsc.model.sml.CollectionEventDefinition
-import com.systema.kotlin.xsc.model.sml.RemoteCommand
+import com.systema.kotlin.xsc.model.sml.CollectionEventDefinitionSml
+import com.systema.kotlin.xsc.model.sml.RemoteCommandDefinitionSml
 import com.systema.kotlin.xsc.parser.helpers.SmlUtils
-import com.systema.kotlin.xsc.tools.S2F41W
-import com.systema.kotlin.xsc.tools.S6F11W
 import com.systema.kotlin.xsc.tools.XSCProperties
+import com.systema.kotlin.xsc.tools.vfieName
 import com.systema.kotlin.xsc.writer.TransactionJoinerBuilder
+import org.vib.secs.datastructure.models.CollectionEventDefinition
+import org.vib.secs.sxfx.S2F41RemoteCommandSml
+import org.vib.secs.sxfx.S6F11EventReportSml
+import org.vib.secs.tools.*
 
 open class XscBasedDetailsTextExtractor(protected val xscData: EqsXscData): DefaultDetailsTextExtractor() {
 
     private val events = xscData.collectionEventDefinitions
     private val rcmd = xscData.remoteCommands
-    private val extendedCommand = xscData._sections.filter { it.key.sxfx == SxFx(2,41,true) }.map { it.value }
+    private val extendedCommand = xscData.sections.filter { it.key.sxfx == SxFx(2,41,true) }.map { it.value }
     private val logger = logger(this)
 
 
     protected open fun extractFromEvent(
         ceid: Long,
-        collectionEvent: CollectionEvent,
-        collectionEventDefinition: CollectionEventDefinition?,
+        collectionEvent: S6F11EventReportSml,
+        collectionEventDefinition: CollectionEventDefinitionSml?,
         transaction: ISmlTransaction<*> ): Map<String, String?>{
 
         val map = super.extractFromEvent(ceid, collectionEvent, transaction).toMutableMap()
         if(collectionEventDefinition == null) return map;
 
-        map[TransactionJoinerBuilder.COLUMN_NAME] = collectionEventDefinition.vfeiName ?: collectionEventDefinition.name
+        map[TransactionJoinerBuilder.COLUMN_NAME] = collectionEventDefinition.vfieName ?: collectionEventDefinition.name
 
 
-        val replaceItems = collectionEventDefinition.getProperty(XSCProperties.ReplaceItems)
-        if(replaceItems != null) {
-            val params = SmlUtils.parseReplaceItems(replaceItems).mapValues { it.value.toString() }
-            map.putAll(params.mapValues { formatAdditionalEventParameter(it.key, it.value) })
-        }
+        val replaceItems = collectionEventDefinition.getProperty(XSCProperties.ReplaceItems) ?: mapOf()
+        map.putAll(replaceItems.mapValues { formatAdditionalEventParameter(it.key, it.value.toString()) })
+
 
         val additionalInformtaion = ignoreException(handle = {e-> logger.error("Cannot extract attitional information from event ", e)})
                 { extractAdditionalInformationFromEvent(ceid, collectionEvent, collectionEventDefinition, transaction) } ?: mapOf()
@@ -54,17 +54,17 @@ open class XscBasedDetailsTextExtractor(protected val xscData: EqsXscData): Defa
 
 
     protected open fun extractAdditionalInformationFromEvent( ceid: Long,
-                                                         collectionEvent: CollectionEvent,
-                                                         collectionEventDefinition: CollectionEventDefinition?,
+                                                         collectionEvent: S6F11EventReportSml,
+                                                         collectionEventDefinition: CollectionEventDefinitionSml?,
                                                          transaction: ISmlTransaction<*> ): Map<String, String?>{
         return super.extractAdditionalInformationFromEvent(ceid, collectionEvent, transaction)
     }
 
-    protected open fun extractForRemoteCommand(rcmd: RemoteCommand, remoteCommandDefinition: RemoteCommand?, transaction: ISmlTransaction<*> ): Map<String, String?> {
+    protected open fun extractForRemoteCommand(rcmd: S2F41RemoteCommandSml, remoteCommandDefinition: RemoteCommandDefinitionSml?, transaction: ISmlTransaction<*> ): Map<String, String?> {
 
         val name = remoteCommandDefinition
-            ?.let { it.rdmdVfeiName ?: it.rcmdName }
-            ?: rcmd.rdmdVfeiName ?: rcmd.rcmdName
+            ?.let { it.vfieName ?: it.rcmdName }
+            ?: rcmd.vfieName ?: rcmd.rcmdName
 
         return mapOf(
             TransactionJoinerBuilder.COLUMN_NAME to name
@@ -77,9 +77,9 @@ open class XscBasedDetailsTextExtractor(protected val xscData: EqsXscData): Defa
         val S6F11 = SxFx(6,11)
         return when(transaction.sxfx){
             S6F11W, S6F11 -> {
-                val event : CollectionEvent
+                val event : S6F11EventReportSml
                 try {
-                    event = CollectionEvent.of(content.asSmlList);
+                    event = S6F11EventReportSml.of(content.asSmlList);
                 }catch (e: Exception){
                     logger.warn("Cannot Parse Collection Event", e)
                     return mapOf()
@@ -88,7 +88,7 @@ open class XscBasedDetailsTextExtractor(protected val xscData: EqsXscData): Defa
                 extractFromEvent(event.ceid.id, event, definition, transaction )
             }
             S2F41W -> {
-                val cmd = ignoreException { RemoteCommand.of(content.asSmlList) } ?: return mapOf()
+                val cmd = ignoreException { S2F41RemoteCommandSml.of(content.asSmlList) } ?: return mapOf()
                 val definition = rcmd.firstOrNull { cmd.rcmdName == it.rcmdName }
                 extractForRemoteCommand(cmd, definition, transaction)
             }
