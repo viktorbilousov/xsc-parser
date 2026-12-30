@@ -154,10 +154,9 @@ To refresh sibling artifacts from the workspace root, use the helper scripts `pu
 - Logging in tests: Log4j2 (`log4j-core` `2.25.4`, `log4j-slf4j2-impl` `2.23.1`).
 - Active tests:
   - `XSCReaderTest` (typed reading of `COLLECTIONEVENT_VARIABLES`, parameterized reading of the sample `.xsc` files).
+  - `XSCReaderOverloadTest` (input ownership, line endings, and empty JTester fixture).
   - `parser/models/*` (`CollectionEventDefinition`, `RemoteCommand`, `VariableDefinition`, event transactions).
-  - `parser/jtester/JTesterSmlParserTest`.
-  - `bonder/FileParserTest`.
+  - `parser/jtester/JTesterSmlParserTest` (uses a custom deserializer for `$`-prefixed names).
 - Fully commented-out test files: `EqsLogsHelperTest`, `LogWriterTest`, `ScenarioBuilderTest`.
-- Some active tests, such as `XSCReaderTest` and `JTesterSmlParserTest`, still reference `JTesterSmlParser` and `JTesterTools.jtesterFileReader`, which are commented out in `src/main`. They may not compile until those references are restored or removed.
-- Tests read their input with relative paths such as `src/test/resources/jtester/jtester-850lt.xsc`, so run them from the module directory.
+- Active fixture tests load their inputs from the classpath.
 - Test resources are real-world samples: `.xsc` configurations (`src/test/resources/xsc`, `jtester`), EQS logs (`eqs`), and scenario/event files (`scenario`, `out-scenario`).
