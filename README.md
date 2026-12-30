@@ -10,14 +10,14 @@ Kotlin/JVM library that **parses XSC files and EQS equipment logs** into the XSC
 
 | Item      | Value                                          |
 |-----------|------------------------------------------------|
-| Group     | `com.systema.kotlin`                           |
+| Group     | `org.vib`                                     |
 | Artifact  | `xsc-parser`                                   |
-| Version   | `1.0.3-SNAPSHOT` (from `build.gradle.kts`)     |
+| Version   | `1.0.4-SNAPSHOT` (from `build.gradle.kts`)     |
 | Root name | `xsc-parser` (`settings.gradle.kts`)           |
 
 ```kotlin
 dependencies {
-    implementation("com.systema.kotlin:xsc-parser:1.0.3-SNAPSHOT")
+    implementation("org.vib:xsc-parser:1.0.4-SNAPSHOT")
 }
 ```
 
@@ -29,7 +29,7 @@ The module publishes a `maven` publication (`from(components["java"])`) with jav
 |---------------|-------------------------------------------------------------------------------|
 | JDK toolchain | 11 (`kotlin { jvmToolchain(11) }`)                                            |
 | Kotlin plugin | `2.3.20` (`kotlin("jvm")`)                                                    |
-| Gradle        | `8.14.5` (wrapper, `validateDistributionUrl=true`)                            |
+| Gradle        | `8.14.9` (wrapper, `validateDistributionUrl=true`)                            |
 
 Dependencies (`build.gradle.kts`, all `implementation`):
 
@@ -39,7 +39,7 @@ Dependencies (`build.gradle.kts`, all `implementation`):
 | `org.vib:sml-parser`                      | `1.3.0-SNAPSHOT` |
 | `org.vib:sml`                             | `2.0.0-SNAPSHOT` |
 | `org.vib:toolbox`                         | `1.4-SNAPSHOT`   |
-| `com.systema.kotlin:xsc`                  | `1.3.1-SNAPSHOT` |
+| `org.vib:xsc`                             | `1.3.2-SNAPSHOT` |
 | `org.slf4j:slf4j-api`                     | `2.0.13`         |
 | `com.google.code.gson:gson`               | `2.10.1`         |
 | `kotlin("stdlib-jdk8")`                   | Kotlin plugin version |
@@ -58,7 +58,7 @@ Repositories: `mavenCentral()`, `mavenLocal()` and `gradlePluginPortal()`. The S
 
 Build order when publishing everything: `toolbox`, `sml`, `logs-processing`, `sml-parser`, `xsc`, then `xsc-parser`.
 
-**Version and coordinates caveat:** `xsc-parser` asks for `com.systema.kotlin:xsc:1.3.1-SNAPSHOT`, but the `xsc` module in this workspace declares version `1.2.1-SNAPSHOT`. The `xsc` module also depends on `com.systema.kotlin:sml` and `com.systema.kotlin:toolbox`, while this module uses `org.vib:sml` and `org.vib:toolbox`. Check which versions are in `mavenLocal()` or Nexus before building.
+The package namespace is `org.vib.xsc`. Existing consumers of earlier versions must update their dependencies and imports; this is a source and binary incompatible change.
 
 ## Project structure
 
@@ -67,14 +67,14 @@ xsc-parser
 ├── build.gradle.kts            # kotlin("jvm") 2.3.20, java-library, maven-publish, JDK 11
 ├── gradle.properties           # kotlin.code.style, nexus_repository_url
 └── src
-    ├── main/kotlin/com/systema/kotlin/xsc/parser
+    ├── main/kotlin/org/vib/xsc/parser
     │   ├── XSCReader.kt              # reads XSC text/file/stream into XscData
     │   ├── XscTransactionParser.kt   # parses one "NAME: SxFx * comment" section with its SML body
     │   ├── eqs/EqsParser.kt          # regex transaction parsers + stream reader for EQS logs
     │   ├── helpers/SmlUtils.kt       # ReplaceItems parser, transaction time setter
     │   └── jtester/                  # JTesterSmlParser.kt, JTesterTools.kt - currently fully commented out
     └── test
-        ├── kotlin/com/systema/kotlin/xsc/...    # XSCReaderTest, parser/models/*, parser/jtester/*, ...
+        ├── kotlin/org/vib/xsc/...    # XSCReaderTest, parser/models/*, parser/jtester/*, ...
         └── resources/                           # sample .xsc files, EQS logs, scenario files
 ```
 
@@ -143,7 +143,7 @@ Run the commands from the `xsc-parser` directory (use `./gradlew` outside Window
 ```bat
 gradlew.bat build                  REM compile + test + javadoc/sources jars
 gradlew.bat test                   REM tests only
-gradlew.bat publishToMavenLocal    REM install 1.0.3-SNAPSHOT (jar, sources, javadoc) into ~/.m2
+gradlew.bat publishToMavenLocal    REM install 1.0.4-SNAPSHOT (jar, sources, javadoc) into ~/.m2
 ```
 
 To refresh sibling artifacts from the workspace root, use the helper scripts `publishToMavenLocal.bat` or `buildJars.bat` (they run each module's own wrapper in dependency order).

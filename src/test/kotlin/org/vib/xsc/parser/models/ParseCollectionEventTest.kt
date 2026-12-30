@@ -1,0 +1,27 @@
+package org.vib.xsc.parser.models
+
+import org.vib.xsc.model.sml.CollectionEventDefinition
+import io.kotest.matchers.shouldBe
+import org.junit.jupiter.api.Test
+import org.vib.logs.model.DataSource
+import org.vib.parser.sml.reader.SmlParser
+
+class ParseCollectionEventTest {
+
+    val event =  """<V CEID{VfeiName="COM_ENABLE" EventLevel8="COM_ENABLE"}  '-3'> * description""";
+
+    @Test
+    fun `should parse CollectionEventDefinition`() {
+        val obj = SmlParser.Companion.instance.parseNext(DataSource.Companion.of(event))!!.asObject
+        val ceid = CollectionEventDefinition(obj)
+
+        ceid.ceid.id shouldBe -3
+        ceid.vfeiName shouldBe "COM_ENABLE"
+        ceid.getProperty("EventLevel8") shouldBe "COM_ENABLE"
+        ceid.comment shouldBe "description"
+
+    }
+
+
+
+}

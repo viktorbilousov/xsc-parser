@@ -4,8 +4,8 @@ plugins {
     `maven-publish`
 }
 
-group = "com.systema.kotlin"
-version = "1.0.3-SNAPSHOT"
+group = "org.vib"
+version = "1.0.4-SNAPSHOT"
 
 publishing {
     publications {
@@ -24,7 +24,7 @@ dependencies {
     implementation("org.vib:logs-processing:1.3.1-SNAPSHOT")
     implementation("org.vib:sml-parser:1.3.0-SNAPSHOT")
     implementation("org.vib:sml:2.0.0-SNAPSHOT")
-    implementation("com.systema.kotlin:xsc:1.3.1-SNAPSHOT")
+    implementation("org.vib:xsc:1.3.2-SNAPSHOT")
     implementation("org.vib:toolbox:1.4-SNAPSHOT")
 
 
