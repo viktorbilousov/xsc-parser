@@ -88,12 +88,14 @@ xsc-parser
 |-----------------------------------------|---------------------------------------------------------------------------------|
 | `XSCReader.read(file)` (companion)      | Shortcut for `XSCReader().read(file)`.                                          |
 | `read(file: File)`, `readString(xsc: String)`, `read(input: InputStream)` | Read the whole text, drop lines that start with `//` and parse the sections.   |
-| `read(reader: Reader)`                  | Parses the reader as is, without removing `//` comment lines.                   |
-| `parse(String)`                         | Delegates to `readString`.                                                      |
+| `read(reader: Reader)`                  | Reads the whole text and drops lines that start with `//`.                      |
+| `parse(String)`, `parse(Reader)`, `parse(InputStream)` | Apply the same comment filtering and parsing.                   |
 
-`parse(Reader)` and `parse(InputStream)` keep only the lines that start with `//` before delegating (`filter`, not `filterNot`). For normal files, use `read(...)` or `readString(...)`.
+Supplied readers and streams remain open; the caller owns them.
 
-The reader is a strict `StreamReader` over `XscTransaction`. A section starts at the first line that looks like `NAME :` (see `XscTransactionParser.isHeaderStarted`). The result is `XscData.from(...)` built from the header-to-body pairs.
+The reader scans for lines that look like `NAME :` (see `XscTransactionParser.isHeaderStarted`) and parses each section as an `XscTransaction`. Invalid sections raise a parsing exception instead of being silently skipped. The result is `XscData.from(...)` built from the header-to-body pairs.
+
+The default SML deserializer rejects binary values such as `0x80` and numeric fields with `$`-prefixed names. Such sections now fail explicitly. A custom `ISmlDeserializer` can be supplied to `XSCReader` for formats that require additional syntax; the JTester fixture test demonstrates support for `$`-prefixed names.
 
 Usage from `XSCReaderTest`:
 

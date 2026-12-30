@@ -3,6 +3,7 @@ package com.systema.kotlin.xsc.parser.models
 import com.systema.kotlin.xsc.model.sml.RemoteCommand
 import io.kotest.matchers.shouldBe
 import org.junit.jupiter.api.Test
+import org.junit.jupiter.api.assertThrows
 import org.vib.logs.model.DataSource
 import org.vib.sml.SmlType
 import org.vib.parser.sml.reader.SmlParser
@@ -43,7 +44,6 @@ class ParseRcmdTest {
     fun `should parse rcmd`() {
         val obj = SmlParser.Companion.instance.parseNext(DataSource.Companion.of(rcmd))!!.asSmlList
         val rcmd = RemoteCommand.Companion.of(obj.asSmlList)
-        println(rcmd)
 
         rcmd.rcmdName shouldBe "LoadLP"
         rcmd.rdmdVfeiName shouldBe "LOAD_LP"
@@ -81,6 +81,23 @@ class ParseRcmdTest {
 
     }
 
+    @Test
+    fun `empty parameter list is parsed`() {
+        val list = SmlParser.instance.parseNext(DataSource.of(rcmdEmptyList))!!.asSmlList
+        list.size shouldBe 2
+        list.getAsList(1).size shouldBe 0
+        val command = RemoteCommand.of(list)
+        command.rcmdName shouldBe "LoadLP"
+        command.rdmdVfeiName shouldBe "LOAD_LP"
+        command.parameters.size shouldBe 0
+        command.remoteCommandLists.size shouldBe 0
+    }
 
+    @Test
+    fun `missing parameter list is rejected by remote command model`() {
+        val list = SmlParser.instance.parseNext(DataSource.of(rcmdEmptyList2))!!.asSmlList
+        list.size shouldBe 1
+        assertThrows<IndexOutOfBoundsException> { RemoteCommand.of(list) }
+    }
 
 }

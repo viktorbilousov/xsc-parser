@@ -13,7 +13,6 @@ class ParseCollectionEventTest {
     @Test
     fun `should parse CollectionEventDefinition`() {
         val obj = SmlParser.Companion.instance.parseNext(DataSource.Companion.of(event))!!.asObject
-        println(obj)
         val ceid = CollectionEventDefinition(obj)
 
         ceid.ceid.id shouldBe -3

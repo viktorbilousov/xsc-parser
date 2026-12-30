@@ -1,18 +1,15 @@
 package com.systema.kotlin.xsc
 
-import org.vib.toolbox.getFiles
 import com.systema.kotlin.xsc.parser.XSCReader
 import io.kotest.matchers.collections.shouldHaveSize
 import io.kotest.matchers.ints.shouldBeGreaterThan
 import io.kotest.matchers.shouldBe
-import org.junit.jupiter.api.Disabled
+import org.junit.jupiter.api.assertThrows
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.params.ParameterizedTest
 import org.junit.jupiter.params.provider.Arguments
 import org.junit.jupiter.params.provider.MethodSource
-import org.vib.logs.model.DataSource
-import org.vib.logs.reader.impl.SimpleStreamDeserializerReader
-import java.io.File
+import org.vib.parser.sml.exception.SmlParserException
 import java.util.stream.Stream
 
 class XSCReaderTest {
@@ -168,58 +165,41 @@ COLLECTIONEVENT_VARIABLES:
 ."""
 
     companion object{
-        private val jtesterFolder = "src/test/resources/jtester/*"
-        private val eqcFilesFolder ="src/test/resources/xsc/*"
-
-        @JvmStatic
-        fun getJtesterXscFiles() : Stream<Arguments> {
-            val files = getFiles(jtesterFolder);
-            return files.map {
-                Arguments.of(it.name, it)
-            }.stream()
-        }
-
-
         @JvmStatic
         fun getEqsXscFiles() : Stream<Arguments> {
-            val files = getFiles(eqcFilesFolder);
-            return files.filter { it.exists() && it.isFile }.map {
-                Arguments.of(it.name, it)
-            }.stream()
+            return Stream.of(
+                Arguments.of("eqs-disco-dfg8540.xsc", 33),
+                Arguments.of("eqs-lam-sp223.xsc", 29),
+                Arguments.of("eqs-plasmatherm-versaline.xsc", 28),
+                Arguments.of("eqs-scia-scan200.xsc", 29)
+            )
         }
     }
-
-    @Test
-    @Disabled("JTesterSmlParser is commented out in main (not ported to sml 2.x)")
-    fun shouldReadJtesterBlock(){
-    }
-
 
     @Test
     fun shouldRead_COLLECTIONEVENT_VARIABLES(){
         val data = XSCReader().readString(COLLECTIONEVENT_VARIABLES).asEqsXscData
-        println(data.collectionEventDefinitions)
         data.collectionEventDefinitions shouldHaveSize 104
     }
 
     @ParameterizedTest(name = "read xsc file `{0}`")
     @MethodSource("getEqsXscFiles")
-    fun shouldReadXscEqsAndDoesNotThrowException(name: String, file: File){
-        val data = XSCReader().read(file).asEqsXscData
-        println(data.collectionEventDefinitions)
+    fun shouldReadXscEqsAndDoesNotThrowException(name: String, expectedSections: Int){
+        val text = checkNotNull(javaClass.getResourceAsStream("/xsc/$name")).bufferedReader().use { it.readText() }
+        val parsed = XSCReader().parse(text)
+        parsed.sections.size shouldBe expectedSections
+        val data = parsed.asEqsXscData
         data.collectionEventDefinitions.size shouldBeGreaterThan  1
         data.reportsCollection.size shouldBeGreaterThan  1
-        println(data.toString())
     }
 
-
-    @ParameterizedTest(name = "read jtester file `{0}`")
-    @MethodSource("getJtesterXscFiles")
-    fun shouldReadXcsJtesterAndDoesNotThrowException(name: String, file: File){
-        val data = XSCReader().read(file)
-        println(data.sections)
-        data.sections.size shouldBeGreaterThan  1
-        println(data.toString())
+    @Test
+    fun `malformed binary 0x80 does not silently skip a section`() {
+        val text = checkNotNull(javaClass.getResourceAsStream("/xsc/disco-dfg.xsc")).bufferedReader().use { it.readText() }
+        val exception = assertThrows<SmlParserException> { XSCReader().parse(text) }
+        exception.message shouldBe "Cannot parse XSC section: EAS_ENABLE: S5F3 W * Enable all Alarms"
+        generateSequence<Throwable>(exception) { it.cause }
+            .filterIsInstance<NumberFormatException>().single().message shouldBe "For input string: \"0x80\""
     }
 
 }

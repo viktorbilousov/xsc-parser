@@ -1,3 +1,4 @@
+// Deactivated: this legacy deserializer has not been ported to the sml 2.x API.
 //package com.systema.kotlin.xsc.parser.jtester
 //
 //import com.systema.kotlin.xsc.jtester.JTesterScenarioSml
