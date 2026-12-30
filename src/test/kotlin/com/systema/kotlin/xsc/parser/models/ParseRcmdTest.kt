@@ -41,7 +41,7 @@ class ParseRcmdTest {
 
     @Test
     fun `should parse rcmd`() {
-        val obj = SmlParser.Companion.instance.parseNext(DataSource.Companion.of(rcmd))!!.asSmlList.toMutableRecursive()
+        val obj = SmlParser.Companion.instance.parseNext(DataSource.Companion.of(rcmd))!!.asSmlList
         val rcmd = RemoteCommand.Companion.of(obj.asSmlList)
         println(rcmd)
 

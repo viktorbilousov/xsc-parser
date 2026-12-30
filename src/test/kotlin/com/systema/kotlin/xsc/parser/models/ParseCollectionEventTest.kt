@@ -1,7 +1,6 @@
 package com.systema.kotlin.xsc.parser.models
 
 import com.systema.kotlin.xsc.model.sml.CollectionEventDefinition
-import com.systema.kotlin.xsc.tools.XSCProperties
 import io.kotest.matchers.shouldBe
 import org.junit.jupiter.api.Test
 import org.vib.logs.model.DataSource
@@ -19,7 +18,7 @@ class ParseCollectionEventTest {
 
         ceid.ceid.id shouldBe -3
         ceid.vfeiName shouldBe "COM_ENABLE"
-        ceid.getProperty(XSCProperties.EventLevel8) shouldBe "COM_ENABLE"
+        ceid.getProperty("EventLevel8") shouldBe "COM_ENABLE"
         ceid.comment shouldBe "description"
 
     }
